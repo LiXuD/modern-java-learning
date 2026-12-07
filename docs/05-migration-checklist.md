@@ -17,6 +17,13 @@
 - [ ] 同主版本换发行商仍需功能、TLS/证书、Agent、JNI、GC 及性能回归，不能用 TCK 代替。
 - 参见 [1.2 讲义](../part01-foundation/chapter01-java-evolution/lesson01-02/README.md)、[Oracle JDK 21.0.13 发布说明](https://www.oracle.com/java/technologies/javase/21-0-13-relnotes.html)。
 
+### 发布与维护专项（1.3）
+- [ ] 分别记录目标发行版 GA、维护截止、免费授权更新截止和商业 SLA；不得把 Oracle 日期套用其他发行版。
+- [ ] 持续跟踪发行商安全公告和 CPU/CSPU/紧急补丁，按漏洞风险与企业 SLA 定义验证、灰度与上线期限；Oracle 2026 年已增加额外安全更新，不只每季度检查。
+- [ ] 每次更新核验实际运行实例、容器基础镜像及 jlink 自定义运行时，重新构建并回归；保留回滚方案并评估回滚的漏洞暴露。
+- [ ] 规划主版本迁移窗口，避免依赖到期与维护到期重叠；EA/Preview 隔离 CI，非 LTS 需具备短周期迁移能力。
+- 参见 [1.3 讲义](../part01-foundation/chapter01-java-evolution/lesson01-03/README.md)、[Oracle 安全更新节奏公告](https://blogs.oracle.com/java/transitioning-java-to-more-frequent-security-updates)。
+
 ## 2. 静态分析与构建
 - [ ] 运行依赖树，升级编译器、测试插件、字节码工具与依赖；逐版本核对供应商支持矩阵。
 - [ ] 使用目标 JDK 的 jdeps 检查内部 API/缺失依赖、jdeprscan 检查废弃 API。

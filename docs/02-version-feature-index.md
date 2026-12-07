@@ -5,8 +5,8 @@
 | JDK | 代表性变化 | 课程章节 | 官方资料入口 |
 | --- | --- | --- | --- |
 | 8 | Lambda、Stream、Optional、CompletableFuture；传统 JRE 镜像 | 1–3、24 | [JDK 8](https://docs.oracle.com/javase/8/docs/) |
-| 9 | JPMS、模块化运行时、jlink、集合工厂、Stream/Optional、Flow、VarHandle、JShell、Compact Strings、G1 默认（通常）、统一日志；移除 rt.jar/tools.jar 和扩展机制 | 1.1、4、11–13、15、19–22、25、31、34、42 | [JDK 9 项目](https://openjdk.org/projects/jdk/9/) |
-| 10 | var、集合 copyOf、AppCDS、Reader.transferTo | 4、11、16、33 | [JDK 10 项目](https://openjdk.org/projects/jdk/10/) |
+| 9 | JEP 223 新版本字符串、Runtime.Version、JPMS、模块化运行时、jlink、集合工厂、Stream/Optional、Flow、VarHandle、JShell、Compact Strings、G1 默认（通常）、统一日志；移除 rt.jar/tools.jar 和扩展机制 | 1.1、1.3、4、11–13、15、19–22、25、31、34、42 | [JDK 9 项目](https://openjdk.org/projects/jdk/9/) |
+| 10 | JEP 322 时间驱动版本编号、Runtime.Version 新访问器、var、集合 copyOf、AppCDS、Reader.transferTo | 1.3、4、11、16、33 | [JDK 10 项目](https://openjdk.org/projects/jdk/10/) |
 | 11 | HTTP Client、String/Files API、JFR 开源、TLS 1.3、ZGC 实验、移除 Java EE/CORBA 模块；Oracle 不再单独分发该版本 JRE | 1.1、15–17、32、36、39–42 | [JDK 11 项目](https://openjdk.org/projects/jdk/11/) |
 | 12 | Collectors.teeing、String.indent/transform、Files.mismatch、InputStream.skipNBytes、CompletableFuture 异常处理、默认 CDS 归档；Switch 首次预览 | 5、12、15、16、25、33 | [JDK 12 项目](https://openjdk.org/projects/jdk/12/) |
 | 13 | Dynamic CDS、Text Blocks 首次预览 | 6、33 | [JDK 13 项目](https://openjdk.org/projects/jdk/13/) |
@@ -36,3 +36,6 @@
 
 ## 发行版授权补充（1.2，2026-11-27）
 授权属于发行产品及更新政策，不是 JDK 语言/API 变更。Oracle JDK 8 自 2019-04-16 的更新转 OTN；17.0.13 起 OTN；21.0.13（2026-10-20）起 OTN；25 NFTC 更新计划至 2028-09。其他 OpenJDK 发行版按自身许可证。参见 [1.2 讲义](../part01-foundation/chapter01-java-evolution/lesson01-02/README.md)、[Oracle 21.0.13](https://www.oracle.com/java/technologies/javase/21-0-13-relnotes.html)。
+
+## 发布节奏与支持补充（1.3，2026-12-07）
+27 于 2026-09-15 GA；25 为最新 Oracle LTS，28 为 EA、29 计划于 2027-09 成为下一 LTS。Oracle 2026 年 8-18、11-17 额外安全更新，25.0.5.1 和 27.0.1.1 于 11-17 发布；2027 更多月度更新为计划。功能发布与补丁发布独立，发行商支持期限与免费授权期限独立。参见 [1.3 讲义](../part01-foundation/chapter01-java-evolution/lesson01-03/README.md)、[Oracle 更新公告](https://blogs.oracle.com/java/transitioning-java-to-more-frequent-security-updates)。

@@ -1,9 +1,10 @@
 # JEP 索引 V1.0
 
-课程重点 JEP 初始索引（95 条），不是 OpenJDK 完整 JEP 清单。每行版本表示该次交付版本；同一特性的多个预览/正式 JEP 分别列出。状态指该交付性质而非 JEP 网站的流程状态。26/27 编号待逐条核对后追加，先见版本索引和 Oracle 重大变化。每节开讲前核对原始 JEP、Release Notes 与规范。
+课程重点 JEP 初始索引（97 条），不是 OpenJDK 完整 JEP 清单。每行版本表示该次交付版本；同一特性的多个预览/正式 JEP 分别列出。状态指该交付性质而非 JEP 网站的流程状态。26/27 编号待逐条核对后追加，先见版本索引和 Oracle 重大变化。每节开讲前核对原始 JEP、Release Notes 与规范。
 
 | JEP | JDK | 特性 | 交付状态 | 课程章节 |
 | --- | --- | --- | --- | --- |
+| [223](https://openjdk.org/jeps/223) | 9 | New Version-String Scheme | 正式 | 1.3、42 |
 | [200](https://openjdk.org/jeps/200) | 9 | Modular JDK | 正式 | 20 |
 | [201](https://openjdk.org/jeps/201) | 9 | Modular Source Code | 正式 | 20 |
 | [220](https://openjdk.org/jeps/220) | 9 | Modular Run-Time Images | 正式 | 1.1、42 |
@@ -21,6 +22,7 @@
 | [259](https://openjdk.org/jeps/259) | 9 | Stack-Walking API | 正式 | 19 |
 | [102](https://openjdk.org/jeps/102) | 9 | Process API Updates | 正式 | 19 |
 | [238](https://openjdk.org/jeps/238) | 9 | Multi-Release JAR Files | 正式 | 22 |
+| [322](https://openjdk.org/jeps/322) | 10 | Time-Based Release Versioning | 正式 | 1.3、42 |
 | [286](https://openjdk.org/jeps/286) | 10 | Local-Variable Type Inference | 正式 | 4 |
 | [310](https://openjdk.org/jeps/310) | 10 | Application Class-Data Sharing | 正式 | 33 |
 | [321](https://openjdk.org/jeps/321) | 11 | HTTP Client | 正式 | 17 |
@@ -104,3 +106,5 @@
 本次 OpenJDK 项目页访问 403，未逐条打开所有 JEP；上述为课程对应的初始目录，需按章节核对。Oracle [语言变化汇总](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html)、[JDK 25 重大变化](https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-25.html)、[JDK 26](https://docs.oracle.com/en/java/javase/26/migrate/significant-changes-jdk-26-release.html)、[JDK 27](https://docs.oracle.com/en/java/javase/27/migrate/significant-changes-jdk-27-release.html) 为交叉验证入口。
 
 维护：发现版本错误，更新本表、版本索引、总纲及受影响讲义，并记录 CHANGELOG；预览 API 不跨版本复用。
+
+2026-12-07（1.3）：JEP 223 由 [JDK 9 What's New](https://docs.oracle.com/javase/9/whatsnew/) 核对；322 由 [OpenJDK 作者页](https://cr.openjdk.org/~mr/jdk/jeps/322-time-based-release-versioning.html) 与 Javadoc 核对；JEP 3 为跨版本发布流程，另见 [作者页](https://cr.openjdk.org/~mr/jdk/jeps/003-jdk-release-process.html)，不计入功能交付条目。

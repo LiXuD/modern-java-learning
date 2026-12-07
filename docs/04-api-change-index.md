@@ -1,9 +1,11 @@
 # API 变更索引 V1.0
 
-51 条课程相关 API/行为变更条目（部分行聚合多个方法）。版本代表引入/正式或行为变化，不保证覆盖全部重载。逐节依据 Javadoc Since、异常与契约复核；JDK 专属 API 不等同于 Java SE 标准。未逐条打开所有 Javadoc。
+53 条课程相关 API/行为变更条目（部分行聚合多个方法）。版本代表引入/正式或行为变化，不保证覆盖全部重载。逐节依据 Javadoc Since、异常与契约复核；JDK 专属 API 不等同于 Java SE 标准。未逐条打开所有 Javadoc。
 
 | JDK | 类型或模块 | 方法/变化 | 状态 | 使用边界 | 章节 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 9 | java.lang.Runtime / Runtime.Version | version()、Version.parse、compareTo 等 | 新增 | 不支持旧 1.8.0_XXX 格式；结构化比较 | 1.3 |
+| 10 | java.lang.Runtime.Version | feature、interim、update、patch；major/minor/security 废弃 | 新增/废弃 | 10+ 访问器；版本比较不等同于安全基线判断 | 1.3 |
 | 9 | java.util.List/Set/Map | of、ofEntries（Map） | 新增 | 不可修改，拒绝 null；Set/Map 工厂拒绝重复元素/键 | 11 |
 | 9 | java.util.stream.Stream | takeWhile、dropWhile、ofNullable、iterate 三参 | 新增 | 短路、顺序和并行语义需分别确认 | 12 |
 | 9 | java.util.stream.Collectors | filtering、flatMapping | 新增 | 下游收集器 | 12 |
@@ -62,3 +64,5 @@
 - [JDK 25 迁移指南](https://docs.oracle.com/en/java/javase/25/migrate/index.html)、[JDK 26 重大变化](https://docs.oracle.com/en/java/javase/26/migrate/significant-changes-jdk-26-release.html)
 
 维护方式：每课增加类型全名、具体方法签名、Since、状态、官方 API 锚点和实验结果。未运行验证不写成实测。
+
+2026-12-07：版本 API 依据 [Java 9 Javadoc](https://docs.oracle.com/javase/9/docs/api/java/lang/Runtime.Version.html)、[Java 10 Javadoc](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.Version.html)、[Java 25 Javadoc](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runtime.Version.html)；实验未实测。
