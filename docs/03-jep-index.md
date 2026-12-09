@@ -14,7 +14,7 @@
 | [269](https://openjdk.org/jeps/269) | 9 | Convenience Factory Methods for Collections | 正式 | 11 |
 | [193](https://openjdk.org/jeps/193) | 9 | Variable Handles | 正式 | 25 |
 | [254](https://openjdk.org/jeps/254) | 9 | Compact Strings | 正式 | 15 |
-| [280](https://openjdk.org/jeps/280) | 9 | Indify String Concatenation | 正式 | 15 |
+| [280](https://openjdk.org/jeps/280) | 9 | Indify String Concatenation | 正式 | 1.4、15 |
 | [248](https://openjdk.org/jeps/248) | 9 | Make G1 the Default Garbage Collector | 正式 | 31 |
 | [158](https://openjdk.org/jeps/158) | 9 | Unified JVM Logging | 正式 | 34 |
 | [271](https://openjdk.org/jeps/271) | 9 | Unified GC Logging | 正式 | 34 |
@@ -41,17 +41,17 @@
 | [358](https://openjdk.org/jeps/358) | 14 | Helpful NullPointerExceptions | 正式 | 19 |
 | [363](https://openjdk.org/jeps/363) | 14 | Remove the Concurrent Mark Sweep GC | 移除 | 31 |
 | [349](https://openjdk.org/jeps/349) | 14 | JFR Event Streaming | 正式 | 36 |
-| [359](https://openjdk.org/jeps/359) | 14 | Records | 预览 | 7 |
+| [359](https://openjdk.org/jeps/359) | 14 | Records | 预览 | 1.4、7 |
 | [305](https://openjdk.org/jeps/305) | 14 | Pattern Matching for instanceof | 预览 | 9 |
 | [378](https://openjdk.org/jeps/378) | 15 | Text Blocks | 正式 | 6 |
-| [384](https://openjdk.org/jeps/384) | 15 | Records | 第二次预览 | 7 |
+| [384](https://openjdk.org/jeps/384) | 15 | Records | 第二次预览 | 1.4、7 |
 | [360](https://openjdk.org/jeps/360) | 15 | Sealed Classes | 预览 | 8 |
 | [377](https://openjdk.org/jeps/377) | 15 | ZGC | 产品特性 | 32 |
 | [379](https://openjdk.org/jeps/379) | 15 | Shenandoah | 产品特性 | 32 |
 | [371](https://openjdk.org/jeps/371) | 15 | Hidden Classes | 正式 | 39 |
 | [372](https://openjdk.org/jeps/372) | 15 | Remove Nashorn | 移除 | 42 |
 | [374](https://openjdk.org/jeps/374) | 15 | Disable and Deprecate Biased Locking | 默认禁用/废弃 | 30 |
-| [395](https://openjdk.org/jeps/395) | 16 | Records | 正式 | 7 |
+| [395](https://openjdk.org/jeps/395) | 16 | Records | 正式 | 1.4、7 |
 | [394](https://openjdk.org/jeps/394) | 16 | Pattern Matching for instanceof | 正式 | 9 |
 | [392](https://openjdk.org/jeps/392) | 16 | Packaging Tool | 正式 | 22 |
 | [409](https://openjdk.org/jeps/409) | 17 | Sealed Classes | 正式 | 8 |
@@ -108,3 +108,5 @@
 维护：发现版本错误，更新本表、版本索引、总纲及受影响讲义，并记录 CHANGELOG；预览 API 不跨版本复用。
 
 2026-12-07（1.3）：JEP 223 由 [JDK 9 What's New](https://docs.oracle.com/javase/9/whatsnew/) 核对；322 由 [OpenJDK 作者页](https://cr.openjdk.org/~mr/jdk/jeps/322-time-based-release-versioning.html) 与 Javadoc 核对；JEP 3 为跨版本发布流程，另见 [作者页](https://cr.openjdk.org/~mr/jdk/jeps/003-jdk-release-process.html)，不计入功能交付条目。
+
+2026-12-09（1.4）：359/384/395 由 [Oracle 25 语言变化表](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html) 核对；280 由 [String API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html) 与 [JDK9 StringConcatFactory](https://docs.oracle.com/javase/9/docs/api/java/lang/invoke/StringConcatFactory.html) 及 OpenJDK 作者源码历史交叉佐证。JEP 原页直接访问失败。Delivered 与特性正式/预览不同，见 [1.4](../part01-foundation/chapter01-java-evolution/lesson01-04/README.md)。

@@ -104,3 +104,9 @@ javap -verbose -classpath app.jar com.example.Main
 - [OpenRewrite 文档](https://docs.openrewrite.org/)
 
 命令未在真实应用执行；所有检查默认未完成，不能作为生产变更审批或实测报告。
+
+## 官方证据核验专项（1.4）
+- [ ] 核对关联 JEP、正式/预览状态、目标语言规范及 API Since/契约，不只凭 Delivered 或博客。
+- [ ] 对 API 替换核对目标版本签名、异常、返回契约（如 Stream.toList 不可修改）；编译目标检查及功能回归。
+- [ ] 区分规范与发行版实现；用 javap、诊断及实际性能测试，不凭字节码判断性能。
+- [ ] 记录官方出处、版本、测试环境、实测与未核验边界。参见 [1.4](../part01-foundation/chapter01-java-evolution/lesson01-04/README.md)。

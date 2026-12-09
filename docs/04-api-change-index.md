@@ -31,7 +31,7 @@
 | 12 | java.nio.file.Files / java.io.InputStream | mismatch / skipNBytes | 新增 | 精确跳过失败抛 EOFException | 16 |
 | 12 | java.util.concurrent.CompletionStage / CompletableFuture | exceptionallyAsync、exceptionallyCompose 等 | 新增 | 异步异常恢复 | 25 |
 | 15 | java.lang.String | formatted、stripIndent、translateEscapes | 新增 | 文本块配套 | 15 |
-| 16 | java.util.stream.Stream | toList、mapMulti | 新增 | toList 不可修改；与 Collectors.toList 契约不同 | 12 |
+| 16 | java.util.stream.Stream | toList、mapMulti | 新增 | toList 不可修改；Collectors.toList 不保证可修改性或具体类型 | 1.4、12 |
 | 16 | java.lang.Class | isRecord、getRecordComponents | 新增 | Record 反射 | 7 |
 | 17 | java.time.InstantSource / java.util.HexFormat / java.util.random.RandomGenerator | 类型及 API | 新增 | 时间源、十六进制、随机数 | 18 |
 | 18 | java.nio.charset.Charset | defaultCharset() 的默认行为 | 变化 | 通常 UTF-8；控制台等例外，兼容配置需核对 | 16 |
@@ -66,3 +66,5 @@
 维护方式：每课增加类型全名、具体方法签名、Since、状态、官方 API 锚点和实验结果。未运行验证不写成实测。
 
 2026-12-07：版本 API 依据 [Java 9 Javadoc](https://docs.oracle.com/javase/9/docs/api/java/lang/Runtime.Version.html)、[Java 10 Javadoc](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.Version.html)、[Java 25 Javadoc](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runtime.Version.html)；实验未实测。
+
+2026-12-09（1.4）：[Stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html) Since 16 与不可修改契约；[Collectors](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html) toList 无可修改性及具体类型保证；需要可修改列表显式 toCollection(ArrayList::new)。实验未实测。

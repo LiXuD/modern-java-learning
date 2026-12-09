@@ -39,3 +39,6 @@
 
 ## 发布节奏与支持补充（1.3，2026-12-07）
 27 于 2026-09-15 GA；25 为最新 Oracle LTS，28 为 EA、29 计划于 2027-09 成为下一 LTS。Oracle 2026 年 8-18、11-17 额外安全更新，25.0.5.1 和 27.0.1.1 于 11-17 发布；2027 更多月度更新为计划。功能发布与补丁发布独立，发行商支持期限与免费授权期限独立。参见 [1.3 讲义](../part01-foundation/chapter01-java-evolution/lesson01-03/README.md)、[Oracle 更新公告](https://blogs.oracle.com/java/transitioning-java-to-more-frequent-security-updates)。
+
+## 官方证据核验补充（1.4，2026-12-09）
+Record 14/15预览、16正式；Stream.toList 自16正式提供且不可修改；JEP280（9）改变拼接策略，不改变语言语义。参见 [1.4](../part01-foundation/chapter01-java-evolution/lesson01-04/README.md)、[官方语言变化表](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html)。实验未实测。

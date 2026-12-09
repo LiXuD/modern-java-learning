@@ -1,0 +1,29 @@
+# 1.4 JEP、JSR、JLS、JVMS
+
+| 元数据 | 内容 |
+| --- | --- |
+| 优先级 | P0 |
+| 建议时间 | 60–90 分钟 |
+| 版本范围 | JDK8–25 |
+| 代表 JEP | 280、359、384、395 |
+| 核对日期 | 2026-12-09 |
+| 状态 | 已讲授、已归档；作业及实验待确认 |
+
+## 学习顺序
+1. [理论](theory.md)
+2. [实验](experiments.md)：[重载](examples/OverloadDemo.java)、[旧 Device](examples/LegacyDeviceDemo.java)、[Record](examples/DeviceRecordDemo.java)、[旧 Stream](examples/LegacyStreamDemo.java)、[Stream 契约](examples/StreamContractDemo.java)、[拼接](examples/ConcatDemo.java)
+3. [练习](exercises.md)
+4. [参考答案](solutions.md)
+5. [官方资料](references.md)
+
+## 验收
+- [ ] 区分 JEP、JSR、JCP、JLS、JVMS、API、RI、TCK。
+- [ ] 区分 JEP 流程状态与特性成熟度。
+- [ ] 核对 Record 版本及规范。
+- [ ] 理解 Stream.toList 与 Collectors.toList 的契约。
+- [ ] 区分字符串拼接规范、编译产物与实际性能。
+- [ ] 文档核验与代码实验（现代实验可第02章补做）。
+- [ ] 选择题至少 7/8 正确。
+- [ ] 三道思考题。
+
+下一节 1.5 预览与孵化机制。[学习进度](../../../docs/01-learning-progress.md)。
