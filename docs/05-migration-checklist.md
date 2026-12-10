@@ -110,3 +110,9 @@ javap -verbose -classpath app.jar com.example.Main
 - [ ] 对 API 替换核对目标版本签名、异常、返回契约（如 Stream.toList 不可修改）；编译目标检查及功能回归。
 - [ ] 区分规范与发行版实现；用 javap、诊断及实际性能测试，不凭字节码判断性能。
 - [ ] 记录官方出处、版本、测试环境、实测与未核验边界。参见 [1.4](../part01-foundation/chapter01-java-evolution/lesson01-04/README.md)。
+
+## 预览、孵化与实验特性专项（1.5）
+- [ ] 按目标版本盘点语言/API/模块/VM参数成熟度；默认正式特性，非正式例外审查、负责人、期限、替代及退出方案。
+- [ ] 隔离实验工具链、构建输出和依赖，不在根构建全局开启预览；编译、测试及实际运行分别核对参数与模块，记录发行商及版本。
+- [ ] 检查应用及依赖jar的class major/minor65535（含多版本jar）；minor0不排除孵化API或实验参数。新功能版本禁止直接复用旧预览class；重编译、源码改造、回归及灰度。
+- [ ] 持续补丁、容器/jlink重建、实际进程核查及安全回滚，避免长期冻结旧版本。参见 [1.5](../part01-foundation/chapter01-java-evolution/lesson01-05/README.md)。

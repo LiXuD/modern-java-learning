@@ -42,3 +42,6 @@
 
 ## 官方证据核验补充（1.4，2026-12-09）
 Record 14/15预览、16正式；Stream.toList 自16正式提供且不可修改；JEP280（9）改变拼接策略，不改变语言语义。参见 [1.4](../part01-foundation/chapter01-java-evolution/lesson01-04/README.md)、[官方语言变化表](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html)。实验未实测。
+
+## 特性成熟度补充（1.5，2026-12-10）
+JDK9孵化模块、12预览机制；21/22 String Templates预览、23撤回；25 Structured Concurrency第五次预览、Primitive patterns第三次预览、Vector第十次孵化；27分别第七次、第五次、第十二次。JDK24紧凑对象头实验，25产品特性。参见 [1.5](../part01-foundation/chapter01-java-evolution/lesson01-05/README.md)、[27重大变化](https://docs.oracle.com/en/java/javase/27/migrate/significant-changes-jdk-27-release.html)、[25语言变化表](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html)。

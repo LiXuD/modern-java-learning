@@ -1,6 +1,6 @@
 # API 变更索引 V1.0
 
-53 条课程相关 API/行为变更条目（部分行聚合多个方法）。版本代表引入/正式或行为变化，不保证覆盖全部重载。逐节依据 Javadoc Since、异常与契约复核；JDK 专属 API 不等同于 Java SE 标准。未逐条打开所有 Javadoc。
+54 条课程相关 API/行为变更条目（部分行聚合多个方法）。版本代表引入/正式或行为变化，不保证覆盖全部重载。逐节依据 Javadoc Since、异常与契约复核；JDK 专属 API 不等同于 Java SE 标准。未逐条打开所有 Javadoc。
 
 | JDK | 类型或模块 | 方法/变化 | 状态 | 使用边界 | 章节 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@
 | 12 | java.util.concurrent.CompletionStage / CompletableFuture | exceptionallyAsync、exceptionallyCompose 等 | 新增 | 异步异常恢复 | 25 |
 | 15 | java.lang.String | formatted、stripIndent、translateEscapes | 新增 | 文本块配套 | 15 |
 | 16 | java.util.stream.Stream | toList、mapMulti | 新增 | toList 不可修改；Collectors.toList 不保证可修改性或具体类型 | 1.4、12 |
+| 16 | jdk.incubator.vector.IntVector / VectorSpecies | fromArray、add、intoArray 等 | 孵化 | 按版本API及模块解析；25第十次孵化，21示例实测 | 1.5、39 |
 | 16 | java.lang.Class | isRecord、getRecordComponents | 新增 | Record 反射 | 7 |
 | 17 | java.time.InstantSource / java.util.HexFormat / java.util.random.RandomGenerator | 类型及 API | 新增 | 时间源、十六进制、随机数 | 18 |
 | 18 | java.nio.charset.Charset | defaultCharset() 的默认行为 | 变化 | 通常 UTF-8；控制台等例外，兼容配置需核对 | 16 |
@@ -45,10 +46,10 @@
 | 22 | java.lang.foreign | MemorySegment、Arena、Linker 等 | 正式 | 本地访问与生命周期 | 38 |
 | 24 | java.util.stream.Gatherer/Gatherers | Stream.gather、windowFixed 等 | 正式 | 有状态中间操作 | 14 |
 | 24 | java.lang.classfile | ClassFile 等 | 正式 | 类文件生成分析 | 39 |
-| 25 | java.lang.ScopedValue | where、run、call 等 | 正式 | 动态作用域与绑定 | 27 |
+| 25 | java.lang.ScopedValue | where、run、call 等 | 正式 | 动态作用域与绑定，无需预览 | 1.5、27 |
 | 25 | java.lang.IO | print、println、readln 等 | 正式 | 精简程序输入输出 | 10 |
 | 25 | javax.crypto.KDF | 类型及 API | 正式 | 密钥派生 | 40 |
-| 25 | java.util.concurrent.StructuredTaskScope | 结构化并发 API | 预览 | 单独启用预览，禁止跨版本混用 | 28 |
+| 25 | java.util.concurrent.StructuredTaskScope | 结构化并发 API | 预览 | 单独启用同版本预览，禁止跨版本混用 | 1.5、28 |
 | 26 | java.net.http.HttpClient | HTTP/3 支持 | 变化 | 按 JDK 26 API 验证协商及回退 | 17、45 |
 | 9 | java.ext.dirs / lib/ext | 扩展机制 | 移除 | 使用显式依赖 | 42 |
 | 11 | java.xml.bind、java.xml.ws 等 | Java EE/CORBA 模块 | 移除 | 外部依赖替代，不能简单全局替换 javax | 42 |
@@ -68,3 +69,5 @@
 2026-12-07：版本 API 依据 [Java 9 Javadoc](https://docs.oracle.com/javase/9/docs/api/java/lang/Runtime.Version.html)、[Java 10 Javadoc](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.Version.html)、[Java 25 Javadoc](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runtime.Version.html)；实验未实测。
 
 2026-12-09（1.4）：[Stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html) Since 16 与不可修改契约；[Collectors](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html) toList 无可修改性及具体类型保证；需要可修改列表显式 toCollection(ArrayList::new)。实验未实测。
+
+2026-12-10（1.5）：[25 Vector module](https://docs.oracle.com/en/java/javase/25/docs/api/jdk.incubator.vector/module-summary.html)、[25 Preview List](https://docs.oracle.com/en/java/javase/25/docs/api/preview-list.html)、[25 ScopedValue](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html)；Vector21示例已实测，25未运行。
