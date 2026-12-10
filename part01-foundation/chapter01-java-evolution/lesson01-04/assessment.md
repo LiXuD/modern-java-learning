@@ -64,20 +64,36 @@ JLS 定义 Java 源语言规则（如 Record 的声明、组件、构造器和�
 
 本次直接核对 [Collectors Javadoc](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html#toList())（不保证返回列表类型、可修改性、可序列化性或线程安全性）、[javac 文档](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html)、[javap 文档](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html)。未执行用户实验或编译/性能测试。前述其余结论沿用本节已核对资料。
 
-### 最后一个补充验收点（待答）
+### 最后一个补充验收点（已作答）
 
 如果在当前 JDK 中实际观察到 Collectors.toList() 返回 ArrayList 且 add 成功，是否可以据此认为所有未来 JDK 的 Collectors.toList() 都必须返回可修改的 ArrayList？为什么？如果业务必须修改返回列表，应该选择什么写法？
 
-回答明确 API 契约不保证具体类型与可修改性、实现观察不能代替规范，并选择显式 toCollection(ArrayList::new) 或复制到新 ArrayList 即可。无需重答已掌握内容。理论综合验收暂未通过，实验待确认。
+回答明确 API 契约不保证具体类型与可修改性、实现观察不能代替规范，并选择显式 toCollection(ArrayList::new) 或复制到新 ArrayList 即可。无需重答已掌握内容。评审结果见下文。
+
+## 最终补充验收评审（2026-12-10）
+
+形成性评分 10/10，通过。保留选择题 7/8（87.5 分）、原思考题 14/30、首次补充验收 8/10，不合并成绩。
+
+| 考察项 | 得分 | 评价 |
+| --- | ---: | --- |
+| API 契约与实际行为的区别 | 5/5 | 正确。用户依据 Oracle Javadoc 说明 Collectors.toList() 不保证返回列表的类型、可修改性、可序列化性或线程安全性，不能由当前返回 ArrayList 且 add 成功推断所有未来版本必须如此。 |
+| 可修改集合的显式收集 | 5/5 | 正确。使用 stream.collect(Collectors.toCollection(ArrayList::new)) 明确选择可修改的 ArrayList。 |
+| 合计 | 10/10 | 最终补充验收通过。 |
+
+官方依据：[Collectors Javadoc（Java SE 25）](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html#toList())；[toCollection](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html#toCollection(java.util.function.Supplier))。本次依据此前已核对的课程资料及用户答案评审，未新增联网核验或代码实测。题目运行结果属于假设，不作为实验完成证据。
+
+最终确认：实际实现行为不等于规范保证；Stream.toList 自16起保证不可修改，Collectors.toList 自8起不保证类型或可修改性，Collectors.toCollection(ArrayList::new) 自8起可显式收集至可修改的 ArrayList；Collectors.toUnmodifiableList 自10起返回不可修改列表且拒绝 null 元素。规范结论须对应目标版本，不能把现有规范视为未来永不变化的承诺。
+
+第1.4节理论综合验收通过，可继续1.5；文档核验与代码实验的完整记录仍待确认，现代 JDK 实验可第02章补做。
 
 ## 验收清单
 - [x] 选择题通过（7/8，87.5 分）。
 - [x] JLS 与 JVMS 的边界及 Record 类文件属性（第5题错题复核通过）。
 - [x] 三道思考题已提交并评审（14/30）。
 - [x] 首次补充理论验收已评审（8/10）。
-- [ ] 最后补充验收：Collectors.toList 类型及可修改性无保证。
+- [x] 最后补充验收通过（10/10）：Collectors.toList 类型及可修改性无保证。
 - [ ] 文档核验与代码实验（现代 JDK 实验可第02章补做）。
-- [ ] 理论综合验收。
+- [x] 理论综合验收通过。
 - [ ] 完整验收。
 
-状态：选择题通过；思考题14/30，首次补充验收8/10，第5题错题复核通过；仅 Collectors.toList 契约待最终复核，实验待确认。第1.1–1.3节原状态不变。
+状态：理论综合验收通过；选择题7/8（87.5 分）、思考题14/30、首次补充8/10、最终补充10/10，第5题错题复核通过；实验及完整验收待确认。可继续1.5；第1.1–1.3节原状态不变。
