@@ -40,7 +40,7 @@ JLS 定义 Java 源语言规则（如 Record 的声明、组件、构造器和�
 
 本次结合仓库 solutions.md，重新检索 Oracle 语言变化表、JLS/JVMS HTML、Stream/Collectors/String/StringConcatFactory Javadoc 与 javac 文档；未直接核验所有 JEP 原文，未执行编译或性能实验，所有实验结果为预期。
 
-## 补充验收（待答）
+## 首次补充验收题（已作答）
 
 允许查阅官方文档，不考背诵编号。用自己的话回答以下三小问：
 1. Record 首次预览和正式发布分别在哪个版本？查什么资料可确认？要判断 record 语法合法性、Class 文件 Record 属性、实际字节码分别查什么文档或用什么工具？JDK25 javac --release 11 与 --release 16 编译 Record 预期怎样？
@@ -49,13 +49,35 @@ JLS 定义 Java 源语言规则（如 Record 的声明、组件、构造器和�
 
 第5题错题随第一小问复核；理论验收待补充，实验单独保留待确认。
 
+## 首次补充验收评审（2026-12-10）
+
+形成性评分 8/10；保留选择题 7/8（87.5 分）及原思考题 14/30，不合并成绩。
+
+| 考察项 | 得分 | 评价 |
+| --- | ---: | --- |
+| 官方资料核验 | 3.5/4 | 正确给出 Record 14 首次预览、16 正式，主动引用 Oracle 语言变化表及检索方法；正确区分 JLS、JVMS、javap，第5题错题复核通过。--release 11 是编译失败而非先编译成功再运行失败；--release 16 对简单示例成功，须使用支持该类文件及所需 API 的运行环境。 |
+| API 契约 | 2/3 | 正确指出 Stream.toList 自16、Javadoc Since、不可修改，正确写出 ArrayList<String> collect = Stream.of("111","222","333").collect(Collectors.toCollection(ArrayList::new)); 但仍误认为 Collectors.toList 保证可修改。 |
+| 规范与实现 | 2.5/3 | 正确理解字节码差异不必然意味着语言语义变化，JLS 查拼接语义、javap 观察字节码，性能须实测。需明确 JVMS 规定抽象机器及字节码约束而非具体编译器策略；javac 编译，javap 反汇编，不混淆。 |
+| 合计 | 8/10 | 尚有一个核心 API 契约待确认。 |
+
+用户主动提供 [Oracle Java 语言变化表](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html) 并说明搜索 Record 的查证路径。确认独立定位资料能力进步。纠偏：JLS 规定语言规则，JVMS 规定 Class 格式与指令/运行约束，具体编译器在符合规范前提下选择生成策略；javac 编译源码，javap 反汇编 Class。JDK25 javac --release 11 编译 Record 预期失败；--release 16 编译产生 major 60，JDK11 无法加载该产物，而 JDK16/25 可运行课程简单示例。不要将编译失败与运行失败混淆。
+
+本次直接核对 [Collectors Javadoc](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html#toList())（不保证返回列表类型、可修改性、可序列化性或线程安全性）、[javac 文档](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html)、[javap 文档](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html)。未执行用户实验或编译/性能测试。前述其余结论沿用本节已核对资料。
+
+### 最后一个补充验收点（待答）
+
+如果在当前 JDK 中实际观察到 Collectors.toList() 返回 ArrayList 且 add 成功，是否可以据此认为所有未来 JDK 的 Collectors.toList() 都必须返回可修改的 ArrayList？为什么？如果业务必须修改返回列表，应该选择什么写法？
+
+回答明确 API 契约不保证具体类型与可修改性、实现观察不能代替规范，并选择显式 toCollection(ArrayList::new) 或复制到新 ArrayList 即可。无需重答已掌握内容。理论综合验收暂未通过，实验待确认。
+
 ## 验收清单
 - [x] 选择题通过（7/8，87.5 分）。
-- [ ] JLS 与 JVMS 的边界及 Record 类文件属性（第5题错题，结合思考题复核）。
+- [x] JLS 与 JVMS 的边界及 Record 类文件属性（第5题错题复核通过）。
 - [x] 三道思考题已提交并评审（14/30）。
-- [ ] 补充理论验收（含第5题错题复核）。
+- [x] 首次补充理论验收已评审（8/10）。
+- [ ] 最后补充验收：Collectors.toList 类型及可修改性无保证。
 - [ ] 文档核验与代码实验（现代 JDK 实验可第02章补做）。
 - [ ] 理论综合验收。
 - [ ] 完整验收。
 
-状态：选择题通过；思考题14/30已评审；补充理论验收及实验待确认。第1.1–1.3节原状态不变。
+状态：选择题通过；思考题14/30，首次补充验收8/10，第5题错题复核通过；仅 Collectors.toList 契约待最终复核，实验待确认。第1.1–1.3节原状态不变。
