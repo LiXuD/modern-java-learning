@@ -7,7 +7,7 @@
 | 版本 | 8–27，主要25，历史21 |
 | JEP | 11、12；代表 430/459、507、508、505、506、450/519 |
 | 核对日期 | 2026-12-10 |
-| 状态 | 已讲授、已归档；作业与用户实验待确认 |
+| 状态 | 已讲授、已归档；选择题通过（8/8，100 分）；思考题、用户实验及理论验收待确认 |
 
 ## 学习顺序
 1. [理论](theory.md)
@@ -15,6 +15,7 @@
 3. [练习](exercises.md)
 4. [参考答案](solutions.md)
 5. [官方资料](references.md)
+6. [学习验收记录](assessment.md)
 
 ## 验收
 - [ ] 区分 Permanent、Preview、Incubator、Experimental、Deprecated、Removed 及 GA/LTS/Delivered。
@@ -24,7 +25,9 @@
 - [ ] 核验 Record、String Templates、Vector、Structured Concurrency 等演进。
 - [ ] 制定生产使用、隔离、升级及退出策略。
 - [ ] 完成文档核验与用户实验（现代实验可第02章补做）。
-- [ ] 选择题至少7/8正确。
+- [x] 选择题至少7/8正确（8/8，100 分）。
 - [ ] 三道思考题。
+- [ ] 理论综合验收。
+- [ ] 完整验收（用户实验待确认）。
 
 下一节1.6 JDK发行版及授权区别。[学习进度](../../../docs/01-learning-progress.md)。
