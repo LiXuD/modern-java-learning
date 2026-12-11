@@ -45,3 +45,6 @@ Record 14/15预览、16正式；Stream.toList 自16正式提供且不可修改�
 
 ## 特性成熟度补充（1.5，2026-12-10）
 JDK9孵化模块、12预览机制；21/22 String Templates预览、23撤回；25 Structured Concurrency第五次预览、Primitive patterns第三次预览、Vector第十次孵化；27分别第七次、第五次、第十二次。JDK24紧凑对象头实验，25产品特性。参见 [1.5](../part01-foundation/chapter01-java-evolution/lesson01-05/README.md)、[27重大变化](https://docs.oracle.com/en/java/javase/27/migrate/significant-changes-jdk-27-release.html)、[25语言变化表](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html)。
+
+## 发行版选型与生命周期补充（1.6，2026-12-11）
+六家发行商路线图按不同指标比较，见 [1.6](../part01-foundation/chapter01-java-evolution/lesson01-06/theory.md)。近期 [Temurin官方支持索引](https://adoptium.net/support/) 给出至少8至2032-12、11至2032-01、17至2029-01、21至2031-09、25至2033-09；旧缓存数据不同，详见references。Corretto EOL、Oracle/Azul/Liberica商业支持、Microsoft最早支持日期不能等同。Oracle21.0.13已OTN、25 NFTC计划至2028-09，继续核验具体包及合同。本节非语言/API变化，不新增JEP/API条目。
