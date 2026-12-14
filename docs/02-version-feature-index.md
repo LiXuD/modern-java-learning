@@ -48,3 +48,6 @@ JDK9孵化模块、12预览机制；21/22 String Templates预览、23撤回；25
 
 ## 发行版选型与生命周期补充（1.6，2026-12-11）
 六家发行商路线图按不同指标比较，见 [1.6](../part01-foundation/chapter01-java-evolution/lesson01-06/theory.md)。近期 [Temurin官方支持索引](https://adoptium.net/support/) 给出至少8至2032-12、11至2032-01、17至2029-01、21至2031-09、25至2033-09；旧缓存数据不同，详见references。Corretto EOL、Oracle/Azul/Liberica商业支持、Microsoft最早支持日期不能等同。Oracle21.0.13已OTN、25 NFTC计划至2028-09，继续核验具体包及合同。本节非语言/API变化，不新增JEP/API条目。
+
+## 多版本环境补充（2.1，2026-12-14）
+8/11/17/21/25/27普通默认Class major为52/55/61/65/69/71；实际release和预览例外另见2.5/2.6。Temurin11/17/21/25/27优先ARM64；Apple Silicon缺8建议原生Zulu8（Temurin8 cask Intel需Rosetta），已有可用8保留。近期官方公告更新系列8u514/11.0.33.1/17.0.21.1/21.0.13.1/25.0.5.1/27.0.1.1，实际安装前重新核对。见 [2.1](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)。无新增JEP/API条目。

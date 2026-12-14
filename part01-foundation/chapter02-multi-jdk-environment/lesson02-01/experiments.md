@@ -1,0 +1,71 @@
+# 分步骤实践
+
+## A. 本机盘点（当前第一步，先不要安装）
+```sh
+sw_vers
+uname -m
+echo "$SHELL"
+brew --version
+brew --prefix
+/usr/libexec/java_home -V
+ls -1 /Library/Java/JavaVirtualMachines
+brew list --cask
+brew list --formula | grep -E '^(openjdk(@[0-9]+)?|maven)$'
+echo "JAVA_HOME=${JAVA_HOME:-未设置}"
+type -a java javac mvn
+java -version
+javac -version
+mvn -version
+```
+grep无匹配可退出1，不代表故障。java_home -V通常向stderr输出，复制终端文本即可。不要发完整env、配置或凭据，个人目录可脱敏。先核对现有JDK及架构、当前工具路径和Maven JVM；已有正常JDK保留。若ARM机器终端报告x86_64先排查Rosetta。
+
+## B. 仅安装缺少的目标JDK（确认A之后）
+先查看，不直接批量升级：
+```sh
+brew info --cask zulu@8
+brew info --cask temurin@21
+brew info --cask temurin@25
+```
+如果缺少且确认合适，再逐条执行（8如已有保留）：
+```sh
+brew install --cask zulu@8
+brew install --cask temurin@21
+brew install --cask temurin@25
+```
+11/17按需，先info再install temurin@11 / temurin@17。27优先官方指定版本PKG；当前未带版本temurin在ARM指向27，但先info确认，不长期依赖其指向。Temurin8 cask为Intel，若用户选择使用，需确认Rosetta及平台，不自动安装。官网PKG选择macOS aarch64 JDK，核对官方SHA-256/签名，按正常安装程序操作；不提交包。安装后/usr/libexec/java_home -V再次盘点，检查默认java/javac/mvn是否改变。不要删除已有环境。
+
+## C. 逐版本确认
+```sh
+/usr/libexec/java_home -F -v 1.8 --exec java -version
+/usr/libexec/java_home -F -v 25 --exec java -version
+/usr/libexec/java_home -F -v 25 --exec javac -version
+```
+有同主版本多个发行商时手动从-V选确切绝对路径；-F不匹配失败而非默认回退。若本机选项不适用，直接用实际路径。示例：
+```sh
+JDK25=$(/usr/libexec/java_home -F -v 25) && "$JDK25/bin/java" -XshowSettings:properties -version
+file "$JDK25/bin/java"
+```
+先确认JDK25非空且对应Temurin，再执行file及后续实验；不修改JAVA_HOME/PATH。JDK8/11/17/21/27同理，版本参数8用1.8。记录实际完整版本、发行商、os.arch、java.home、编译器。
+
+## D. 编译并运行（从本节目录，或修改源码相对路径）
+用临时目录避免写入仓库：
+```sh
+JDK8=$(/usr/libexec/java_home -F -v 1.8)
+JDK25=$(/usr/libexec/java_home -F -v 25)
+```
+先核对两个非空、路径正确且bin/java及bin/javac可执行，多个同版本需显式选择。然后：
+```sh
+OUT=$(mktemp -d)
+mkdir -p "$OUT/8" "$OUT/25"
+"$JDK8/bin/javac" -d "$OUT/8" examples/JdkProbe.java
+"$JDK8/bin/java" -cp "$OUT/8" JdkProbe
+"$JDK25/bin/java" -cp "$OUT/8" JdkProbe
+"$JDK25/bin/javac" -d "$OUT/25" examples/JdkProbe.java
+"$JDK25/bin/java" -cp "$OUT/25" JdkProbe
+"$JDK25/bin/javap" -v -classpath "$OUT/8" JdkProbe | grep -E 'major version|minor version'
+"$JDK25/bin/javap" -v -classpath "$OUT/25" JdkProbe | grep -E 'major version|minor version'
+```
+预期8产物major52、25默认产物major69，均minor0；25运行8普通产物成功（例程无额外依赖），运行时属性随实际java变化。将其他已装JDK用同样绝对路径编译到不同输出目录，检查55/61/65/71；失败时停止并记录，不要用旧class冒充成功。可选用8运行25产物，预计UnsupportedClassVersionError，详见2.6。不要混用编译器和运行时。临时产物不提交。
+
+## E. 实测边界（2026-12-14）
+助手Linux x86_64、Debian OpenJDK 21.0.12.1+1-1-deb13u1-Debian，javac21.0.12.1：同源码javac --release 8 -d <临时输出> JdkProbe.java 成功（8 source/target obsolete警告），java运行输出java.vendor=Debian、java.specification.version=21、java.class.version=65.0、os.arch=amd64、probe=PASS；javap major52/minor0。未在macOS执行安装或java_home命令，未实测真实8/25/27及六版本并存、Maven或IDEA；用户本机验收待确认。用户逐步回传实际输出后更新assessment，不以助手测试代替。

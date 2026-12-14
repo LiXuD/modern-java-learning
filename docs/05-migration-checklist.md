@@ -122,3 +122,8 @@ javap -verbose -classpath app.jar com.example.Main
 - [ ] 核对内部生产、客户收费分发、容器与jlink实际组件许可；保留版权及第三方声明、GPL对应源码/适用源码提供方式；法务审核。核对可信下载来源、签名/哈希/镜像摘要及安全公告。
 - [ ] 对合规、平台、框架、维护窗口、安全及SLA先设硬门槛，再按PoC/成本比较，不能凭最长商业期限、免费、TCK或单次冒烟直接上线。
 - [ ] 固定工具链、构建与部署运行时、独立验证实际进程；测试TLS/证书、JDBC、Agent、JNI、JVM参数、功能、同负载性能、灰度回滚，持续补丁并复核政策。见 [选型模板](../part01-foundation/chapter01-java-evolution/lesson01-06/selection-matrix.md)。
+
+## 本地多版本工具链专项（2.1）
+- [ ] 先盘点已安装JDK、实际java/javac/Maven、IDE及架构，保留已有项目环境；不要将系统最高版本当项目版本。
+- [ ] 确认OS/CPU/发行商与完整build、官方下载/校验、JDK非JRE，验证实际运行时及编译产物；跨架构/发行版性能对照记录变量。
+- [ ] 分离安装、会话选择、项目SDK、构建toolchain及生产运行时；不擅自覆盖全局配置或批量升级。参见 [2.1](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)。
