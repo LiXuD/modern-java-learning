@@ -127,3 +127,8 @@ javap -verbose -classpath app.jar com.example.Main
 - [ ] 先盘点已安装JDK、实际java/javac/Maven、IDE及架构，保留已有项目环境；不要将系统最高版本当项目版本。
 - [ ] 确认OS/CPU/发行商与完整build、官方下载/校验、JDK非JRE，验证实际运行时及编译产物；跨架构/发行版性能对照记录变量。
 - [ ] 分离安装、会话选择、项目SDK、构建toolchain及生产运行时；不擅自覆盖全局配置或批量升级。参见 [2.1](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)。
+
+## 环境选择与作用域专项（2.2）
+- [ ] 明确每项目JDK与供应商、完整build、实际java/javac、JAVA_HOME、PATH、Maven自身JVM及IDE/CI独立配置；勿用系统默认或单个java -version替代全部检查。
+- [ ] 交互版本管理器与非交互脚本分离；jenv0.5.5 zsh export通过precmd刷新，批量命令应显式设置目标JDK、验证实际工具，避免继承旧JAVA_HOME。
+- [ ] 版本文件共享需团队安装相同别名和补丁维护约定；保留原配置、测试切换与回退；不要未经确认改变生产或开发机全局环境。见[2.2](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)。

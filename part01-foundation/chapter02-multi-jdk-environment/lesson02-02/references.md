@@ -1,0 +1,8 @@
+# 官方资料与核验范围（2026-12-14）
+
+- [jenv 官方 README](https://github.com/jenv/jenv)（安装、global/local/shell、export；当前文档，不把新版命令套到0.5.5）。
+- 直接读取 GitHub 0.5.5 标签源码：[version-name](https://github.com/jenv/jenv/blob/0.5.5/libexec/jenv-version-name)、[version-file](https://github.com/jenv/jenv/blob/0.5.5/libexec/jenv-version-file)、[local](https://github.com/jenv/jenv/blob/0.5.5/libexec/jenv-local)、[sh-shell](https://github.com/jenv/jenv/blob/0.5.5/libexec/jenv-sh-shell)、[init](https://github.com/jenv/jenv/blob/0.5.5/libexec/jenv-init)、[javahome](https://github.com/jenv/jenv/blob/0.5.5/libexec/jenv-javahome)、[sh-enable-plugin](https://github.com/jenv/jenv/blob/0.5.5/libexec/jenv-sh-enable-plugin)、[zsh export hook](https://github.com/jenv/jenv/blob/0.5.5/available-plugins/export/etc/jenv.d/init/export_jenv_hook.zsh)、[load hook](https://github.com/jenv/jenv/blob/0.5.5/available-plugins/export/etc/jenv.d/load/after.bash)。raw URL访问失败，GitHub仓库标签源码读取成功；precmd边界依据该版本而非新版推断。
+- [zsh 官方启动文件](https://zsh.sourceforge.io/Doc/Release/Files.html)、[Oracle JDK25 macOS安装](https://docs.oracle.com/en/java/javase/25/install/installation-jdk-macos.html)。
+- [Maven 安装](https://maven.apache.org/install.html)、[Maven 下载及运行要求](https://maven.apache.org/download.cgi)（3.9+需JDK8或以上；插件与项目另核验）。
+- [Homebrew Maven formula](https://formulae.brew.sh/formula/maven)、[formula源码](https://github.com/Homebrew/homebrew-core/blob/main/Formula/m/maven.rb)、[Java formula规则](https://docs.brew.sh/Language-Specific-Formulae)、[运行时管理](https://docs.brew.sh/Language-Runtimes-and-Packages)：当前formula使用可覆盖JAVA_HOME包装器，不代表用户已安装3.9.15的历史脚本完全一致。本机检查待执行。
+- 无新增功能JEP/API，现有索引99/54不变。本节新实验未在用户Mac或助手环境执行；前节实际证据见[2.1验收](../lesson02-01/assessment.md)。
