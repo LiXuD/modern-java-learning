@@ -8,9 +8,9 @@
 - 当前章：第 02 章 多版本开发环境
 - 当前节：2.1 JDK 8、11、17、21、25、27 环境管理
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档1/7，理论验收0/7，完整验收0/7（2.1本机盘点通过，Temurin21/25安装及工具链验证通过，jenv注册成功，实验思考题29/30通过，别名指向与编译运行实验待确认）
+- 第 02 章：已讲授/归档1/7，理论验收0/7，完整验收0/7（2.1本机盘点通过，Temurin21/25安装及工具链验证通过，jenv注册成功，实验思考题29/30及JdkProbe编译运行通过，临时选择与其他版本安排待确认）
 - 下一节：2.2 JAVA_HOME 与版本切换
-- 下一步：2.1本机盘点通过（原生Zulu8保留；终端8与Maven25不一致），jenv健康检查已通过，保留全局Zulu8；Temurin21/25实际工具与JEP493实验通过，jenv注册成功，下一步临时选择并核对实际别名路径、执行JdkProbe；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.1本机盘点通过（原生Zulu8保留；终端8与Maven25不一致），jenv健康检查已通过，保留全局Zulu8；Temurin21/25实际工具与JEP493实验通过，jenv注册成功，JdkProbe三版本编译运行与跨版本实验通过，下一步核对jenv临时选择及其他版本安装/延期安排；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -117,7 +117,7 @@
 
 | 编号 | 小节 | 讲授/归档 | 实验/验收 |
 | --- | --- | --- | --- |
-| 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30通过，实际路径及Probe待验证；助手Linux21单环境Probe实测 |
+| 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择与其他版本安排待确认；助手Linux21单环境Probe实测 |
 | 2.2 | JAVA_HOME 与版本切换 | 未开始 | 待做 |
 | 2.3 | IDEA 多 SDK 配置 | 未开始 | 待做 |
 | 2.4 | Maven Toolchains | 未开始 | 待做 |
@@ -134,7 +134,7 @@
 - [x] 注册Temurin21/25到jenv（完整发行版别名已出现，全局Zulu8不变）
 - [ ] 临时选择新JDK、核对java/javac实际路径及版本（当前任务）
 - [ ] 11/17/27按需验证或记录延期原因
-- [ ] JdkProbe实际编译运行、javap版本核对
+- [x] JdkProbe实际8/21/25编译运行、javap版本核对及8→25跨版本运行
 - [x] 三道实验思考题（29/30，通过）
 - [ ] 实践与理论综合验收
 - [ ] 完整验收
@@ -231,3 +231,5 @@
 2026-12-14：用户实际jenv versions确认新增temurin64-21.0.13.1、temurin64-25.0.5.1及完整版本别名，旧Oracle/GraalVM别名仍在，全局zulu64-1.8.0.442不变且java/javac均1.8.0_442。注册成功；实际新别名指向及Probe待验证。保留默认环境，11/17/27按需补齐，第一章遗留项不变。
 
 2026-12-14：第2.1节三道实验思考题评审9/10、10/10、10/10，合计29/30，通过；纠偏Class版本由编译目标决定（非编译器主版本必然决定）、旧javap解析新Class的边界。用户本轮未提交临时选择与Probe实际输出，不标记实验或综合验收完成；11/17/27状态待确认，历史实验及Docker延期不变。
+
+2026-12-14：用户本机JdkProbe三版本编译/运行PASS，实际Class major52/65/69、minor0；25执行8产物PASS，运行时java.class.version=69.0，原Class仍52.0。第一章身份及Class实验获得部分复用证据；未执行release或反向兼容性测试。临时jenv选择及11/17/27安排待确认，综合验收暂未标记通过。

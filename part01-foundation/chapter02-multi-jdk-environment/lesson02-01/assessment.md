@@ -11,14 +11,14 @@
 - [x] 新Temurin21/25注册jenv（完整别名及原全局选择已核对）
 - [ ] 临时选择新JDK并核对实际路径、版本
 - [ ] 11/17/27按需验证或记录延期理由
-- [ ] JdkProbe真实8/25编译与运行、Class版本验证
+- [x] JdkProbe真实8/21/25编译运行、Class版本验证及8→25跨版本运行
 - [ ] 解释安装与默认选择、项目SDK、Maven JVM的边界
 - [x] 三道实验思考题通过（29/30）
 - [ ] 实践练习与理论综合验收
 - [ ] 完整验收
 - [ ] 第一章实验逐项补做（见chapter01-backlog.md）
 
-助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。盘点、jenv健康检查、Temurin21/25安装及工具验证已通过；jenv注册成功；下一步临时选择验证并执行Probe。2.2再配置切换方式。
+助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。盘点、jenv健康检查、Temurin21/25安装及工具验证已通过；jenv注册成功；用户Probe编译运行与Class验证通过，临时选择验证及其他版本安排待确认。2.2再配置切换方式。
 
 ## 实验 A：用户本机盘点（2026-12-14）
 
@@ -79,3 +79,26 @@ du -sh为近似磁盘占用，25较21少41M，约12.24%；其他文件差额估�
 | 绝对路径javac与jenv | 不会改变全局默认版本 | 10/10 | 正确，直接调用指定工具绕过shim，不修改全局版本文件、PATH或JAVA_HOME。 |
 
 纠偏依据沿用本节已核验的[JVMS25 §4.1](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1)、[javac25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html)、[javap25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html)。本轮未新增联网核验、未实际执行用户电脑命令。下一步提交上一轮临时选择、三套真实JDK默认编译运行及javap、8产物在25运行的输出；11/17/27按需安装或明确延期，并完成剩余验收。保留历史JEP493本机实测与第一章实验待补状态。
+
+## 实验 E：JdkProbe 多版本编译、运行及字节码验证（2026-12-14）
+
+依据用户真实终端输出，macOS ARM64，以三套JDK的绝对路径分别调用javac和java，独立输出目录8/21/25；三次编译后运行均成功（&&连接，probe=PASS），随后使用Temurin25的javap -v核验。
+
+| 项目 | Zulu8 | Temurin21 | Temurin25 |
+| --- | --- | --- | --- |
+| java.version | 1.8.0_442 | 21.0.13.1 | 25.0.5.1 |
+| java.runtime.version | 1.8.0_442-b06 | 21.0.13.1+2-LTS | 25.0.5.1+2-LTS |
+| java.vendor | Azul Systems, Inc. | Eclipse Adoptium | Eclipse Adoptium |
+| java.specification.version | 1.8 | 21 | 25 |
+| java.class.version | 52.0 | 65.0 | 69.0 |
+| java.vm.name | OpenJDK 64-Bit Server VM | OpenJDK 64-Bit Server VM | OpenJDK 64-Bit Server VM |
+| os.name / os.arch | Mac OS X / aarch64 | Mac OS X / aarch64 | Mac OS X / aarch64 |
+| java.home结构（脱敏） | Contents/Home/jre | Contents/Home | Contents/Home |
+| 默认编译产物major/minor | 52/0 | 65/0 | 69/0 |
+| 运行 | probe=PASS | probe=PASS | probe=PASS |
+
+跨版本实验：使用Temurin25运行8编译输出目录中的JdkProbe，probe=PASS，java.version=25.0.5.1，java.runtime.version=25.0.5.1+2-LTS，java.vendor=Eclipse Adoptium，java.class.version=69.0；再次用25的javap检查同一输出目录，major52、minor0不变。验证本例普通旧Class可由现代JVM执行、运行时属性与实际Class头的区别，以及JDK8内嵌JRE与现代运行时根目录差异。未做文件哈希比对、反向运行失败、--release实测、第三方库或业务兼容/性能测试，后续2.5/2.6补充；不从本例推定全部应用兼容。与实验思考题29/30一致。
+
+本次完成JdkProbe三版本默认编译/运行、字节码与8→25跨版本实验。第1.1环境识别和Class版本、第1.2发行商识别、第1.6身份识别可复用部分证据，原独立程序、同主版本跨发行版、许可证核验等仍按原计划执行，不将第一章任一小节完整验收标为通过。
+
+剩余：用户未提交JENV_VERSION单命令临时选择、jenv which java/javac与恢复默认的输出；11/17/27按需安装或明确延期（建议11/27暂缓，保留已有17作历史对照，实际版本执行验证待做）；环境选择、IDE和Maven边界按课程后续深入。本轮不新增思考题、不更改用户环境、不保存个人路径或编译产物。终端提示仓库工作区非干净（具体原因未知），同步前使用git status --short确认，不使用reset/clean或强制覆盖。无新增联网核验，未代替用户执行本机命令。
