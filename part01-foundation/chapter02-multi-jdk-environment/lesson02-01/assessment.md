@@ -4,6 +4,7 @@
 
 - [x] 本机盘点并确认实际JDK与工具链（用户输出已核对）
 - [x] 核对原生架构并选定8基线（已有原生Zulu8）
+- [x] jenv状态核查（健康检查通过）
 - [ ] 8/21/25可用并记录完整版本、发行商、架构
 - [ ] 11/17/27按需验证或记录延期理由
 - [ ] JdkProbe真实8/25编译与运行、Class版本验证
@@ -34,3 +35,6 @@
 | 11/27 | 未发现 | — | — | 按需补齐 |
 
 下一阶段：先检查 jenv version、versions、doctor、plugins（jenv无独立plugins命令时用jenv commands及本地启用插件目录）与which java/javac。用brew info --cask temurin@21/25确认后逐一安装两个原生ARM64 JDK，不改jenv global/local/shell设置，不启用插件或改zsh配置。安装后java_home -V并用确切新JDK Home的java/javac验证，避免同版本过滤选中Oracle/GraalVM。11/17/27按需补齐；现有17/18保留。已发现8/21/25不等于课程目标工具链均已验证。后续2.2处理jenv选择与JAVA_HOME同步，2.4区分Maven自身运行JDK和编译工具链。当前只验收盘点和8基线选择，尚未完成Probe、安装、其余实验或理论验收。参考[jenv官方文档](https://github.com/jenv/jenv)、[Homebrew temurin@21](https://formulae.brew.sh/cask/temurin@21)、[temurin@25](https://formulae.brew.sh/cask/temurin@25)，2026-12-14核对。未在用户机器执行任何命令。
+
+## 实验 A 补充：jenv 健康检查（2026-12-14）
+用户实际输出：jenv 0.5.5；全局配置选中 zulu64-1.8.0.442；注册列表包括 system、8/17/18/21/25 的版本及发行商别名；doctor 三项 OK（无 JAVA_HOME、PATH 命令为 shims、正确加载）；which java/javac 均指向所选 Zulu8 的 jenv 版本目录；插件目录无输出。确认全局选择、命令代理正常，未见启用 export 插件，与 JAVA_HOME 未设置一致；具体 Maven 启动机制尚未实测。别名不是独立安装，同主版本新增发行商时可能出现通用别名冲突，注册后检查实际指向，优先选完整且含发行商的名称。官方参考 [jenv README](https://github.com/jenv/jenv)、[temurin@21](https://formulae.brew.sh/cask/temurin@21)、[temurin@25](https://formulae.brew.sh/cask/temurin@25)，2026-12-14重新检索。暂不启用 export、不改 global/local/shell；后续2.2受控配置，Maven实际JVM及toolchain留2.4核验。下一步用户检查brew info后安装两个cask，再提交java_home -V和系统级JDK目录列表，按实际新JDK路径验证并注册。安装结果尚未提交；本机Probe及完整验收仍待完成。仅保留技术摘要，不记录个人绝对路径。
