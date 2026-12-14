@@ -13,7 +13,8 @@
 - [ ] 11/17/27按需验证或记录延期理由
 - [ ] JdkProbe真实8/25编译与运行、Class版本验证
 - [ ] 解释安装与默认选择、项目SDK、Maven JVM的边界
-- [ ] 实践练习与理论验收
+- [x] 三道实验思考题通过（29/30）
+- [ ] 实践练习与理论综合验收
 - [ ] 完整验收
 - [ ] 第一章实验逐项补做（见chapter01-backlog.md）
 
@@ -67,3 +68,14 @@ du -sh为近似磁盘占用，25较21少41M，约12.24%；其他文件差额估�
 
 ## 实验 D：jenv 注册确认（2026-12-14）
 用户实际输出确认 jenv versions 新增 21.0.13.1、25.0.5.1、temurin64-21.0.13.1、temurin64-25.0.5.1；原oracle64-21.0.7、oracle64-25.0.2及通用别名仍存在。jenv version 仍为全局zulu64-1.8.0.442；java -version 显示Zulu ARM64 1.8.0_442-b06，javac 1.8.0_442。注册成功，不推断21.0/25.0通用别名实际指向；完整新别名路径尚待核对。下一步使用单命令JENV_VERSION临时选择，不修改全局/本地/shell设置、不启用export，分别执行jenv which java/javac、java/javac -version。再使用确切Zulu8/Temurin21/25工具路径和独立临时输出目录完成JdkProbe默认编译（52/65/69）、跨版本运行及javap检查。11/17/27尚待按需安装或记录延期。未执行用户机器命令、未新增联网核验或实测；个人绝对路径不归档。
+
+## 实验思考题评审（2026-12-14）
+用户提交三道题的文字答案，尚未提交此前安排的临时选择与JdkProbe实际终端输出。形成性评分每题10分（不是新增选择题），合计29/30，通过，不据此确认代码实验执行。
+
+| 题目 | 用户回答摘要 | 得分 | 评审 |
+| --- | --- | ---: | --- |
+| 同源码三编译器Class版本 | 不同版本编译器遵循相应JVMS，JVMS规定Class版本编号 | 9/10 | 默认编译目标下判断正确；还取决于显式编译目标，例如支持的--release，25可生成目标21的65.0、目标17的61.0。JVMS规定格式及版本，不要求现代javac仅产生当前最高版本。 |
+| JDK25运行8产物与javap | java.class.version来自25运行时，javap读实际Class结构，切换运行时不改变原文件 | 10/10 | 正确。69.0是运行时支持的Class格式版本属性，52.0是原文件major/minor；旧javap不保证解析较新格式，统一25工具检查。 |
+| 绝对路径javac与jenv | 不会改变全局默认版本 | 10/10 | 正确，直接调用指定工具绕过shim，不修改全局版本文件、PATH或JAVA_HOME。 |
+
+纠偏依据沿用本节已核验的[JVMS25 §4.1](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1)、[javac25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html)、[javap25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html)。本轮未新增联网核验、未实际执行用户电脑命令。下一步提交上一轮临时选择、三套真实JDK默认编译运行及javap、8产物在25运行的输出；11/17/27按需安装或明确延期，并完成剩余验收。保留历史JEP493本机实测与第一章实验待补状态。
