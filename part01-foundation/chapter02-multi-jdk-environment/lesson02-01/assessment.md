@@ -8,7 +8,8 @@
 - [x] Temurin21/25安装（用户java_home及系统目录证据）
 - [x] 8/21/25工具链可用并记录完整版本、发行商、架构（用户实际版本查询）
 - [x] JEP493目录对照及Temurin25本地jlink生成/启动验证
-- [ ] 新Temurin21/25注册jenv并核对实际路径
+- [x] 新Temurin21/25注册jenv（完整别名及原全局选择已核对）
+- [ ] 临时选择新JDK并核对实际路径、版本
 - [ ] 11/17/27按需验证或记录延期理由
 - [ ] JdkProbe真实8/25编译与运行、Class版本验证
 - [ ] 解释安装与默认选择、项目SDK、Maven JVM的边界
@@ -16,7 +17,7 @@
 - [ ] 完整验收
 - [ ] 第一章实验逐项补做（见chapter01-backlog.md）
 
-助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。盘点、jenv健康检查、Temurin21/25安装及工具验证已通过；下一步注册jenv并执行Probe。2.2再配置切换方式。
+助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。盘点、jenv健康检查、Temurin21/25安装及工具验证已通过；jenv注册成功；下一步临时选择验证并执行Probe。2.2再配置切换方式。
 
 ## 实验 A：用户本机盘点（2026-12-14）
 
@@ -63,3 +64,6 @@ du -sh为近似磁盘占用，25较21少41M，约12.24%；其他文件差额估�
 用户以Temurin25的jlink执行 --add-modules java.base --output <临时目录>/runtime25 --verbose，输出“基于当前运行时映像进行链接”和“java.base jrt:/java.base （运行时映像）”，随后新运行时bin/java -version成功，显示25.0.5.1+2-LTS。这验证了本机JEP493从当前运行时镜像链接的能力；不意味着所有发行商都省略JMOD，未测试跨平台链接、21实际链接、完整业务兼容或安全性。21仅验证jlink版本查询。1.1实验3获得部分证据，模块列表、Hello运行和定制镜像体积仍需补做。
 
 8/21/25核心工具链的身份、架构、java/javac已确认；JdkProbe编译、执行及javap仍待完成。下一步将两个新JDK准确路径注册到jenv并核对实际别名和路径，保留全局Zulu8，不启用export或改变global/local/shell。11/17/27仍待按需安装或明确延期。无新增联网核验或助手代替用户实验。
+
+## 实验 D：jenv 注册确认（2026-12-14）
+用户实际输出确认 jenv versions 新增 21.0.13.1、25.0.5.1、temurin64-21.0.13.1、temurin64-25.0.5.1；原oracle64-21.0.7、oracle64-25.0.2及通用别名仍存在。jenv version 仍为全局zulu64-1.8.0.442；java -version 显示Zulu ARM64 1.8.0_442-b06，javac 1.8.0_442。注册成功，不推断21.0/25.0通用别名实际指向；完整新别名路径尚待核对。下一步使用单命令JENV_VERSION临时选择，不修改全局/本地/shell设置、不启用export，分别执行jenv which java/javac、java/javac -version。再使用确切Zulu8/Temurin21/25工具路径和独立临时输出目录完成JdkProbe默认编译（52/65/69）、跨版本运行及javap检查。11/17/27尚待按需安装或记录延期。未执行用户机器命令、未新增联网核验或实测；个人绝对路径不归档。

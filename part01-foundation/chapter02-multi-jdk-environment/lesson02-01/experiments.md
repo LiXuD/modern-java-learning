@@ -97,9 +97,9 @@ done
 LAB=$(mktemp -d)
 "$JDK25/bin/jlink" --add-modules java.base --output "$LAB/runtime25" --verbose && "$LAB/runtime25/bin/java" -version
 ```
-用户已实测从当前运行时镜像链接并成功启动，实际结果见[验收记录](assessment.md)。后续按实际版本名称注册：jenv add "$JDK21"、jenv add "$JDK25"、jenv versions；注册可能产生通用版本别名冲突，不改global/local/shell、不启用export，检查全局仍Zulu8；使用实际生成的发行商完整名称，不猜别名。工具链与JEP493已实测；当前未确认jenv注册及Probe结果。
+用户已实测从当前运行时镜像链接并成功启动，实际结果见[验收记录](assessment.md)。后续按实际版本名称注册：jenv add "$JDK21"、jenv add "$JDK25"、jenv versions；注册可能产生通用版本别名冲突，不改global/local/shell、不启用export，检查全局仍Zulu8；使用实际生成的发行商完整名称，不猜别名。工具链与JEP493已实测；jenv注册已确认，实际新别名指向及Probe待验证。
 
-### 下一步：注册新JDK并保留全局选择
+### 注册新JDK并保留全局选择（用户已完成）
 ```sh
 jenv add /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
 jenv add /Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home
@@ -107,4 +107,35 @@ jenv versions
 jenv version
 java -version
 ```
-如通用别名已存在，保留既有别名，不使用force覆盖；检查实际生成的完整别名。下一步用JENV_VERSION=<实际完整别名> jenv which java/javac 及 JENV_VERSION=<实际完整别名> java -version 验证临时选择，不更改全局设置。用户尚未执行此步骤。
+如通用别名已存在，保留既有别名，不使用force覆盖；检查实际生成的完整别名。下一步用JENV_VERSION=<实际完整别名> jenv which java/javac 及 JENV_VERSION=<实际完整别名> java -version 验证临时选择，不更改全局设置。用户已完成注册，下一步临时选择验证如下。
+
+### 临时选择与多版本编译运行（待执行）
+```sh
+for V in temurin64-21.0.13.1 temurin64-25.0.5.1; do
+    echo "=== $V ==="
+    JENV_VERSION="$V" jenv which java
+    JENV_VERSION="$V" jenv which javac
+    JENV_VERSION="$V" java -version
+    JENV_VERSION="$V" javac -version
+done
+jenv version
+java -version
+```
+预期分别为新Temurin21/25，命令完成后全局仍Zulu8。确认路径后，在仓库根目录执行（若本地尚未同步讲义，先安全检查git status及同步main，不覆盖本地改动）：
+```sh
+SRC=part01-foundation/chapter02-multi-jdk-environment/lesson02-01/examples/JdkProbe.java
+JDK8=$(jenv prefix zulu64-1.8.0.442)
+JDK21=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+JDK25=/Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home
+OUT=$(mktemp -d)
+mkdir -p "$OUT/8" "$OUT/21" "$OUT/25"
+"$JDK8/bin/javac" -d "$OUT/8" "$SRC" && "$JDK8/bin/java" -cp "$OUT/8" JdkProbe
+"$JDK21/bin/javac" -d "$OUT/21" "$SRC" && "$JDK21/bin/java" -cp "$OUT/21" JdkProbe
+"$JDK25/bin/javac" -d "$OUT/25" "$SRC" && "$JDK25/bin/java" -cp "$OUT/25" JdkProbe
+for V in 8 21 25; do
+    echo "=== Class compiled by $V ==="
+    "$JDK25/bin/javap" -v -classpath "$OUT/$V" JdkProbe | grep -E 'major version|minor version'
+done
+"$JDK25/bin/java" -cp "$OUT/8" JdkProbe
+```
+先确认SRC存在、JDK8解析正确及工具可执行再编译；预期默认major52/65/69、minor0，8产物在25运行本例成功且运行时属性变为25，class本身仍52。若失败停止并保留错误，不将预期写成实测。用户待提交。11/17/27按课程优先级另行补齐或记录延期。
