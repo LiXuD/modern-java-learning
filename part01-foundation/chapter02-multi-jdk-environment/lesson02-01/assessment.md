@@ -5,7 +5,8 @@
 - [x] 本机盘点并确认实际JDK与工具链（用户输出已核对）
 - [x] 核对原生架构并选定8基线（已有原生Zulu8）
 - [x] jenv状态核查（健康检查通过）
-- [ ] 8/21/25可用并记录完整版本、发行商、架构
+- [x] Temurin21/25安装（用户java_home及系统目录证据）
+- [ ] 8/21/25可用并记录完整版本、发行商、架构（21/25实际工具执行待验证）
 - [ ] 11/17/27按需验证或记录延期理由
 - [ ] JdkProbe真实8/25编译与运行、Class版本验证
 - [ ] 解释安装与默认选择、项目SDK、Maven JVM的边界
@@ -38,3 +39,7 @@
 
 ## 实验 A 补充：jenv 健康检查（2026-12-14）
 用户实际输出：jenv 0.5.5；全局配置选中 zulu64-1.8.0.442；注册列表包括 system、8/17/18/21/25 的版本及发行商别名；doctor 三项 OK（无 JAVA_HOME、PATH 命令为 shims、正确加载）；which java/javac 均指向所选 Zulu8 的 jenv 版本目录；插件目录无输出。确认全局选择、命令代理正常，未见启用 export 插件，与 JAVA_HOME 未设置一致；具体 Maven 启动机制尚未实测。别名不是独立安装，同主版本新增发行商时可能出现通用别名冲突，注册后检查实际指向，优先选完整且含发行商的名称。官方参考 [jenv README](https://github.com/jenv/jenv)、[temurin@21](https://formulae.brew.sh/cask/temurin@21)、[temurin@25](https://formulae.brew.sh/cask/temurin@25)，2026-12-14重新检索。暂不启用 export、不改 global/local/shell；后续2.2受控配置，Maven实际JVM及toolchain留2.4核验。下一步用户检查brew info后安装两个cask，再提交java_home -V和系统级JDK目录列表，按实际新JDK路径验证并注册。安装结果尚未提交；本机Probe及完整验收仍待完成。仅保留技术摘要，不记录个人绝对路径。
+
+## 实验 B：Temurin 21/25 安装确认（2026-12-14）
+用户java_home -V由5增至7套注册JDK，另外保留此前发现的Homebrew OpenJDK。新增系统级Temurin21.0.13.1、25.0.5.1，均arm64，供应商Eclipse Adoptium，目录分别为 /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home 与 temurin-25.jdk/Contents/Home；java_home默认选新25。jenv注册列表仍无新版本，全局Zulu8及java -version不变。仅确认安装与发现，尚未执行新java/javac、jlink、Probe、jenv add；不记录个人路径。
+用户报告21下载约200MB、25约137MB，约减少31.5%，与Adoptium官方JEP493打包变化一致，但未独立核验具体下载包大小/摘要。JDK24交付JEP493，发行商可在构建时启用；Temurin24起启用、25默认无jmods，仍是完整JDK并能从当前运行时镜像链接。本机对照jmods、lib/modules及jlink --verbose待执行。详见theory/experiments/references。OpenJDK JEP原页本次不可访问，依据Adoptium官方公告及Oracle GraalVM24 release notes交叉核对。

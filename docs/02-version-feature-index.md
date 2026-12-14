@@ -51,3 +51,5 @@ JDK9孵化模块、12预览机制；21/22 String Templates预览、23撤回；25
 
 ## 多版本环境补充（2.1，2026-12-14）
 8/11/17/21/25/27普通默认Class major为52/55/61/65/69/71；实际release和预览例外另见2.5/2.6。Temurin11/17/21/25/27优先ARM64；Apple Silicon缺8建议原生Zulu8（Temurin8 cask Intel需Rosetta），已有可用8保留。近期官方公告更新系列8u514/11.0.33.1/17.0.21.1/21.0.13.1/25.0.5.1/27.0.1.1，实际安装前重新核对。见 [2.1](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)。无新增JEP/API条目。
+
+2026-12-14：JDK24 JEP493允许构建时选择无JMOD链接能力，Temurin24起启用，25默认省略jmods，详见[2.1讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/theory.md)。

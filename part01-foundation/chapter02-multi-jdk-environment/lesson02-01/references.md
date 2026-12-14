@@ -10,3 +10,5 @@
 - 未访问用户本机、未在macOS执行安装；助手单一Linux21环境release8 Probe实测见experiments.md。未执行六版本或跨发行版实测。
 
 2026-12-14用户盘点补充：[jenv官方README](https://github.com/jenv/jenv)（版本选择、doctor、export插件）；[Homebrew Java运行时说明](https://docs.brew.sh/Language-Runtimes-and-Packages)（formula与macOS发现机制）。实际本机配置以用户输出为准，Maven包装器行为尚未单独核验。
+
+2026-12-14 JEP493补充：[Adoptium JDK24 JEP493公告](https://adoptium.net/en-GB/news/2025/08/eclipse-temurin-jdk24-JEP493-enabled)、[Temurin25 GA公告](https://adoptium.net/news/2025/09/eclipse-temurin-25-available/)、[Oracle GraalVM24 Release Notes](https://docs.oracle.com/en/graalvm/jdk/24/docs/release-notes/)、[JEP493](https://openjdk.org/jeps/493)（原页直开失败）、[Homebrew temurin@25](https://formulae.brew.sh/cask/temurin@25)。两篇Adoptium官方正文已打开核对；实际PKG字节数/签名、本机jmods/jlink尚未验证。

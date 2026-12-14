@@ -78,7 +78,7 @@ java -cp out RuntimeStructure
 
 ## 实验 3：jlink 自定义运行时（JDK 9+）
 
-源码：[Hello.java](examples/Hello.java)。要求完整 JDK 25、包含 jlink 和 java.base 模块来源（典型发行版有 jmods）。输出目录 my-runtime 必须尚不存在；重复实验使用不同目录或自行确认删除旧的实验镜像。
+源码：[Hello.java](examples/Hello.java)。要求完整 JDK 25、包含 jlink 和 java.base 模块来源。传统构建通常有 jmods；JDK24 JEP493 支持从当前运行时镜像链接，Temurin24起启用、25默认无 jmods，不影响本机此实验，见[2.1补充](../../chapter02-multi-jdk-environment/lesson02-01/theory.md)。输出目录 my-runtime 必须尚不存在；重复实验使用不同目录或自行确认删除旧的实验镜像。
 
 ```sh
 jlink --add-modules java.base --output my-runtime

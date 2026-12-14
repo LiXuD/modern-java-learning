@@ -1,6 +1,6 @@
 # JEP 索引 V1.0
 
-课程重点 JEP 初始索引（98 条），不是 OpenJDK 完整 JEP 清单。每行版本表示该次交付版本；同一特性的多个预览/正式 JEP 分别列出。状态指该交付性质而非 JEP 网站的流程状态。26/27 编号待逐条核对后追加，先见版本索引和 Oracle 重大变化。每节开讲前核对原始 JEP、Release Notes 与规范。
+课程重点 JEP 初始索引（99 条），不是 OpenJDK 完整 JEP 清单。每行版本表示该次交付版本；同一特性的多个预览/正式 JEP 分别列出。状态指该交付性质而非 JEP 网站的流程状态。26/27 编号待逐条核对后追加，先见版本索引和 Oracle 重大变化。每节开讲前核对原始 JEP、Release Notes 与规范。
 
 | JEP | JDK | 特性 | 交付状态 | 课程章节 |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@
 | [220](https://openjdk.org/jeps/220) | 9 | Modular Run-Time Images | 正式 | 1.1、42 |
 | [261](https://openjdk.org/jeps/261) | 9 | Module System | 正式 | 20 |
 | [282](https://openjdk.org/jeps/282) | 9 | jlink | 正式 | 1.1、22 |
+| [493](https://openjdk.org/jeps/493) | 24 | Linking Run-Time Images without JMODs | 正式（构建时可选） | 1.1、2.1、22 |
 | [222](https://openjdk.org/jeps/222) | 9 | JShell | 正式 | 22 |
 | [269](https://openjdk.org/jeps/269) | 9 | Convenience Factory Methods for Collections | 正式 | 11 |
 | [193](https://openjdk.org/jeps/193) | 9 | Variable Handles | 正式 | 25 |
@@ -113,3 +114,5 @@
 2026-12-09（1.4）：359/384/395 由 [Oracle 25 语言变化表](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-summary.html) 核对；280 由 [String API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html) 与 [JDK9 StringConcatFactory](https://docs.oracle.com/javase/9/docs/api/java/lang/invoke/StringConcatFactory.html) 及 OpenJDK 作者源码历史交叉佐证。JEP 原页直接访问失败。Delivered 与特性正式/预览不同，见 [1.4](../part01-foundation/chapter01-java-evolution/lesson01-04/README.md)。
 
 2026-12-10（1.5）：机制 [JEP11](https://openjdk.org/jeps/11)、[JEP12](https://openjdk.org/jeps/12) 不计功能交付行；原页访问失败，见 [JVMS25 §4.1](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1)、[JDK25重大变化](https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-25.html)。新增338依据[16重大变化](https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-16.html)；27状态核对不新增未逐条核验JEP编号。String Templates撤回见[23发布说明](https://www.oracle.com/java/technologies/javase/23-relnote-issues.html)。
+
+2026-12-14（2.1）：JEP493新增索引，原页访问失败；依据 [Adoptium24公告](https://adoptium.net/en-GB/news/2025/08/eclipse-temurin-jdk24-JEP493-enabled) 与 [Temurin25公告](https://adoptium.net/news/2025/09/eclipse-temurin-25-available/) 及Oracle GraalVM24发布说明确认。Temurin默认省略jmods，不是所有发行版必然省略；用户本机实验待执行。
