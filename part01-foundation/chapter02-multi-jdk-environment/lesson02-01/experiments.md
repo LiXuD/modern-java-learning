@@ -69,3 +69,6 @@ mkdir -p "$OUT/8" "$OUT/25"
 
 ## E. 实测边界（2026-12-14）
 助手Linux x86_64、Debian OpenJDK 21.0.12.1+1-1-deb13u1-Debian，javac21.0.12.1：同源码javac --release 8 -d <临时输出> JdkProbe.java 成功（8 source/target obsolete警告），java运行输出java.vendor=Debian、java.specification.version=21、java.class.version=65.0、os.arch=amd64、probe=PASS；javap major52/minor0。未在macOS执行安装或java_home命令，未实测真实8/25/27及六版本并存、Maven或IDEA；用户本机验收待确认。用户逐步回传实际输出后更新assessment，不以助手测试代替。
+
+## 用户本机盘点后的调整（2026-12-14）
+见[验收记录](assessment.md)。已有原生Zulu8无需重复安装；先运行 `jenv version`、`jenv versions`、`jenv doctor`、`jenv which java`、`jenv which javac`、`jenv commands`，检查已启用插件（如 `ls -1 ~/.jenv/plugins`，以实际JENV_ROOT为准）。仅查询，不修改设置。随后 `brew info --cask temurin@21`、`brew info --cask temurin@25`，确认合适后逐条 `brew install --cask temurin@21`、`brew install --cask temurin@25`。重新盘点并从列表选确切Temurin目录分别运行java/javac，不能只用版本过滤。全局配置、jenv export插件及Maven对齐留至2.2；不卸载Homebrew OpenJDK或原有Oracle/GraalVM。

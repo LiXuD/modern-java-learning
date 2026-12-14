@@ -8,3 +8,5 @@
 - [Oracle macOS JDK 安装](https://docs.oracle.com/en/java/javase/25/install/installation-jdk-macos.html)：多版本、路径及java_home命令；具体Temurin路径看其官方PKG文档。java_home -F/-V等选项以本机man为准。
 - [JVMS 27](https://docs.oracle.com/javase/specs/jvms/se27/html/index.html)、[JVMS 25 §4.1](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1)、[javac25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html)、[javap25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html)。Class映射及工具沿用1.1/1.4/1.5已核验内容，并核对27规范入口；本节无新增功能JEP/API。
 - 未访问用户本机、未在macOS执行安装；助手单一Linux21环境release8 Probe实测见experiments.md。未执行六版本或跨发行版实测。
+
+2026-12-14用户盘点补充：[jenv官方README](https://github.com/jenv/jenv)（版本选择、doctor、export插件）；[Homebrew Java运行时说明](https://docs.brew.sh/Language-Runtimes-and-Packages)（formula与macOS发现机制）。实际本机配置以用户输出为准，Maven包装器行为尚未单独核验。

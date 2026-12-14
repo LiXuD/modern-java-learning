@@ -2,8 +2,8 @@
 
 2026-12-14：已讲授并归档完整分步指南；当前仅安排本机盘点第一步，等待用户提交实际输出。前章理论6/6、完整0/6；Docker延至23.5继续保留。用户曾提供Apple Silicon macOS、zsh、Homebrew及IDE/Maven已有安装的环境信息；实际JDK列表、架构、路径、版本尚未核实。个人绝对路径不归档。
 
-- [ ] 本机盘点并确认实际JDK与工具链
-- [ ] 核对原生架构并选定8基线
+- [x] 本机盘点并确认实际JDK与工具链（用户输出已核对）
+- [x] 核对原生架构并选定8基线（已有原生Zulu8）
 - [ ] 8/21/25可用并记录完整版本、发行商、架构
 - [ ] 11/17/27按需验证或记录延期理由
 - [ ] JdkProbe真实8/25编译与运行、Class版本验证
@@ -12,4 +12,25 @@
 - [ ] 完整验收
 - [ ] 第一章实验逐项补做（见chapter01-backlog.md）
 
-助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。下一步等待盘点结果，再决定安装缺少的JDK。2.2再配置切换方式。
+助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。当前盘点已通过；下一步诊断jenv并安装/验证Temurin21、25。2.2再配置切换方式。
+
+## 实验 A：用户本机盘点（2026-12-14）
+
+依据用户提交的真实终端输出，第一阶段盘点通过。仅保存技术摘要，省略用户名、个人绝对路径、无关应用及设备标识。
+
+- macOS 15.8.1，arm64，zsh，原生Homebrew（/opt/homebrew）。
+- java_home -V识别5套用户级JDK；系统级目录没有列出条目。Maven运行时另确认一套Homebrew OpenJDK。发现6套Java运行环境，不代表6套编译工具均验证。
+- java/javac经jenv shims，当前Zulu8，javac 1.8.0_442；JAVA_HOME未设置。macOS java_home默认Oracle25。Homebrew Maven 3.9.15实际运行于Homebrew OpenJDK25.0.2；PATH另有Maven3.6.3。jenv注册表/选择来源/插件及Maven包装脚本尚未检查，不断言具体原因。
+- Homebrew已安装formula maven和openjdk；保留Homebrew依赖，不卸载、不升级所有软件。
+
+| 主版本 | 发行版/构建 | 实际版本 | 架构 | 状态 |
+| --- | --- | --- | --- | --- |
+| 8 | Azul Zulu 8.84.0.15 | 1.8.0_442-b06 | arm64 | 当前java/javac实测；基线保留，后续评估安全补丁 |
+| 17 | Oracle OpenJDK | 17.0.2 | arm64 | 已发现，未执行验证，补丁旧 |
+| 18 | Oracle OpenJDK | 18.0.1.1 | arm64 | 已发现，非课程必需 |
+| 21 | Oracle GraalVM | 21.0.7+8.1 | arm64 | 已发现，保留，课程另装Temurin21 |
+| 25 | Oracle JDK | 25.0.2 | arm64 | 已发现，java_home默认，课程另装Temurin25 |
+| 25 | Homebrew OpenJDK | 25.0.2 | aarch64 | Maven运行实测，javac未单独验证 |
+| 11/27 | 未发现 | — | — | 按需补齐 |
+
+下一阶段：先检查 jenv version、versions、doctor、plugins（jenv无独立plugins命令时用jenv commands及本地启用插件目录）与which java/javac。用brew info --cask temurin@21/25确认后逐一安装两个原生ARM64 JDK，不改jenv global/local/shell设置，不启用插件或改zsh配置。安装后java_home -V并用确切新JDK Home的java/javac验证，避免同版本过滤选中Oracle/GraalVM。11/17/27按需补齐；现有17/18保留。已发现8/21/25不等于课程目标工具链均已验证。后续2.2处理jenv选择与JAVA_HOME同步，2.4区分Maven自身运行JDK和编译工具链。当前只验收盘点和8基线选择，尚未完成Probe、安装、其余实验或理论验收。参考[jenv官方文档](https://github.com/jenv/jenv)、[Homebrew temurin@21](https://formulae.brew.sh/cask/temurin@21)、[temurin@25](https://formulae.brew.sh/cask/temurin@25)，2026-12-14核对。未在用户机器执行任何命令。

@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-14 — 第2.1节本机盘点验收
+- 用户实际输出确认ARM64 macOS、Zulu8及jenv；java_home五套注册JDK、Maven另用Homebrew25；JAVA_HOME未设置，终端8与Maven25不同。
+- 盘点及8基线选择通过，保留既有安装，下一步检查jenv并安装验证Temurin21/25；不修改全局选择，不记录个人路径。其余实验待确认。
+
 ## 2026-12-14 — 第 2.1 节多版本环境实践指南
 - 新增macOS Apple Silicon分步盘点、按需安装、绝对路径验证、JdkProbe和实践练习、第一章遗留实验补做计划及验收记录；不公开个人路径或改用户本机。
 - 核对Temurin最新更新系列、PKG、Homebrew cask和Apple Silicon限制；8若已有保留，缺8推荐原生Zulu8，Temurin8 Intel需Rosetta；其他Temurin，27不长期依赖未版本化cask。此为课程选型调整非企业生产决定。
