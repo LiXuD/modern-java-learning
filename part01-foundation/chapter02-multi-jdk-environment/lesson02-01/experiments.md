@@ -73,7 +73,7 @@ mkdir -p "$OUT/8" "$OUT/25"
 ## 用户本机盘点后的调整（2026-12-14）
 见[验收记录](assessment.md)。已有原生Zulu8无需重复安装；先运行 `jenv version`、`jenv versions`、`jenv doctor`、`jenv which java`、`jenv which javac`、`jenv commands`，检查已启用插件（如 `ls -1 ~/.jenv/plugins`，以实际JENV_ROOT为准）。仅查询，不修改设置。随后 `brew info --cask temurin@21`、`brew info --cask temurin@25`，确认合适后逐条 `brew install --cask temurin@21`、`brew install --cask temurin@25`。重新盘点并从列表选确切Temurin目录分别运行java/javac，不能只用版本过滤。全局配置、jenv export插件及Maven对齐留至2.2；不卸载Homebrew OpenJDK或原有Oracle/GraalVM。
 
-## 安装后实操补充：确认工具及JEP493（用户待执行）
+## 安装后实操补充：确认工具及JEP493（用户已实测）
 已确认21/25安装；使用确切系统目录，避免同版本的其他发行版。
 ```sh
 JDK21=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
@@ -97,4 +97,14 @@ done
 LAB=$(mktemp -d)
 "$JDK25/bin/jlink" --add-modules java.base --output "$LAB/runtime25" --verbose && "$LAB/runtime25/bin/java" -version
 ```
-预期从当前运行时镜像链接并可运行。此为用户待验证的预期，不是实测。后续按实际版本名称注册：jenv add "$JDK21"、jenv add "$JDK25"、jenv versions；注册可能产生通用版本别名冲突，不改global/local/shell、不启用export，检查全局仍Zulu8；使用实际生成的发行商完整名称，不猜别名。当前未确认注册或实验结果。
+用户已实测从当前运行时镜像链接并成功启动，实际结果见[验收记录](assessment.md)。后续按实际版本名称注册：jenv add "$JDK21"、jenv add "$JDK25"、jenv versions；注册可能产生通用版本别名冲突，不改global/local/shell、不启用export，检查全局仍Zulu8；使用实际生成的发行商完整名称，不猜别名。工具链与JEP493已实测；当前未确认jenv注册及Probe结果。
+
+### 下一步：注册新JDK并保留全局选择
+```sh
+jenv add /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+jenv add /Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home
+jenv versions
+jenv version
+java -version
+```
+如通用别名已存在，保留既有别名，不使用force覆盖；检查实际生成的完整别名。下一步用JENV_VERSION=<实际完整别名> jenv which java/javac 及 JENV_VERSION=<实际完整别名> java -version 验证临时选择，不更改全局设置。用户尚未执行此步骤。

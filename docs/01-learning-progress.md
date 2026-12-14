@@ -8,9 +8,9 @@
 - 当前章：第 02 章 多版本开发环境
 - 当前节：2.1 JDK 8、11、17、21、25、27 环境管理
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档1/7，理论验收0/7，完整验收0/7（2.1本机盘点通过，Temurin21/25安装已发现，执行验证和实践待确认）
+- 第 02 章：已讲授/归档1/7，理论验收0/7，完整验收0/7（2.1本机盘点通过，Temurin21/25安装及工具链验证通过，jenv注册与编译运行实验待确认）
 - 下一节：2.2 JAVA_HOME 与版本切换
-- 下一步：2.1本机盘点通过（原生Zulu8保留；终端8与Maven25不一致），jenv健康检查已通过，保留全局Zulu8；Temurin21/25安装已确认，下一步绝对路径验证工具、对照JMOD并注册jenv；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.1本机盘点通过（原生Zulu8保留；终端8与Maven25不一致），jenv健康检查已通过，保留全局Zulu8；Temurin21/25实际工具与JEP493实验通过，下一步注册jenv并验证别名，再进行JdkProbe；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -117,7 +117,7 @@
 
 | 编号 | 小节 | 讲授/归档 | 实验/验收 |
 | --- | --- | --- | --- |
-| 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25安装已确认，工具执行、jenv注册及验收待完成；助手Linux21单环境Probe实测 |
+| 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册及Probe待完成；助手Linux21单环境Probe实测 |
 | 2.2 | JAVA_HOME 与版本切换 | 未开始 | 待做 |
 | 2.3 | IDEA 多 SDK 配置 | 未开始 | 待做 |
 | 2.4 | Maven Toolchains | 未开始 | 待做 |
@@ -130,7 +130,8 @@
 - [x] 原生架构及8基线选择（已有Zulu8）
 - [x] 核查jenv状态（0.5.5，健康检查通过，全局Zulu8）
 - [x] Temurin21/25安装（java_home及系统目录输出确认）
-- [ ] Temurin21/25实际java/javac、jlink与jenv注册验证（当前任务）
+- [x] Temurin21/25实际java/javac/jlink版本及ARM64核验；JEP493本地链接实测通过
+- [ ] 注册Temurin21/25到jenv并核对实际路径（当前任务）
 - [ ] 11/17/27按需验证或记录延期原因
 - [ ] JdkProbe实际编译运行、javap版本核对
 - [ ] 实践与理论验收
@@ -222,3 +223,5 @@
 2026-12-14：用户实际jenv检查通过，0.5.5，全局选择zulu64-1.8.0.442，java/javac均经shims，插件目录无输出，JAVA_HOME未设置。保留当前全局设置，export同步及Maven对齐留至2.2/2.4；下一步安装Temurin21/25并按准确路径验证。未确认新JDK安装或Probe实测。
 
 2026-12-14：用户安装Temurin21.0.13.1与25.0.5.1，均ARM64且被java_home识别；全局Zulu8不变，新JDK尚未注册jenv。用户观察下载包约200MB与137MB；官方Adoptium确认24+启用JEP493，25默认不附jmods，解释约31.5%体积差异；本机目录和jlink运行待核验。补充JEP493索引及1.1实验边界，无新增API条目。
+
+2026-12-14：用户本机实测Temurin21.0.13.1+2和25.0.5.1+2工具版本、ARM64通过；21 JMOD 79M/总335M，25无JMOD/总294M；25 jlink从运行时镜像链接java.base并成功启动。1.1实验3部分证据已归档，Hello/模块列表/体积仍待补做；下一步jenv注册及Probe。未将2.1或第一章完整验收标为完成。

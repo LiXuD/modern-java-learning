@@ -88,7 +88,7 @@ javac -d out examples/Hello.java
 ./my-runtime/bin/java -cp out Hello
 ```
 
-若模块找不到，确认完整 JDK 的 JAVA_HOME，并尝试显式指定 --module-path "$JAVA_HOME/jmods"。预期模块列表包含 java.base@25.0.X，Hello 输出 Hello, Modern Java!。通常不含 javac。
+若模块找不到，确认实际调用的完整 JDK；仅在对应 JDK 确有 jmods 时尝试显式指定 --module-path "$JAVA_HOME/jmods"，不要混用其他版本的 JMOD。启用 JEP493 且无 jmods 的构建直接从当前运行时镜像链接。预期模块列表包含 java.base@25.0.X，Hello 输出 Hello, Modern Java!。通常不含 javac。
 
 比较大小（JAVA_HOME 必须指向本次完整 JDK）：
 
@@ -122,7 +122,9 @@ mkdir -p out8 out25
 | --- | --- | --- | --- |
 | java.version、java.home、java.class.version | 待填 | 待填 | 未确认 |
 | String.class 资源 URI | 待填 | 待填 | 未确认 |
-| jlink 模块列表、Hello 输出、体积 | 不适用 | 待填 | 未确认 |
+| jlink 模块列表、Hello 输出、体积 | 不适用 | 25.0.5.1+2 已成功链接及启动 | 部分实测，模块列表、Hello及体积待补 |
 | 字节码及跨版本运行 | 待填 | 待填 | 未确认 |
 
 提交记录前检查输出中是否包含用户名、内部安装路径等不宜公开的信息，必要时脱敏。
+
+2026-12-14 用户本机部分实测：Temurin25.0.5.1+2-LTS ARM64，无jmods，jlink --add-modules java.base --verbose 显示从当前运行时映像链接，新生成运行时java -version成功；完整JDK约294M。证据见[2.1验收记录](../../chapter02-multi-jdk-environment/lesson02-01/assessment.md)。尚未提交--list-modules、Hello程序输出及定制镜像占用；不标记整个实验3或1.1完成。

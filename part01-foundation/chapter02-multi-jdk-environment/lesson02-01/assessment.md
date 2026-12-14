@@ -6,7 +6,9 @@
 - [x] 核对原生架构并选定8基线（已有原生Zulu8）
 - [x] jenv状态核查（健康检查通过）
 - [x] Temurin21/25安装（用户java_home及系统目录证据）
-- [ ] 8/21/25可用并记录完整版本、发行商、架构（21/25实际工具执行待验证）
+- [x] 8/21/25工具链可用并记录完整版本、发行商、架构（用户实际版本查询）
+- [x] JEP493目录对照及Temurin25本地jlink生成/启动验证
+- [ ] 新Temurin21/25注册jenv并核对实际路径
 - [ ] 11/17/27按需验证或记录延期理由
 - [ ] JdkProbe真实8/25编译与运行、Class版本验证
 - [ ] 解释安装与默认选择、项目SDK、Maven JVM的边界
@@ -14,7 +16,7 @@
 - [ ] 完整验收
 - [ ] 第一章实验逐项补做（见chapter01-backlog.md）
 
-助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。当前盘点已通过；下一步诊断jenv并安装/验证Temurin21、25。2.2再配置切换方式。
+助手Linux21 release8 Probe实测通过，用户实验未完成；没有改动用户本地环境。盘点、jenv健康检查、Temurin21/25安装及工具验证已通过；下一步注册jenv并执行Probe。2.2再配置切换方式。
 
 ## 实验 A：用户本机盘点（2026-12-14）
 
@@ -43,3 +45,21 @@
 ## 实验 B：Temurin 21/25 安装确认（2026-12-14）
 用户java_home -V由5增至7套注册JDK，另外保留此前发现的Homebrew OpenJDK。新增系统级Temurin21.0.13.1、25.0.5.1，均arm64，供应商Eclipse Adoptium，目录分别为 /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home 与 temurin-25.jdk/Contents/Home；java_home默认选新25。jenv注册列表仍无新版本，全局Zulu8及java -version不变。仅确认安装与发现，尚未执行新java/javac、jlink、Probe、jenv add；不记录个人路径。
 用户报告21下载约200MB、25约137MB，约减少31.5%，与Adoptium官方JEP493打包变化一致，但未独立核验具体下载包大小/摘要。JDK24交付JEP493，发行商可在构建时启用；Temurin24起启用、25默认无jmods，仍是完整JDK并能从当前运行时镜像链接。本机对照jmods、lib/modules及jlink --verbose待执行。详见theory/experiments/references。OpenJDK JEP原页本次不可访问，依据Adoptium官方公告及Oracle GraalVM24 release notes交叉核对。
+
+## 实验 C：Temurin 工具链与 JEP493 本机实测（2026-12-14）
+
+依据用户实际 macOS ARM64 终端输出，两个目标JDK的java、javac、jlink版本查询均成功，file确认Mach-O 64-bit executable arm64。
+
+| 项目 | Temurin21 | Temurin25 |
+| --- | --- | --- |
+| 完整运行时构建 | 21.0.13.1+2-LTS | 25.0.5.1+2-LTS |
+| javac及jlink版本查询 | 21.0.13.1 | 25.0.5.1 |
+| JMOD目录 | 79M | 不存在 |
+| lib/modules | 134M | 138M |
+| JDK Home安装占用 | 335M | 294M |
+
+du -sh为近似磁盘占用，25较21少41M，约12.24%；其他文件差额估算122M/156M，不能将79M JMOD减少全部计为净节省，也不能由跨版本总量严格隔离JEP493的贡献。此前报告的下载约200MB/137MB仍为用户近似值，未核验实际下载包字节数或摘要。
+
+用户以Temurin25的jlink执行 --add-modules java.base --output <临时目录>/runtime25 --verbose，输出“基于当前运行时映像进行链接”和“java.base jrt:/java.base （运行时映像）”，随后新运行时bin/java -version成功，显示25.0.5.1+2-LTS。这验证了本机JEP493从当前运行时镜像链接的能力；不意味着所有发行商都省略JMOD，未测试跨平台链接、21实际链接、完整业务兼容或安全性。21仅验证jlink版本查询。1.1实验3获得部分证据，模块列表、Hello运行和定制镜像体积仍需补做。
+
+8/21/25核心工具链的身份、架构、java/javac已确认；JdkProbe编译、执行及javap仍待完成。下一步将两个新JDK准确路径注册到jenv并核对实际别名和路径，保留全局Zulu8，不启用export或改变global/local/shell。11/17/27仍待按需安装或明确延期。无新增联网核验或助手代替用户实验。
