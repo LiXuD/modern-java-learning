@@ -20,3 +20,6 @@ Maven JVM、项目编译器、--release目标、IDE项目SDK与部署JVM是不�
 默认全局Zulu8，学习25，历史21，临时目录验证local、子目录继承、shell覆盖及恢复、单命令覆盖；之后经用户决定是否将真实学习项目设local25。先检查git status、已有.java-version/.jenv-version，不覆盖未提交文件；不由助手创建根配置或修改真实项目。共享文件需团队同意，私有设置可选择本地排除规则（不擅自改.gitignore）。固定别名的代价是更新需维护。企业CI明确安装及验证JDK、Maven版本和toolchain；不要随意修改全局配置、启用插件或升级软件。现有8可能补丁旧，仅用于实验，不据此批准生产。
 ## 6. 误区与恢复
 echo JAVA_HOME不证明实际java；which/command -v可能仅显示shim，jenv which java/javac与版本输出更可靠。jenv global不能覆盖local/shell，jenv shell --unset只清会话选择；不在真实项目运行local --unset而删除已有配置。启用export会影响新终端中依赖JAVA_HOME的工具，先基线对照；若要恢复此前无插件状态，jenv disable-plugin export，关闭测试终端、新开终端验证（旧Shell钩子可能残留）；不要自动修改启动文件。若启用后无JAVA_HOME，先看jenv doctor、插件目录、jenv javahome、precmd_functions和初始化顺序，不反复追加配置。系统GUI不自动继承终端环境。本节所有新操作待用户执行。
+
+## 7. 本机包装器实测补充（2026-12-16）
+A实验已确认本机Maven3.9.15包装器第2行使用 `JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home}"` 前置赋值，exec实际mvn脚本，传递带引号的$@；当前JAVA_HOME未设置，mvn -version显示Homebrew25.0.2，而jenv的java/javac为Zulu8。:-不检查路径合法性，非空传入值优先；B显式覆盖运行时仍需实测，下游mavenrc未核查。详见[验收记录](assessment.md)。

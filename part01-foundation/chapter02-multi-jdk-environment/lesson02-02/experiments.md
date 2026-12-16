@@ -1,6 +1,6 @@
 # 分步实践（macOS zsh + jenv0.5.5）
 
-## A. 当前基线（第一步，仅查询）
+## A. 当前基线（用户已实测通过，2026-12-16）
 ```sh
 echo "=== shell / jenv ==="
 echo "SHELL=$SHELL"
@@ -115,3 +115,5 @@ JAVA_HOME="$JDK25" "$JDK25/bin/java" -cp "$OUT22" EnvironmentProbe
 ## G. 真实学习项目配置（经用户确认）
 先git status --short，检查根目录是否已有.java-version/.jenv-version、是否已跟踪。只有用户决定采用目录级配置后才执行jenv local temurin64-25.0.5.1；不覆盖既有配置，不自动提交个人别名，不改仓库根目录文件。进入/离开项目分别验证。IDE/Maven toolchain及团队约定后续课程解决。
 本节新命令与Java示例未实际运行；2.1历史实测已归档，本节用户待执行。先提交A/B，再逐项验收，不要求一次全部完成。
+
+2026-12-16：A输出已收到，包装器机制确认，B显式覆盖及后续实验待执行；见[验收记录](assessment.md)。

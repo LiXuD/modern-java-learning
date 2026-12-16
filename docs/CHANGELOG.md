@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-16 — 第2.2节 Maven 启动基线验收
+- 用户本机输出确认jenv0.5.5全局Zulu8、三环境变量未设置、插件目录无输出；Maven3.9.15使用Homebrew OpenJDK25.0.2。
+- 包装器实际源码确认JAVA_HOME未设或为空时回退Homebrew OpenJDK，非空则传给exec的Maven启动脚本；显式覆盖实测B仍待确认，未修改本机配置，不记录个人路径。
+
 ## 2026-12-14 — 第2.2节 JAVA_HOME 与版本切换
 - 核验jenv0.5.5标签源码、zsh启动、Maven和Homebrew官方资料，区分PATH/shim、JAVA_HOME/java.home、作用域及Maven JVM；指出export precmd复合命令边界。
 - 新增讲义、分步实验、EnvironmentProbe、练习答案与验收；用户先做A/B基线及显式对照。保留全局Zulu8，不修改根.java-version，不启用插件或改本机配置；后续实验未执行。
