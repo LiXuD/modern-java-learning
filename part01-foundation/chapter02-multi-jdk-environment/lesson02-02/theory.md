@@ -23,3 +23,6 @@ echo JAVA_HOME不证明实际java；which/command -v可能仅显示shim，jenv w
 
 ## 7. 本机包装器实测补充（2026-12-16）
 A实验已确认本机Maven3.9.15包装器第2行使用 `JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home}"` 前置赋值，exec实际mvn脚本，传递带引号的$@；当前JAVA_HOME未设置，mvn -version显示Homebrew25.0.2，而jenv的java/javac为Zulu8。:-不检查路径合法性，非空传入值优先；B显式覆盖运行时仍需实测，下游mavenrc未核查。详见[验收记录](assessment.md)。
+
+## 8. Maven显式JAVA_HOME实测（2026-12-16）
+B通过：同一Maven3.9.15在显式Zulu1.8.0_442与Temurin25.0.5.1下均启动成功，命令结束后JAVA_HOME仍未设置、全局Zulu8未改变，默认Maven再次运行Homebrew25.0.2。与A包装器源码一致，验证了前置环境赋值的作用域及默认JDK可覆盖；不推定项目或插件兼容性。见[验收](assessment.md)。

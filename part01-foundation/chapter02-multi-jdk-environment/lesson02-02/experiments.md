@@ -24,7 +24,7 @@ grep -nE 'JAVA_HOME|exec ' /opt/homebrew/bin/mvn
 ```
 如grep无匹配或路径不存在，保留错误；不读取/发送整个env、PATH、配置文件或凭据。用户回传输出后再进行启用插件。此前状态是全局8、JAVA_HOME未设置、Maven曾使用Homebrew25，实际以本次为准。
 
-## B. Maven显式JAVA_HOME对照（未改父Shell）
+## B. Maven显式JAVA_HOME对照（用户实测通过，未改父Shell）
 ```sh
 JAVA_HOME="$(jenv prefix zulu64-1.8.0.442)" /opt/homebrew/bin/mvn -version
 JAVA_HOME="$(jenv prefix temurin64-25.0.5.1)" /opt/homebrew/bin/mvn -version
@@ -116,4 +116,4 @@ JAVA_HOME="$JDK25" "$JDK25/bin/java" -cp "$OUT22" EnvironmentProbe
 先git status --short，检查根目录是否已有.java-version/.jenv-version、是否已跟踪。只有用户决定采用目录级配置后才执行jenv local temurin64-25.0.5.1；不覆盖既有配置，不自动提交个人别名，不改仓库根目录文件。进入/离开项目分别验证。IDE/Maven toolchain及团队约定后续课程解决。
 本节新命令与Java示例未实际运行；2.1历史实测已归档，本节用户待执行。先提交A/B，再逐项验收，不要求一次全部完成。
 
-2026-12-16：A输出已收到，包装器机制确认，B显式覆盖及后续实验待执行；见[验收记录](assessment.md)。
+2026-12-16：A/B实测通过，Maven分别运行Zulu8、Temurin25，默认环境仍Homebrew25且父Shell JAVA_HOME未设置；C/D及后续验收待执行。见[验收记录](assessment.md)。

@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-16 — 第2.2节 Maven 显式JAVA_HOME对照验收
+- 用户实测Maven3.9.15分别在Zulu8与Temurin25启动成功，结束后JAVA_HOME未设置、全局Zulu8及默认Maven Homebrew25.0.2不变。
+- 证实本机包装器覆盖机制及命令级环境变量作用域；仅验证Maven启动，构建及插件兼容性未验证。下一步export插件配置、新终端核验，未修改本机或真实项目配置，不记录个人路径。
+
 ## 2026-12-16 — 第2.2节 Maven 启动基线验收
 - 用户本机输出确认jenv0.5.5全局Zulu8、三环境变量未设置、插件目录无输出；Maven3.9.15使用Homebrew OpenJDK25.0.2。
 - 包装器实际源码确认JAVA_HOME未设或为空时回退Homebrew OpenJDK，非空则传给exec的Maven启动脚本；显式覆盖实测B仍待确认，未修改本机配置，不记录个人路径。
