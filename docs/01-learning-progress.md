@@ -10,7 +10,7 @@
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
 - 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3用户IDE实验及理论待验收；11/17/27按需延期）
 - 下一节：2.4 Maven Toolchains
-- 下一步：2.3 [A2 核对 About 与 JDK 候选](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#idea-check)，再进入 B，复用 Zulu 8、按需登记 Temurin 21/25 并创建隔离项目；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.3 [B 创建隔离工程并登记 SDK](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#idea-lab)，复用 Zulu 8、按需登记 Temurin 21/25 并创建隔离项目；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -119,7 +119,7 @@
 | --- | --- | --- | --- |
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
 | 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，补充验收8/10；理论及完整验收通过（F选做、G实际项目配置未执行） |
-| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A1 本机盘点及命令行对照完成，A2 界面、B–E 及理论待验收 |
+| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A1 本机盘点及 A2 用户界面核对通过，B–E 及理论待验收 |
 | 2.4 | Maven Toolchains | 未开始 | 待做 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
 | 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
@@ -152,7 +152,7 @@
 
 ## 2.3 学习验收
 - [x] A1 [本机安装、启动日志、已登记 SDK、外部 shell](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#mac-baseline)
-- [ ] A2 About、SDK 界面及适用的项目设置
+- [x] A2 [About、已登记与自动检测 SDK](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#idea-observed)，项目设置在 B–E 分项核验
 - [ ] B 注册/复用8/21/25，独立IDE实验项目
 - [ ] C 模块SDK、语言/目标、Run JRE与Class产物
 - [ ] D Maven Importer/Runner及产物验证
@@ -277,3 +277,5 @@
 2026-12-16：2.3讲授并归档，核验JetBrains SDK、Module、Java Compiler、JBR、Maven、Terminal及Java25支持等官方文档；IDE版本未确认。助手Linux21执行Probe --release8及默认21编译运行PASS，Class52/65与javap一致；不代替用户IDE/Maven/macOS实验。先A只读盘点，后续隔离项目；不改根POM或.java-version、真实项目、全局Importer/JBR。第二章讲授3/7、理论/完整2/7；第一章及延期保持，无新增JEP/API。
 
 2026-12-16：2.3 A1 助手在学习用 Mac 上确认 IDEA 2026.1、近期启动 JBR 25.0.2、已登记 Zulu 8、GraalVM 21、OpenJDK 17。两套 Temurin 已安装，未见保存条目。修正隔离示例 JDK 8 下受外部 source/target 21 影响的问题，8/21/25 命令行及 Maven 离线对照通过。A2 等待界面核对，IDE 实操及理论未验收。第二章讲授 3/7，理论及完整验收各 2/7。
+
+2026-12-16：2.3 A2 用户界面核对通过。已登记三项，检测列表含两套 Temurin。已核实 Homebrew 三个别名指向同一安装，jenv Zulu 可复用。下一步 B，尚未验收项目、模块、Maven 或 IDE Terminal。第二章理论与完整验收各 2/7。

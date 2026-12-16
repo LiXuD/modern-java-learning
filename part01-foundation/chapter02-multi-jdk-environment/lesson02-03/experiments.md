@@ -2,7 +2,7 @@
 
 先A并提交结果，再按实际IDE版本进行B–E。不要同时改真实项目、Shell启动文件或全局Importer；若界面不同先记录，勿盲改。保持全局Zulu8、export启用。无须安装新的JDK。默认使用独立原生IntelliJ构建项目与另一个Maven实验项目，不创建课程根POM。
 
-## A. 只读环境盘点（当前任务）
+## A. 只读环境盘点
 
 <a id="idea-check"></a>
 ### A2 · 在本机核对界面，约 3 分钟
@@ -29,10 +29,16 @@ done
 ```
 5. 若当前有IDE项目，在其新开Terminal中执行 `jenv version; echo "JAVA_HOME=${JAVA_HOME:-未设置}"; type -a java javac mvn; java -version; javac -version; mvn -version`，记录当前项目、终端与外部差异（不公开真实项目名）。无IDE项目则稍后C/E检查。该结果不能证明IDE Runner或Application JRE。
 
+<a id="idea-lab"></a>
 ## B. 注册已安装JDK及创建独立工程
-选择File > New > Project > Java，Build system=IntelliJ（非Maven/Gradle），位置使用仓库外自建实验目录idea-sdk-lab，JDK选Temurin25，关闭示例代码及Create Git repository选项（如果有）。若25未注册，Add JDK from disk选A所得真实JDK Home；macOS文件选择可用⌘⇧G输入路径。JDK8 Home需有bin/javac，不能选择jre。也可在Project Structure > SDKs通过+ Add JDK注册；三个发行商明确，复用已经指向相同安装的条目，不改已有共享SDK。新增SDK注册是IDE应用级操作，按需增加，不删除旧条目。若IDE不能识别25或没有25正式语言级别，先反馈版本与错误，勿擅自更新。Project SDK25，Project language level=25正式非preview。默认Boot Runtime不改。
 
-本机选取提示：先在新建向导确认 JDK 为 Temurin 25.0.5.1，创建后在 SDKs 补齐 Temurin 21.0.13.1。若需手动定位，分别使用以下系统安装目录。Zulu 8 的已有条目 zulu-1.8 可直接复用。不要改名或覆盖 graalvm-jdk-21。
+根据 [A2 的候选列表](assessment.md#idea-observed)，按以下顺序操作。若还停留在已有项目的设置页，先 Cancel，避免把 Project SDK 的变更落到原工程。
+
+1. **新建实验工程**。从欢迎页 New Project 或 File > New > Project 进入 Java 向导。工程名 `idea-sdk-lab`，位置选在课程仓库和业务项目之外。Build system 选 IntelliJ，取消 Git 和示例代码。展开 JDK，选择 **Eclipse Temurin 25.0.5 · aarch64**，核对目录尾部为 `temurin-25.jdk` 再创建。若提示打开方式，选新窗口。
+2. **补齐 SDK**。在实验工程打开 File > Project Structure > Platform Settings > SDKs。确认 Temurin 25 已登记。点击 +，选择 **Eclipse Temurin 21.0.13 · aarch64**，核对 `temurin-21.jdk`。若已登记同一安装则复用。保留 `zulu-1.8`，不重复添加 jenv 的 Zulu 候选。SDK 登记可供多个项目使用，不修改已有条目的名称或路径。
+3. **核对项目默认值**。Project Settings > Project 中选 Temurin 25，Language level 选 25 正式版，或确认 SDK default 解析为 25 正式版。Apply 后 OK，重新打开复核。记录两套 Temurin 的 SDK 名称、目录末段、Project SDK 和 Language level，模块留给 C。
+
+**找不到候选时**　选择 Add JDK from Disk，按 ⌘⇧G 输入下方真实 Home。若无法识别 25 或没有 25 正式语言级别，记录版本和错误，先不要升级或改 Boot Runtime。
 
 ```text
 /Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home

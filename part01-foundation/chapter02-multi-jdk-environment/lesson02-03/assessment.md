@@ -3,7 +3,7 @@
 
 2.1与2.2核心完整验收通过：2.1思考29/30；2.2首次32/40、补充8/10；已启用export并确认precmd边界。全局Zulu8、Temurin21/25及Homebrew Maven3.9.15已验证。当前IDEA具体版本、JBR、SDK列表、Importer/Runner配置未确认。课程讲授及归档完成；用户实际验收尚未开始。
 - [x] A1 本机安装、最近启动日志、持久化 SDK 清单与外部交互 shell 盘点
-- [ ] A2 About 与界面核对，已有项目时补充 IDE 设置及 Terminal
+- [x] A2 About、已注册及检测到的 SDK 界面核对。项目及终端配置在隔离工程分项验证
 - [ ] B 注册或复用三套真实JDK，独立IntelliJ构建项目
 - [ ] C 三模块SDK、语言/目标、Run JRE、Class头及8产物在25运行
 - [ ] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
@@ -41,4 +41,18 @@
 
 **保留失败证据**　原 POM 在 25 上生成 52.0，在 8 上复现“无效的目标发行版 21”。本机用户设置提供 source/target 21，编译插件实际收到 release=8、source=21、target=21。保持原 POM，仅本次覆盖 source/target 为 8，或仅改用临时空用户设置，两组均生成 52.0 并在 8 上运行通过。修订后的 POM 在原有设置下通过上表三组测试。未写用户设置，未调整 jenv、IDE、真实工程或根构建。
 
-**续学位置**　[A2 界面核对](experiments.md#idea-check)。Project/Module、Application、IDE Terminal、Importer 和 Runner 尚无本轮界面或执行证据，B–E、四道题及综合验收保持待办。
+<a id="idea-observed"></a>
+## 2026-12-16 用户界面实测 · A2 通过
+
+用户提交的 About 显示 IntelliJ IDEA 2026.1，IU-261.22158.277，JetBrains Runtime 25.0.2+10-b329.72，aarch64，与 A1 一致。已登记的三项为 GraalVM 21.0.7、OpenJDK 17.0.2、Zulu 8u442。另有八条检测候选，其中包括两套课程 Temurin。
+
+| IDEA 候选显示 | 本机复核 | 处理 |
+| --- | --- | --- |
+| Eclipse Temurin 25.0.5 | temurin-25.jdk 下 java 和 javac 均为 25.0.5.1 | B 用作项目 SDK |
+| Eclipse Temurin 21.0.13 | temurin-21.jdk 下 java 和 javac 均为 21.0.13.1 | B 登记，供 C 的 21 模块使用 |
+| Homebrew OpenJDK 25.0.2 三项 | java、openjdk、openjdk@25 三条链接经 pwd -P 解析到同一套安装 | 不重复登记 |
+| jenv Zulu 8u442 | 真实 Home 与已登记 zulu-1.8 一致 | 复用已有 SDK |
+
+候选名称可省略部分版本号。按发行商、架构和实际 Home 辨认，无需重装。About 只能确认 IDE 自身运行时。未收到随堂题回答，不计分。
+
+**续学位置**　[实验 B](experiments.md#idea-lab)。登记 Temurin 并创建独立工程尚待用户操作。项目与模块配置、Application、IDE Terminal、Importer 和 Runner 分别在 B–E 核验，四道题及综合验收保持待办。
