@@ -32,3 +32,6 @@ C通过：用户启用export后插件链接、doctor均正常，JAVA_HOME/JDK_HO
 
 ## 10. local/shell本机实测（2026-12-16）
 D通过：临时目录25及子目录继承，shell21覆盖，单命令8后恢复21，shell --unset恢复local25，local --unset恢复global8；已检查阶段JAVA_HOME与Maven3.9.15 JVM一致。单命令覆盖仅实测java，未测同一命令中的JAVA_HOME或Maven；precmd复合命令边界仍为E选做。见[验收](assessment.md)。
+
+## 11. precmd刷新边界实测（2026-12-16）
+E通过：同一行jenv shell 25及检查时，jenv/java为Temurin25，JAVA_HOME和Maven仍Zulu8；下一提示符后JAVA_HOME/Maven同步为25；shell --unset后恢复8。与0.5.5 zsh export源码吻合。实际验证的是shell切换形式，并非已运行cd && mvn构建。脚本显式设置目标JAVA_HOME与PATH，验证实际JVM及编译器，不依赖提示符。详见[验收](assessment.md)。

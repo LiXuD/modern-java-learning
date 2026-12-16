@@ -87,7 +87,7 @@ java -version
 ```
 分别为8和21；单命令覆盖不保证外层JAVA_HOME同步。再独立执行jenv shell --unset，下一提示符核对25及JAVA_HOME。cd "$LAB22" 后确认处于自己创建的目录，执行jenv local --unset（仅删除该实验目录配置），下一提示符核对回到全局8（若祖先有版本配置则以jenv version解释）；cd "$START_DIR" 后检查恢复原目录适用配置。不删除真实项目文件、不改global。
 
-## E. 同一复合命令的边界（可选，先理解D）
+## E. 同一复合命令的边界（用户选做实测通过，2026-12-16）
 在已启用export的交互测试终端，确认当前版本8和JAVA_HOME；在临时目录重新创建local25并从无local目录进入。可通过同一复合命令切换目录后立即打印jenv version与JAVA_HOME，对照下一提示符的值。预期0.5.5 precmd可能尚未刷新；实际受当前Shell其他钩子影响。脚本可靠方式为在子Shell显式设置：
 ```sh
 (
@@ -121,3 +121,5 @@ JAVA_HOME="$JDK25" "$JDK25/bin/java" -cp "$OUT22" EnvironmentProbe
 2026-12-16：C实测通过，export已启用、doctor正常、JAVA_HOME/JDK_HOME与Zulu8一致，Maven JVM也为Zulu8。下一步D临时目录local/shell/单命令选择及恢复，分条切换并在下一提示符检查，保留全局8及正常工作的插件，不改真实项目。
 
 2026-12-16：D实测通过，local25→子目录25→shell21→单命令8→21→shell --unset恢复25→local --unset恢复8。已检查阶段JAVA_HOME/Maven同步，单命令只验证java。E/F仍选做，理论题待答；见[验收](assessment.md)。
+
+2026-12-16：用户实际采用同一行 `jenv shell temurin64-25.0.5.1; jenv version; echo "JAVA_HOME=$JAVA_HOME"; java -version; mvn -version`，java25而JAVA_HOME/Maven仍8；下一提示符检查全部25，shell --unset后恢复全局8。与预期一致，E验收通过。F仍选做，理论题待答；见[验收](assessment.md)。
