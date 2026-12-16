@@ -8,9 +8,9 @@
 - 当前章：第 02 章 多版本开发环境
 - 当前节：2.2 JAVA_HOME 与版本切换
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档2/7，理论验收1/7，完整验收1/7（2.1核心范围通过；2.2本机基线、Maven包装器及显式JAVA_HOME对照通过，export与切换实验待验证；11/17/27按需延期）
+- 第 02 章：已讲授/归档2/7，理论验收1/7，完整验收1/7（2.1核心范围通过；2.2本机基线、Maven包装器及显式JAVA_HOME对照通过，export插件配置通过，目录/会话切换实验待验证；11/17/27按需延期）
 - 下一节：2.3 IDEA 多 SDK 配置
-- 下一步：2.2 A/B基线及Maven显式JAVA_HOME对照通过，下一步C启用export后新开终端核验，再进行临时目录切换；全局Zulu8保留，真实项目local25须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.2 A/B/C基线、Maven显式JAVA_HOME对照及export配置均通过，下一步D临时目录local/shell优先级、Maven同步及恢复实验；全局Zulu8保留，真实项目local25须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -118,7 +118,7 @@
 | 编号 | 小节 | 讲授/归档 | 实验/验收 |
 | --- | --- | --- | --- |
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
-| 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B基线、Maven包装器及显式JAVA_HOME对照通过，export及local/shell实验待执行；未验收 |
+| 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C基线、Maven显式JAVA_HOME及export配置通过，local/shell实验待执行；未验收 |
 | 2.3 | IDEA 多 SDK 配置 | 未开始 | 待做 |
 | 2.4 | Maven Toolchains | 未开始 | 待做 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
@@ -143,7 +143,7 @@
 ## 2.2 学习验收
 - [x] A 当前基线与Maven包装器（用户实测）
 - [x] B Maven显式JAVA_HOME两版本对照（用户实测：Zulu8、Temurin25、默认Homebrew25均正常）
-- [ ] export插件受控启用/验证与恢复方案
+- [x] C export插件受控启用/验证（用户实测通过，回退方案已讲授）
 - [ ] 临时目录local/shell/单命令优先级及恢复
 - [ ] 思考题与理论验收
 - [ ] 完整验收
@@ -250,3 +250,5 @@
 2026-12-16：2.2 A基线通过；jenv0.5.5全局Zulu8、无JENV_VERSION/JAVA_HOME/JDK_HOME、无已列出插件；Maven3.9.15仍使用Homebrew OpenJDK25.0.2。本机包装脚本确认JAVA_HOME未设或为空时默认Homebrew OpenJDK路径，否则保留传入值并exec实际mvn。显式JAVA_HOME对照B及export/local/shell实测仍待提交；未改变本机或全局配置。
 
 2026-12-16：2.2 B实测通过。Maven3.9.15显式JAVA_HOME分别使用Zulu1.8.0_442与Temurin25.0.5.1；结束后JAVA_HOME仍未设置、jenv全局及java仍Zulu8、默认Maven仍Homebrew25.0.2。证实本机包装器允许覆盖默认JDK，单次赋值不持久改变父Shell。仅验证Maven启动，未验证构建或插件兼容性。下一步C启用export后新开终端检查，D待执行，理论及完整验收仍1/7。
+
+2026-12-16：2.2 C实测通过。export链接指向Homebrew jenv0.5.5_2插件目录，doctor三项OK；JAVA_HOME/JDK_HOME与jenv javahome均指向Zulu8注册根目录，java/javac及Maven3.9.15运行时均为Zulu1.8.0_442，原全局版本不变。默认环境不一致问题已解决；D目录/会话切换、Maven同步及恢复实测和理论验收待完成。未修改真实项目配置，理论与完整验收仍1/7。

@@ -33,7 +33,7 @@ jenv version
 ```
 先确认prefix返回对应完整JDK且存在bin/java、bin/javac。预期若已安装包装器支持覆盖，Maven分别运行于Zulu8、Temurin25，外层配置不变；若不同保留错误，检查包装器/mavenrc，不强行修改。只运行-version，不构建项目。
 
-## C. export插件（用户明确执行，先完成A/B）
+## C. export插件（用户实测通过，2026-12-16）
 在新测试终端（先确认无正在运行的旧项目）启用：
 ```sh
 jenv enable-plugin export
@@ -117,3 +117,5 @@ JAVA_HOME="$JDK25" "$JDK25/bin/java" -cp "$OUT22" EnvironmentProbe
 本节新命令与Java示例未实际运行；2.1历史实测已归档，本节用户待执行。先提交A/B，再逐项验收，不要求一次全部完成。
 
 2026-12-16：A/B实测通过，Maven分别运行Zulu8、Temurin25，默认环境仍Homebrew25且父Shell JAVA_HOME未设置；C/D及后续验收待执行。见[验收记录](assessment.md)。
+
+2026-12-16：C实测通过，export已启用、doctor正常、JAVA_HOME/JDK_HOME与Zulu8一致，Maven JVM也为Zulu8。下一步D临时目录local/shell/单命令选择及恢复，分条切换并在下一提示符检查，保留全局8及正常工作的插件，不改真实项目。

@@ -26,3 +26,6 @@ A实验已确认本机Maven3.9.15包装器第2行使用 `JAVA_HOME="${JAVA_HOME:
 
 ## 8. Maven显式JAVA_HOME实测（2026-12-16）
 B通过：同一Maven3.9.15在显式Zulu1.8.0_442与Temurin25.0.5.1下均启动成功，命令结束后JAVA_HOME仍未设置、全局Zulu8未改变，默认Maven再次运行Homebrew25.0.2。与A包装器源码一致，验证了前置环境赋值的作用域及默认JDK可覆盖；不推定项目或插件兼容性。见[验收](assessment.md)。
+
+## 9. export本机实测（2026-12-16）
+C通过：用户启用export后插件链接、doctor均正常，JAVA_HOME/JDK_HOME及javahome指向Zulu8注册根目录，java/javac和Maven3.9.15实际JVM均为Zulu8。原全局版本保持，Homebrew包装器接受已设置的JAVA_HOME。当前默认环境统一；切换时的precmd刷新及Maven同步仍待D/E验证，不能推广为所有脚本或GUI均同步。见[验收](assessment.md)。

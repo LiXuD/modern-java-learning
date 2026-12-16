@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-16 — 第2.2节 export插件配置验收
+- 用户实测export链接及doctor正常，JAVA_HOME/JDK_HOME与jenv javahome一致，java/javac及Maven3.9.15均使用Zulu8；全局JDK未改变。
+- 默认Maven与终端Java不一致问题已解决，D临时目录及会话切换、Maven同步和恢复待验证；保留正常工作的插件，未修改真实项目配置，未记录个人路径。
+
 ## 2026-12-16 — 第2.2节 Maven 显式JAVA_HOME对照验收
 - 用户实测Maven3.9.15分别在Zulu8与Temurin25启动成功，结束后JAVA_HOME未设置、全局Zulu8及默认Maven Homebrew25.0.2不变。
 - 证实本机包装器覆盖机制及命令级环境变量作用域；仅验证Maven启动，构建及插件兼容性未验证。下一步export插件配置、新终端核验，未修改本机或真实项目配置，不记录个人路径。
