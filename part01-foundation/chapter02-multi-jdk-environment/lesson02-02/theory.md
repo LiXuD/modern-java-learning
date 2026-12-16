@@ -29,3 +29,6 @@ B通过：同一Maven3.9.15在显式Zulu1.8.0_442与Temurin25.0.5.1下均启动�
 
 ## 9. export本机实测（2026-12-16）
 C通过：用户启用export后插件链接、doctor均正常，JAVA_HOME/JDK_HOME及javahome指向Zulu8注册根目录，java/javac和Maven3.9.15实际JVM均为Zulu8。原全局版本保持，Homebrew包装器接受已设置的JAVA_HOME。当前默认环境统一；切换时的precmd刷新及Maven同步仍待D/E验证，不能推广为所有脚本或GUI均同步。见[验收](assessment.md)。
+
+## 10. local/shell本机实测（2026-12-16）
+D通过：临时目录25及子目录继承，shell21覆盖，单命令8后恢复21，shell --unset恢复local25，local --unset恢复global8；已检查阶段JAVA_HOME与Maven3.9.15 JVM一致。单命令覆盖仅实测java，未测同一命令中的JAVA_HOME或Maven；precmd复合命令边界仍为E选做。见[验收](assessment.md)。

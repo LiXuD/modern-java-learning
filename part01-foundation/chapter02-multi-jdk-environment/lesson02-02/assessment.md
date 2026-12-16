@@ -1,15 +1,15 @@
 # 2.2 实践验收记录
 
-2026-12-14 已讲授并归档。2.1核心范围通过，思考题29/30；全局Zulu8、Temurin21/25实测已完成，JAVA_HOME与Maven不一致是既有记录，安装后当前状态待复核。本节仅指导用户执行，不修改本机或项目版本文件。A/B/C实际输出已提交并验收，后续实验及评分待确认。
+2026-12-14 已讲授并归档。2.1核心范围通过，思考题29/30；全局Zulu8、Temurin21/25实测已完成，JAVA_HOME与Maven不一致是既有记录，安装后当前状态待复核。本节仅指导用户执行，不修改本机或项目版本文件。A/B/C/D核心实验实际输出已提交并验收，选做实验及评分待确认。
 - [x] A 本机当前基线及Maven包装器检查（2026-12-16用户实测）
 - [x] B Maven显式JAVA_HOME两版本对照（2026-12-16用户实测通过）
 - [x] C export插件启用/新终端验证（2026-12-16用户实测通过；插件保留，回退方案已讲授）
-- [ ] D local/子目录继承/shell/单命令优先级、恢复及JAVA_HOME、Maven实测
+- [x] D local/子目录继承/shell/单命令优先级、恢复及JAVA_HOME、Maven实测（2026-12-16通过）
 - [ ] 思考题与基础理论验收
 - [ ] 完整验收
 - [ ] E/F选做（不阻塞核心验收）
 - [ ] G 真实项目local25配置（需用户决定，不默认写入根.java-version）
-第一章理论6/6、完整0/6；第二章理论与完整1/7；11/17/27延期及Docker23.5继续保留。下一步D临时目录local/shell切换、Maven同步及恢复，后续2.3 IDEA多SDK。
+第一章理论6/6、完整0/6；第二章理论与完整1/7；11/17/27延期及Docker23.5继续保留。下一步E选做precmd边界对照与四道思考题，后续2.3 IDEA多SDK。
 
 ## A 本机基线验收（2026-12-16）
 用户真实输出确认jenv 0.5.5，全局和当前均zulu64-1.8.0.442；JENV_VERSION、JAVA_HOME、JDK_HOME未设置；java/javac经shims，jenv which与javahome指向Zulu8注册目录，java 1.8.0_442-b06、javac 1.8.0_442；插件目录无输出。mvn首先命中/opt/homebrew/bin/mvn，另有手动Maven3.6.3；实际Maven3.9.15，JVM为Homebrew OpenJDK25.0.2，aarch64。个人路径省略。
@@ -33,3 +33,18 @@ JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/H
 
 ## C export插件配置验收（2026-12-16）
 用户实际输出确认export符号链接指向 `/opt/homebrew/Cellar/jenv/0.5.5_2/libexec/available-plugins/export`；doctor三项OK（JAVA_HOME probably set by jenv PROMPT、PATH中Java经shims、jenv正确加载），当前仍为全局zulu64-1.8.0.442。JAVA_HOME、JDK_HOME和jenv javahome均指向该版本注册根目录（省略个人路径）；直接调用JAVA_HOME/bin/java及java -version均为Zulu1.8.0_442-b06、javac为1.8.0_442；Maven仍为3.9.15，实际JVM已切换至Azul 1.8.0_442，runtime为JDK内嵌jre，ARM64。与A/B包装器和0.5.5 export钩子源码解释相符，默认终端/Maven运行环境已统一，未更改全局JDK选择。启用插件为持久用户配置；没有证据表明修改了Shell启动文件，助手未操作本机。回退方案为disable-plugin export后重新打开终端，未实际撤销且无需撤销已正常工作的插件。当前仅验证默认环境，目录和会话切换、同一复合命令刷新边界、实际项目配置、项目构建及理论验收未完成。下一步D在新建临时目录内分条执行切换命令，等待提示符再检查JAVA_HOME与Maven；不修改真实项目或全局配置。无新增联网核验；个人路径不归档。
+
+## D 目录级与会话级切换验收（2026-12-16）
+用户在新建临时目录执行，路径脱敏。Maven均为3.9.15。实际结果：
+
+| 阶段 | java | JAVA_HOME | Maven JVM |
+| --- | --- | --- | --- |
+| local25 | Temurin25.0.5.1 | Temurin25注册根目录 | Temurin25 |
+| child继承父目录 | Temurin25 | Temurin25 | 未单独检查 |
+| shell21 | Temurin21.0.13.1 | Temurin21注册根目录 | Temurin21 |
+| 单次JENV_VERSION=8 | Zulu1.8.0_442 | 未检查 | 未检查 |
+| 单次命令结束 | Temurin21 | 未单独检查 | 未检查 |
+| shell --unset | Temurin25 | Temurin25 | Temurin25 |
+| local --unset | Zulu8 | Zulu8 | Zulu8 |
+
+local阶段.java-version记录temurin64-25.0.5.1，子目录jenv version显示父目录文件；shell阶段JENV_VERSION=temurin64-21.0.13.1，JAVA_HOME/JDK_HOME同步，javac21；单次覆盖8后恢复21；shell --unset后JENV_VERSION未设置、local25生效；确认回到自建临时目录后local --unset，jenv global/version均Zulu8，java/javac/Maven恢复8。验证优先级与恢复、独立交互命令的同步效果。未验证同一复合命令刷新边界或实际项目构建，也未收到返回原始目录的输出，不将其记为已执行。全局8保持，export保留；不记录个人/临时目录绝对路径，不修改真实项目。下一步E选做对照：在已恢复8的实验目录中，单行jenv shell 25与检查，随后下一提示符检查，再shell --unset恢复；另可用显式JAVA_HOME对照。若当前目录不在实验目录，请先确认无其他配置。E/F仍为选做，不新增强制验收项，四道思考题待评。无新增联网核验。

@@ -52,7 +52,7 @@ mvn -version
 ```
 预期当前全局8且在无local/shell覆盖的目录中JAVA_HOME指向8完整JDK（可能是注册链接），Maven是否一致以实测为准。若空则检查插件/init/precmd，避免重复配置。恢复：仅当本次新增插件且用户希望恢复时执行jenv disable-plugin export，关闭测试终端并新开验证；旧会话可能仍有钩子或变量。
 
-## D. local/shell优先级与恢复（独立实验目录）
+## D. local/shell优先级与恢复（用户实测通过，2026-12-16）
 从不含项目版本配置的目录开启新终端，确认jenv version为全局8且无JENV_VERSION。创建临时目录，记录原目录：
 ```sh
 START_DIR="$PWD"
@@ -119,3 +119,5 @@ JAVA_HOME="$JDK25" "$JDK25/bin/java" -cp "$OUT22" EnvironmentProbe
 2026-12-16：A/B实测通过，Maven分别运行Zulu8、Temurin25，默认环境仍Homebrew25且父Shell JAVA_HOME未设置；C/D及后续验收待执行。见[验收记录](assessment.md)。
 
 2026-12-16：C实测通过，export已启用、doctor正常、JAVA_HOME/JDK_HOME与Zulu8一致，Maven JVM也为Zulu8。下一步D临时目录local/shell/单命令选择及恢复，分条切换并在下一提示符检查，保留全局8及正常工作的插件，不改真实项目。
+
+2026-12-16：D实测通过，local25→子目录25→shell21→单命令8→21→shell --unset恢复25→local --unset恢复8。已检查阶段JAVA_HOME/Maven同步，单命令只验证java。E/F仍选做，理论题待答；见[验收](assessment.md)。

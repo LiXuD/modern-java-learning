@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-16 — 第2.2节 local/shell切换验收
+- 用户实测local25、子目录继承、shell21、单次命令8及恢复；清除shell恢复25，清除实验目录local恢复global8。
+- 已检查阶段JAVA_HOME和Maven JVM同步；单命令覆盖仅验证java。核心A/B/C/D通过，E/F选做及理论验收待完成；保留全局8/export，不修改真实项目或归档个人路径。
+
 ## 2026-12-16 — 第2.2节 export插件配置验收
 - 用户实测export链接及doctor正常，JAVA_HOME/JDK_HOME与jenv javahome一致，java/javac及Maven3.9.15均使用Zulu8；全局JDK未改变。
 - 默认Maven与终端Java不一致问题已解决，D临时目录及会话切换、Maven同步和恢复待验证；保留正常工作的插件，未修改真实项目配置，未记录个人路径。

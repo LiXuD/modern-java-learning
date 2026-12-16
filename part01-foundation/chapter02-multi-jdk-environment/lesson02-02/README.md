@@ -7,7 +7,7 @@
 | 版本 | JDK8/21/25；通用Shell环境管理 |
 | JEP/API状态 | 无新增功能JEP/API，工具配置不属于Java SE语言特性 |
 | 核对日期 | 2026-12-14 |
-| 状态 | 已讲授、归档；A/B/C基线、Maven显式JAVA_HOME及export配置实测通过，D目录/会话切换待执行 |
+| 状态 | 已讲授、归档；A/B/C/D核心实验实测通过；E/F选做、理论与综合验收待完成 |
 
 [理论](theory.md) · [分步实验](experiments.md) · [练习](exercises.md) · [答案](solutions.md) · [官方资料](references.md) · [验收](assessment.md)
 
