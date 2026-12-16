@@ -1,5 +1,10 @@
 # 课程修订记录
 
+## 2026-12-16 — 第 2.3 节 A1 本机盘点与 Maven 对照
+- 按 IDEA 2026.1 帮助核对 SDK、编译与运行设置。此前对 Terminal 项目 JDK 开关的描述不能直接套用到该版本，改为按界面记录，不要求开启。
+- 原独立 POM 只设 release=8，外部 source/target=21 导致 Zulu 8 编译失败。按 [Maven 指南](https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html)显式绑定两个插件参数，保留用户设置。修订后 8/21/25 三组离线构建均为 52.0，详见[对照记录](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#mac-baseline)。
+- A2 界面与后续 IDE 实操待验收，无新增 JEP/API，第二章理论和完整验收各 2/7。
+
 ## 2026-12-16 — 第2.3节 IDEA 多 SDK 配置
 - 核验JetBrains官方SDK、Module、Compiler、JBR、Maven及Terminal文档；区分较新构建JDK与实际模块javac，指出新版Terminal注入和Importer全局影响边界。
 - 归档隔离IDE/Maven实验、SdkProbe、POM及练习验收；助手Linux21 release8/默认21实测PASS、Class52/65，用户IDE/Maven/macOS未执行。先盘点About和SDK，不改真实项目、根POM、.java-version、JBR或全局Importer。

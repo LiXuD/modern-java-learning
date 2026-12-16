@@ -3,6 +3,15 @@
 先A并提交结果，再按实际IDE版本进行B–E。不要同时改真实项目、Shell启动文件或全局Importer；若界面不同先记录，勿盲改。保持全局Zulu8、export启用。无须安装新的JDK。默认使用独立原生IntelliJ构建项目与另一个Maven实验项目，不创建课程根POM。
 
 ## A. 只读环境盘点（当前任务）
+
+<a id="idea-check"></a>
+### A2 · 在本机核对界面，约 3 分钟
+
+[A1 命令行和已保存配置](assessment.md#mac-baseline)已有实测。本轮只做下方第 1、2 项。若停在欢迎页，点 New Project → Java，展开 JDK 列表，只观察已登记和自动发现的候选，随后 Cancel。无需打开工作项目。若已有项目，优先查看 SDKs 页，可点 + 看探测结果，不选中新增项。看见多个 21 时，找发行商和补丁号。若界面只显示简短名称，如实记录，留到 B 按 Home 核实。
+
+记录格式：`Build / Runtime / 已登记 SDK / 仅探测到的 Temurin / 是否已有项目`。只回传文字，隐藏账号、路径、项目名。先想一想：About 中出现 25，能证明课程项目已经选择 Temurin 25 吗？若无项目，将第 3、5 项留到隔离项目，已有第 4 项证据无需重复。
+
+### 完整复查步骤
 1. IDEA菜单 IntelliJ IDEA > About IntelliJ IDEA（也可搜索About），记录版本、Build #、Runtime version、VM/vendor、aarch64/arm64。不要复制授权账户信息、设备ID或用户名。
 2. File > Project Structure（macOS默认常见⌘;，菜单为准）> Platform Settings > SDKs，记录已注册SDK名称、版本、Home path（可脱敏），尤其Zulu8/Temurin21/25。已有项目打开时只读Project SDK、Language level和Modules，Cancel退出；没有项目可暂只做About和终端。
 3. 若有已打开Maven项目，可只读Settings/Preferences > Build, Execution, Deployment > Build Tools > Maven（home）、Importing（JDK for importer）、Runner（JRE），不改变任何值，不提交settings.xml或凭据。Tools > Terminal检查Add project JDK to PATH是否存在及状态。
@@ -21,7 +30,16 @@ done
 5. 若当前有IDE项目，在其新开Terminal中执行 `jenv version; echo "JAVA_HOME=${JAVA_HOME:-未设置}"; type -a java javac mvn; java -version; javac -version; mvn -version`，记录当前项目、终端与外部差异（不公开真实项目名）。无IDE项目则稍后C/E检查。该结果不能证明IDE Runner或Application JRE。
 
 ## B. 注册已安装JDK及创建独立工程
-选择File > New > Project > Java，Build system=IntelliJ（非Maven/Gradle），位置使用仓库外自建实验目录idea-sdk-lab，JDK选Temurin25，关闭示例代码及Create Git repository选项（如果有）。若25未注册，Add SDK from disk选A所得真实JDK Home；macOS文件选择可用⌘⇧G输入路径。JDK8 Home需有bin/javac，不能选择jre。也可在Project Structure > SDKs通过+ Add JDK注册；三个发行商明确，复用已经指向相同安装的条目，不改已有共享SDK。新增SDK注册是IDE应用级操作，按需增加，不删除旧条目。若IDE不能识别25或没有25正式语言级别，先反馈版本与错误，勿擅自更新。Project SDK25，Project language level=25正式非preview。默认Boot Runtime不改。
+选择File > New > Project > Java，Build system=IntelliJ（非Maven/Gradle），位置使用仓库外自建实验目录idea-sdk-lab，JDK选Temurin25，关闭示例代码及Create Git repository选项（如果有）。若25未注册，Add JDK from disk选A所得真实JDK Home；macOS文件选择可用⌘⇧G输入路径。JDK8 Home需有bin/javac，不能选择jre。也可在Project Structure > SDKs通过+ Add JDK注册；三个发行商明确，复用已经指向相同安装的条目，不改已有共享SDK。新增SDK注册是IDE应用级操作，按需增加，不删除旧条目。若IDE不能识别25或没有25正式语言级别，先反馈版本与错误，勿擅自更新。Project SDK25，Project language level=25正式非preview。默认Boot Runtime不改。
+
+本机选取提示：先在新建向导确认 JDK 为 Temurin 25.0.5.1，创建后在 SDKs 补齐 Temurin 21.0.13.1。若需手动定位，分别使用以下系统安装目录。Zulu 8 的已有条目 zulu-1.8 可直接复用。不要改名或覆盖 graalvm-jdk-21。
+
+```text
+/Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home
+/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+```
+
+B 的检查点：Project SDK 指向 Temurin 25，Language level 为 25 正式版，SDKs 中三套课程 JDK 均可选。此时尚未验证编译与运行。
 
 ## C. 原生IDE构建：三个模块、目标及运行时
 Project Structure > Modules，默认模块可命名modern25，File > New > Module或+创建legacy8和modern21（Java/IntelliJ），均独立无模块依赖，source root为各自src（若未标记，右击Mark Directory as > Sources Root）。配置：
@@ -45,6 +63,24 @@ org.apache.maven.plugins:maven-help-plugin:3.5.2:evaluate -Dexpression=java.home
 ```
 两条分别执行。核对Run控制台启动命令中的Java路径、输出版本/路径；可再查java.vendor。help插件系统属性表达式在此最小POM无同名覆盖，首轮下载可能失败，保留错误。以Temurin25 Runner执行clean compile（仅实验项目），查看成功状态，Temurin25 javap检查target/classes的lab.SdkProbe major52、minor0；不要把IDE out目录混作Maven target。再将Runner JRE仅在该实验项目改Zulu8，重复evaluate验证8（保留POM release8不变），可选再次clean compile并检查52。若IDE版Maven集成不支持8 Runner，记录实际报错，使用本机显式JAVA_HOME命令行对照为替代证据；不降低IDE自身JBR。恢复实验项目Runner25。Importer只读记录，非必须修改，理解其职责；不要用Runner结果声称Importer JVM已独立验证。
 Maven工具窗口Runner设置与IDEA Terminal中的mvn不同。若启用Delegate IDE build/run actions to Maven，记录并区分原生构建与委托构建，本节C必须原生IntelliJ项目；D以Maven工具窗口目标为准。
+
+### D 的命令行对照与排错
+
+在**独立示例副本**的 pom.xml 同级目录执行，每个 JDK 使用新副本，避免增量编译复用旧产物。下面以 Zulu 8 为例。另两次将第一行别名替换为 `temurin64-21.0.13.1`、`temurin64-25.0.5.1`。离线模式依赖已有缓存，缺少插件时记录缺项。仅在临时副本执行。
+
+```sh
+(
+  set -e
+  JDK=$(jenv prefix zulu64-1.8.0.442)
+  CHECK=$(jenv prefix temurin64-25.0.5.1)
+  JAVA_HOME="$JDK" /opt/homebrew/bin/mvn -v
+  JAVA_HOME="$JDK" /opt/homebrew/bin/mvn -o -B compile
+  "$CHECK/bin/javap" -v -classpath target/classes lab.SdkProbe | grep 'or version'
+  "$JDK/bin/java" -cp target/classes lab.SdkProbe
+)
+```
+
+对照[实际结果及旧版失败](assessment.md#mac-baseline)。即使日志打印 release 8，也要核对生效的 source/target 与产物。若使用旧副本出现目标 21 错误，换用本节修订后的示例，保留个人设置。命令行成功只能作为 D 的对照。
 
 ## E. 验收及恢复
 对照Boot Runtime、Project SDK、Module SDK、Language Level、Target、Application JRE、Importer、Runner、Terminal。确认三个模块及8产物25运行的实测；Maven Runner两次实际JVM及固定8目标产物；外部终端jenv global仍8且export保留。关闭实验项目可保留已新增的可用SDK，不删除或改名既有条目；无真实项目更改。若某个配置与版本差异有关，记录实际错误和安全替代，不将未做项标为已完成。

@@ -58,4 +58,4 @@ JDK9孵化模块、12预览机制；21/22 String Templates预览、23撤回；25
 JAVA_HOME/PATH/jenv属于Shell及工具配置，不是JDK版本特性；8内嵌JRE与现代java.home结构见2.1实测。0.5.5 export在zsh precmd刷新，脚本不能依赖提示符，明确工具链并实际验证。见[2.2](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)。无新增JEP/API条目（99/54保持）。
 
 ## IDE多SDK补充（2.3，2026-12-16）
-IDEA2025.2已提供Java25支持，具体build及历史preview支持需核验；Project/Module SDK、language、target、Run JRE、Importer/Runner与Terminal相互区分。普通8/21/25目标52/65/69，IDE构建JDK与实际javac可能不同；用户IDE配置待验证。见[2.3](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)。无新增JEP/API（99/54保持）。
+IDEA2025.2已提供Java25支持，具体build及历史preview支持需核验；Project/Module SDK、language、target、Run JRE、Importer/Runner与Terminal相互区分。普通8/21/25目标52/65/69，IDE构建JDK与实际javac可能不同；本机 IDEA 2026.1 与近期启动 JBR 25.0.2 已核对，IDE 实操待验证。Maven 3.9.15 在 8/21/25 下编译修订示例均得 52.0。见[2.3](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)。无新增JEP/API（99/54保持）。
