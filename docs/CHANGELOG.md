@@ -1,5 +1,10 @@
 # 课程修订记录
 
+## 2026-12-16 — 第2.3节 IDEA 多 SDK 配置
+- 核验JetBrains官方SDK、Module、Compiler、JBR、Maven及Terminal文档；区分较新构建JDK与实际模块javac，指出新版Terminal注入和Importer全局影响边界。
+- 归档隔离IDE/Maven实验、SdkProbe、POM及练习验收；助手Linux21 release8/默认21实测PASS、Class52/65，用户IDE/Maven/macOS未执行。先盘点About和SDK，不改真实项目、根POM、.java-version、JBR或全局Importer。
+- 第二章讲授3/7、理论/完整2/7；第一章遗留及原延期不变，无新增JEP/API。
+
 ## 2026-12-16 — 第2.2节补充理论与完整验收
 - 补充8/10（前三问正确，末问单次JAVA_HOME赋值结构正确但指定Zulu8而非Temurin25，已纠偏）；首次32/40保留。结合B正确实测及A–E证据，核心理论/实践完整验收通过，第二章理论与完整2/7。
 - F选做未运行，G实际项目配置未实施；保留全局Zulu8/export、第一章遗留及11/17/27、Docker23.5延期，下一节2.3。无新增本机操作或联网核验。

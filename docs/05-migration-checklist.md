@@ -132,3 +132,8 @@ javap -verbose -classpath app.jar com.example.Main
 - [ ] 明确每项目JDK与供应商、完整build、实际java/javac、JAVA_HOME、PATH、Maven自身JVM及IDE/CI独立配置；勿用系统默认或单个java -version替代全部检查。
 - [ ] 交互版本管理器与非交互脚本分离；jenv0.5.5 zsh export通过precmd刷新，批量命令应显式设置目标JDK、验证实际工具，避免继承旧JAVA_HOME。
 - [ ] 版本文件共享需团队安装相同别名和补丁维护约定；保留原配置、测试切换与回退；不要未经确认改变生产或开发机全局环境。见[2.2](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)。
+
+## IDE多SDK专项（2.3）
+- [ ] 核查IDE版本与目标Java支持，保留默认IDE运行时；分别验证Project/Module SDK、Language level、Target、实际运行JRE、编译方式及产物，避免用IDE终端版本推断构建环境。
+- [ ] Maven项目以POM/有效模型为构建约定，明确Maven home、Importer、Runner、委托构建与CI环境；Importer可能为IDE级设置，未经确认不全局改变。
+- [ ] 新版IDE Terminal可注入项目SDK，Shell初始化仍可能覆盖；记录实际PATH/JAVA_HOME/版本。共享通用工程配置，不提交个人SDK路径、凭据、workspace或产物。见[2.3](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)。
