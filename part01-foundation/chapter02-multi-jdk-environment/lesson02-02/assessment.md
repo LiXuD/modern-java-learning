@@ -1,16 +1,17 @@
 # 2.2 实践验收记录
 
-2026-12-14 已讲授并归档。2.1核心范围通过，思考题29/30；全局Zulu8、Temurin21/25实测已完成，JAVA_HOME与Maven不一致是既有记录，安装后当前状态待复核。本节仅指导用户执行，不修改本机或项目版本文件。A/B/C/D核心实验与E选做实际输出已提交并验收，理论评分待确认。
+2026-12-14 已讲授并归档。2.1核心范围通过，思考题29/30；全局Zulu8、Temurin21/25实测已完成，JAVA_HOME与Maven不一致是既有记录，安装后当前状态待复核。本节仅指导用户执行，不修改本机或项目版本文件。A/B/C/D核心实验与E选做实际输出已提交并验收，首次理论评分32/40，关键概念补充验收待答。
 - [x] A 本机当前基线及Maven包装器检查（2026-12-16用户实测）
 - [x] B Maven显式JAVA_HOME两版本对照（2026-12-16用户实测通过）
 - [x] C export插件启用/新终端验证（2026-12-16用户实测通过；插件保留，回退方案已讲授）
 - [x] D local/子目录继承/shell/单命令优先级、恢复及JAVA_HOME、Maven实测（2026-12-16通过）
-- [ ] 思考题与基础理论验收
+- [x] 四道思考题首次评审（32/40）
+- [ ] 关键概念补充验收与基础理论验收
 - [ ] 完整验收
 - [x] E precmd刷新边界选做（2026-12-16用户实测）
 - [ ] F Java环境属性选做（不阻塞核心验收）
 - [ ] G 真实项目local25配置（需用户决定，不默认写入根.java-version）
-第一章理论6/6、完整0/6；第二章理论与完整1/7；11/17/27延期及Docker23.5继续保留。下一步四道思考题，理论与综合验收，后续2.3 IDEA多SDK。
+第一章理论6/6、完整0/6；第二章理论与完整1/7；11/17/27延期及Docker23.5继续保留。下一步关键概念补充验收，理论与综合验收，后续2.3 IDEA多SDK。
 
 ## A 本机基线验收（2026-12-16）
 用户真实输出确认jenv 0.5.5，全局和当前均zulu64-1.8.0.442；JENV_VERSION、JAVA_HOME、JDK_HOME未设置；java/javac经shims，jenv which与javahome指向Zulu8注册目录，java 1.8.0_442-b06、javac 1.8.0_442；插件目录无输出。mvn首先命中/opt/homebrew/bin/mvn，另有手动Maven3.6.3；实际Maven3.9.15，JVM为Homebrew OpenJDK25.0.2，aarch64。个人路径省略。
@@ -60,3 +61,14 @@ local阶段.java-version记录temurin64-25.0.5.1，子目录jenv version显示�
 | shell --unset后下一提示符检查 | 全局Zulu8 | 1.8.0_442 | Zulu8注册根目录 | Azul 1.8.0_442 |
 
 实测与已核验的jenv0.5.5 zsh export钩子源码相符：JENV_VERSION立即改变shim选择，JAVA_HOME在precmd刷新前仍保留旧值，Homebrew Maven使用继承的JAVA_HOME。该实验验证同一行shell切换，不声称已实测cd && mvn的另一种形式或所有非交互环境。脚本应显式设置经核验的JAVA_HOME及对应PATH，核查实际java/javac和Maven JVM，构建工具链另行验证；不依赖precmd。全局8已恢复，插件保留。未运行项目构建，未测试F或实际项目配置G，未修改真实项目版本文件。下一步提交此前四道理论题（每题10分，共40分）；不重复已通过实验。无新增联网核验，不归档个人路径。
+
+## 理论题首次评审（2026-12-16）
+
+| 题号 | 用户回答摘要 | 评分 | 评语 |
+| --- | --- | ---: | --- |
+| 1 | 启用export则使用jenv选中的Zulu8；未启用时java可能8、绝对路径可能25；Maven版本不变 | 5/10 | 题设已明确执行时JAVA_HOME为25、jenv选择8，在本机PATH和Maven包装器条件不变且无提示符刷新时，java为8、绝对路径java为25、Maven启动JVM为25；Maven软件3.9.15不变不等于JVM不变。启用export也不能推翻题设，precmd刷新前可不一致。 |
+| 2 | shell21，shell --unset后25，local --unset后8 | 10/10 | 正确，取消覆盖后重新按优先级选择。 |
+| 3 | export在下一提示符前刷新；显式绝对路径指定JDK，获取版本成功后构建 | 8/10 | 原理正确；须显式设置供Maven继承的JAVA_HOME，必要时同步PATH，检查实际版本/供应商符合要求及退出状态，失败时停止构建。单独执行指定java不控制Maven。 |
+| 4 | 各项目目录jenv local指定版本 | 9/10 | 正确；子目录继承，shell覆盖local，团队共享.java-version需约定注册别名与补丁维护。 |
+
+合计32/40（80%），首次形成性评分保留。核心实践A/B/C/D及E全部通过；由于Q1涉及本节P0核心概念，安排一道文字补充题（10分，单独记录，不覆盖首次成绩），无需重复实验。补充题：假设同一命令行内已执行jenv shell temurin64-25.0.5.1，尚未执行precmd，JAVA_HOME仍指Zulu8，PATH仍优先jenv shims，Homebrew Maven包装器与本机已验证一致。分别判断java -version、"$JAVA_HOME/bin/java" -version、mvn -version中的Java version各是什么，以及如何在不等待提示符且不永久修改父Shell环境的情况下让这一次Maven使用Temurin25。说明Maven软件版本是否改变。答案依据本节A/B/E真实输出和已归档jenv0.5.5源码；本轮无新增实验或联网核验。F选做不阻塞，G真实项目配置未执行。保留全局8/export与原先延期事项。

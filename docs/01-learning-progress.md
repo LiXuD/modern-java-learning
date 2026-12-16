@@ -8,9 +8,9 @@
 - 当前章：第 02 章 多版本开发环境
 - 当前节：2.2 JAVA_HOME 与版本切换
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档2/7，理论验收1/7，完整验收1/7（2.1核心范围通过；2.2本机基线、Maven包装器及显式JAVA_HOME对照通过，export插件配置通过，目录/会话切换及precmd刷新边界实测通过，理论验收待完成；11/17/27按需延期）
+- 第 02 章：已讲授/归档2/7，理论验收1/7，完整验收1/7（2.1核心范围通过；2.2本机基线、Maven包装器及显式JAVA_HOME对照通过，export插件配置通过，目录/会话切换及precmd刷新边界实测通过，思考题32/40，关键概念补充验收待答；11/17/27按需延期）
 - 下一节：2.3 IDEA 多 SDK 配置
-- 下一步：2.2 A/B/C/D核心实验及E可选precmd边界实测通过，下一步提交四道思考题，完成理论与综合验收；全局Zulu8保留，真实项目local25须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.2 A/B/C/D及E实测通过，四道思考题32/40，下一步一道针对性补充题确认JAVA_HOME与Maven JVM选择，完成理论与综合验收；全局Zulu8保留，真实项目local25须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -118,7 +118,7 @@
 | 编号 | 小节 | 讲授/归档 | 实验/验收 |
 | --- | --- | --- | --- |
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
-| 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D核心实验及E precmd边界选做通过，理论验收待完成 |
+| 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，关键概念补充验收待答 |
 | 2.3 | IDEA 多 SDK 配置 | 未开始 | 待做 |
 | 2.4 | Maven Toolchains | 未开始 | 待做 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
@@ -146,7 +146,8 @@
 - [x] C export插件受控启用/验证（用户实测通过，回退方案已讲授）
 - [x] D 临时目录local/shell/单命令优先级及恢复（用户实测）
 - [x] E precmd刷新边界选做（用户实测通过）
-- [ ] 思考题与理论验收
+- [x] 四道思考题首次评审（32/40）
+- [ ] 关键概念补充验收与理论验收
 - [ ] 完整验收
 
 ## 归档状态
@@ -257,3 +258,5 @@
 2026-12-16：2.2 D通过。临时目录local25，子目录继承25；shell21覆盖、单次JENV_VERSION=8覆盖后恢复21；shell --unset恢复local25；local --unset恢复global8。各已检查阶段JAVA_HOME及Maven3.9.15 JVM同步，单命令覆盖只验证java，未测该命令的JAVA_HOME/Maven。全局8不变，export保留。E/F选做，真实项目配置待用户决定；下一步E简短对照与四道思考题，理论与完整验收仍1/7。
 
 2026-12-16：2.2 E选做通过。用户同一行执行jenv shell 25及检查，jenv/java为25，JAVA_HOME仍Zulu8，Maven3.9.15 JVM仍1.8.0_442；下一提示符后JAVA_HOME/Maven均25，shell --unset后恢复全局8。证实jenv0.5.5 zsh export的precmd刷新边界；自动化构建应显式设置并验证目标JDK，不依赖交互提示符。四道理论题待答，F选做未验证、G真实项目配置待决定，理论与完整验收仍1/7。
+
+2026-12-16：2.2四道理论题首次评审5/10、10/10、8/10、9/10，合计32/40（80%）。Q1需区分已给定的JAVA_HOME、jenv shim与Maven自身版本/启动JVM；Q3补充显式JAVA_HOME及版本匹配失败终止；Q4补充子目录继承、shell覆盖和团队别名约定。全部核心实验及E已通过，无须重做；一道关键概念补充验收待答，理论及完整仍1/7。F选做未验证、G真实项目配置须用户决定。
