@@ -138,11 +138,24 @@ probe=PASS
 | class.file.version | 52.0 |
 | probe | PASS |
 
-这组对照验证同一个类的目标字节码版本不随运行 JRE 改变。不凭相同的 class 版本声称文件逐字节相同；启动前构建可能重新编译。此组 IDEA 实测待回传。
+这组对照验证同一个类的目标字节码版本不随运行 JRE 改变。不凭相同的 class 版本声称文件逐字节相同；启动前构建可能重新编译。此组 IDEA [实测已通过](assessment.md#app-legacy8-temurin25-result)。
 
-##### 其他模块与终端对照
 
-若 IDE 提示同名类歧义，手动指定模块。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch，分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
+<a id="app-native-21-25"></a>
+##### C2-2.3：验证 modern21 和 idea-sdk-lab 的原生目标
+
+在 **运行 → 编辑配置… → ＋ → 应用程序** 新建两份配置，先选模块类路径，再填同名主类 `lab.SdkProbe`。显式选对应 JRE，保留默认启动前构建，不改项目或模块设置。从顶部下拉框分别运行，不使用源码旁的临时配置。
+
+| 配置名 | 模块类路径 | 运行 JRE | java.version 预期 | java.class.version / class.file.version 预期 |
+| --- | --- | --- | --- | --- |
+| modern21 - Temurin 21 | modern21 | Temurin 21 | 21.0.13.1 | 65.0 / 65.0 |
+| idea-sdk-lab - Temurin 25 | idea-sdk-lab | Temurin 25 | 25.0.5.1 | 69.0 / 69.0 |
+
+两组均应输出 `probe=PASS`。若版本或产物不符，先查配置名、模块类路径和 JRE，不改目标来迎合输出。提交各组 `java.version`、`java.class.version`、`class.file.version`、`probe`，或首条错误。两组 IDEA 实测待回传。
+
+##### 运行配置排错与终端对照
+
+若 IDE 提示同名类歧义，手动指定模块。沿用上面的独立配置，核对主类、模块类路径和显式 JRE，不要为同名类反复建临时配置。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
 若想验证25产物运行8失败，F选做或2.6。
 在Project SDK25下打开新IDE Terminal，重复A终端命令，比较Application25与Terminal；记录Add project JDK to PATH状态、实际jenv版本，不要求两者必须不同，不切换应用级设置。若IDE Terminal启用Run Commands using IDE，优先检查实际输出所在窗口以免把Maven工具窗口当Shell。
 
