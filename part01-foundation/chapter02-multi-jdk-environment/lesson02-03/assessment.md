@@ -174,3 +174,10 @@ modern21 的文件时间早于另外两个模块，能确认现有产物正确�
 连同 [Zulu 8 基线](#app-legacy8-zulu8) 与 [legacy8 在 Temurin 25 上的对照](#app-legacy8-temurin25-result)，C2-2 四组 IDEA Application 运行全部通过。结果验证运行 JVM 和实际加载的探针产物，不据此推断编译器版本、实际编译参数或 IDE Terminal 使用的 Java。未回传启动命令或退出码，不标记为已核验。
 
 C2 尚待[只读核对编译器选项](experiments.md#c2-compiler-checkpoint)，并完成 IDE Terminal 对照。D、E 及正式理论验收不变。
+
+<a id="c2-compiler-result"></a>
+## 2026-12-17 C2 Java 编译器选项核对通过
+
+用户的 IDEA「Java 编译器」页面截图确认：使用 Javac；「使用 --release 选项进行交叉编译（Java 9 及更高版本）」已勾选；「尽可能使用模块目标 JDK 中的编译器」已勾选。项目字节码目标为 25，按模块覆盖 `legacy8=8`、`modern21=21`，全局附加命令行形参输入框为空。只读核对，没有要求更改配置或重编译；未归档截图。
+
+复选框表示在适用时选择编译器或交叉编译选项，不证明每次都用了 --release，也不能据此认定此前实际 javac 版本或完整参数。JDK 8 的 javac 不支持 --release。四组 Application 已验收；下一步 [IDE Terminal 对照](experiments.md#c2-idea-terminal)，D、E 及理论仍待完成。
