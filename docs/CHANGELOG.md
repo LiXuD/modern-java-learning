@@ -1,5 +1,8 @@
 # 课程修订记录
 
+## 2026-12-17 — 2.3 C2 IDEA 运行配置与终端对照通过
+- 归档四组 Application、编译器选项及内置终端对照。Application 显式使用 Temurin 25，终端 Java 与 Maven 仍用 Zulu 8。D、E 与理论待验收，无新增 JEP/API。
+
 ## 2026-12-17 — 2.3 源码根与产物核验
 - 补充保留 src/main/java 的配置方式，说明 src/lab 是本实验沿用 src 根的选择。已核对三份 Class 与四组命令行运行，IDEA Application 待验收。
 
