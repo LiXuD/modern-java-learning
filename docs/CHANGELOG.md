@@ -1,5 +1,8 @@
 # 课程修订记录
 
+## 2026-12-17 — 2.3 完整验收通过
+- 归档 Maven Runner 25/8 对照、Maven 产物 52.0、独立终端与恢复。保留首次理论 32/40，补充复核通过；第二章理论及完整验收各 3/7。下一节为 2.4 Maven Toolchains，未开始。
+
 ## 2026-12-17 — 2.3 C2 IDEA 运行配置与终端对照通过
 - 归档四组 Application、编译器选项及内置终端对照。Application 显式使用 Temurin 25，终端 Java 与 Maven 仍用 Zulu 8。D、E 与理论待验收，无新增 JEP/API。
 
