@@ -205,3 +205,11 @@ Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Applicat
 用户确认独立 Maven 实验项目导入成功，并回报 Maven 导入与运行相关 JDK 设置为「使用项目 SDK（Temurin 25）」。这是界面设置及导入结果，不是 Importer 或 Runner 进程 JVM 的实测。IDEA 选用的 Maven 分发（内置或外部）、模块有效语言级别及 Maven 产物尚待核对；内置终端的 Homebrew Maven 3.9.15 不能代替 IDEA Maven 分发证据。
 
 保持导入设置与当前 Runner 继承配置，先从 Maven 工具窗口执行两条 evaluate，核对该配置实际启动的 JVM。以后仅在此隔离项目切换 Runner 做对照并恢复原设置。
+
+
+<a id="d2-runner25-result"></a>
+## 2026-12-17 D2：IDEA Maven Runner 的 Temurin 25 实测通过
+
+在隔离 Maven 项目中，Runner 保持「使用项目 SDK」。用户从 Maven 工具窗口分别执行两条 evaluate，`java.version` 返回 `25.0.5.1`，`java.home` 指向 Temurin 25 的安装目录。两条均有预期输出，未单独提供退出码。与同机 IDEA Terminal 的 Homebrew Maven 使用 Zulu 8 形成对照。
+
+两次 JVM 都提示 IDEA 随附 Maven 库中的 Guice 5.1.0 调用了即将移除的 `sun.misc.Unsafe::staticFieldBase`。警告未阻止本次属性读取，不是探针源码调用；日志路径表明加载了 IDE 随附 Maven 的库，但没有报告 Maven 软件的确切版本。本步不验证 Importer、编译目标或 Zulu 8 Runner。下一步保持 Runner 不变，从 Maven 工具窗口执行 `clean compile`，再核对 `target/classes/lab/SdkProbe.class` 的 Class 主、次版本。
