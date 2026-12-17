@@ -178,8 +178,9 @@ command -v mvn
 mvn -version
 ```
 
-`mvn -version` 不需要项目 POM；只记录 Maven 版本和它报告的 Java 版本。找不到某命令时记录原提示，不安装或重设环境。在 **设置 → 工具 → 终端** 只读记录「将项目 JDK 添加到 PATH」是否勾选；找不到就记为未见。比较 Terminal 的实际 Java 与 Application 的 Temurin 25，不要求二者不同。Application 不靠 shell 的 `java` 命令选 JVM；终端要结合 PATH、jenv 及命令输出判断。不要修改终端设置、jenv 或 JAVA_HOME。实测待回传。
+`mvn -version` 不需要项目 POM；只记录 Maven 版本和它报告的 Java 版本。找不到某命令时记录原提示，不安装或重设环境。在 **设置 → 工具 → 终端** 只读记录「将项目 JDK 添加到 PATH」是否勾选；找不到就记为未见。比较 Terminal 的实际 Java 与 Application 的 Temurin 25，不要求二者不同。Application 不靠 shell 的 `java` 命令选 JVM；终端要结合 PATH、jenv 及命令输出判断。不要修改终端设置、jenv 或 JAVA_HOME。见[本机终端对照结果](assessment.md#c2-terminal-result)。
 
+<a id="d-maven-runner"></a>
 ## D. Maven导入/Runner与项目目标对照
 使用仓库中examples/maven-runner独立POM和源码，复制整个目录到仓库外另一个实验目录（保留目录结构，不带.idea、target），File > Open选择pom.xml并Open as Project（新窗口）。首次下载可能需网络；不修改公司settings.xml、镜像、仓库认证或全局Importer。POM只有普通Java8兼容探针，固定maven-compiler-plugin3.13.0与release8，无java.version自定义属性、无业务依赖；不创建根POM。
 先检查实际Project/Module SDK和Language Level/Target；POM导入后可能重新配置语言/目标。为实验项目Project SDK选25，若导入重置则记录有效模型，不强行让所有模块等于25。Settings > Build Tools > Maven主页，Maven home path选择现有Homebrew Maven3.9.15真实安装目录（A/B记录 /opt/homebrew/Cellar/maven/3.9.15/libexec，稳定opt链接若存在可用；不是bin/mvn）。或保留Bundled并记录版本差异，不强制更换。Importer JDK只读记录（常见Internal JRE），保留；官方说明该设置可能影响全IDE。Maven Runner JRE明确选择Temurin25。Maven工具窗口执行以下目标（例如Execute Maven Goal，输入目标而非前缀mvn；或建立Maven运行配置，JRE使用Runner默认，确认没有单独覆盖）：
