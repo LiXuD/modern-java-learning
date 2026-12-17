@@ -8,7 +8,8 @@
 - [x] C1 三个模块的 SDK、语言级别和源码根
 - [x] C2 三个模块的编译目标已保存
 - [x] C2 编译后检查三个 Class 头，命令行验证同版本运行及 8 产物在 25 运行
-- [ ] C2 编译器选项与 IDEA Application 四组运行
+- [x] C2 编译器选项与 IDEA Application 四组运行
+- [x] C2 IDE Terminal 与 Application 对照
 - [ ] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
 - [ ] E 恢复、IDE Terminal与独立Shell对照、边界总结
 - [ ] 四道思考题与理论验收
@@ -181,3 +182,18 @@ C2 尚待[只读核对编译器选项](experiments.md#c2-compiler-checkpoint)，
 用户的 IDEA「Java 编译器」页面截图确认：使用 Javac；「使用 --release 选项进行交叉编译（Java 9 及更高版本）」已勾选；「尽可能使用模块目标 JDK 中的编译器」已勾选。项目字节码目标为 25，按模块覆盖 `legacy8=8`、`modern21=21`，全局附加命令行形参输入框为空。只读核对，没有要求更改配置或重编译；未归档截图。
 
 复选框表示在适用时选择编译器或交叉编译选项，不证明每次都用了 --release，也不能据此认定此前实际 javac 版本或完整参数。JDK 8 的 javac 不支持 --release。四组 Application 已验收；下一步 [IDE Terminal 对照](experiments.md#c2-idea-terminal)，D、E 及理论仍待完成。
+
+
+<a id="c2-terminal-result"></a>
+## 2026-12-17 C2 收尾：IDE Terminal 与 Application 对照通过
+
+用户在同一隔离项目 `idea-sdk-lab` 的 IDEA Terminal 回传实际命令输出。终端使用经典引擎和 zsh；截图可见区域未见「将项目 JDK 添加到 PATH」，不据此断言所有版本都没有该选项。
+
+| 检查 | 本机实测 |
+| --- | --- |
+| `jenv version` / `JAVA_HOME` | 全局选中 Zulu 8u442；环境变量同样指向 Zulu 8 |
+| `java` / `javac` | 由 jenv shims 解析，均为 1.8.0_442 |
+| `mvn` / `mvn -version` | Homebrew Maven 3.9.15；启动 JVM 为 Azul Zulu 1.8.0_442，aarch64 |
+| 同工程 Application 对照 | 显式 Temurin 25 的配置实际使用 25.0.5.1；进程环境中的 `JAVA_HOME` 仍指向 Zulu 8 |
+
+Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Application 的 JVM 以探针实际输出为准，CLI Maven 的 JVM 以 `mvn -version` 为准；后者不代替 IDEA Maven Runner 或 Importer 验收。没有上传截图或本机绝对路径。C2 通过，D、E（最终环境复核）及正式理论待验收。
