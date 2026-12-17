@@ -248,3 +248,9 @@ Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Applicat
 ## 2026-12-17 正式思考题第 2 题：9/10
 
 正确判断普通 Java 8 产物为 Class 52.0，并指出较新 javac 也能产出该版本，Class 头不证明具体编译器。正确区分 source/target 与 release 对平台 API 的约束。反馈：实际写法为 `-source 8 -target 8` 或 `--release 8`，两组不混用；后者在支持该目标的较新 javac 上限制语法、字节码和目标版本可用的 Java 平台 API，不约束第三方库。JDK 8 的 javac 没有 `--release`。IDEA 的「尽可能使用模块目标 JDK 中的编译器」可能影响实际选择，仍需看实际构建证据。累计 16/20，第 3–4 题待答。
+
+
+<a id="theory-q3"></a>
+## 2026-12-17 正式思考题第 3 题：9/10
+
+正确区分 Runner 25（执行 Maven 目标的 JVM）、Importer（同步 Maven 项目模型，不决定目标执行 JVM 或字节码目标）和 POM release 8（编译目标；可用较新 javac 时还限制源级别和 Java 平台 API）。能以 Maven 工具窗口启动命令中的 Java 路径及 `javap` 检查 `target/classes` 取证。补充：Importer 的 Internal JRE 不等于已查明具体版本；IDEA Terminal 是 IDE 启动的 shell，可受终端设置影响，`mvn -version` 的 Zulu 8 只说明该 shell 中 CLI Maven 的 JVM。若启动命令未显示，可像实测一样从工具窗口查 `java.version` 和 `java.home`；产物需对应本轮构建。累计 25/30，第 4 题待答。
