@@ -160,3 +160,17 @@ modern21 的文件时间早于另外两个模块，能确认现有产物正确�
 与 [Zulu 8 基线](#app-legacy8-zulu8) 比较，运行 JVM 从 8 变为 25，实际加载的探针字节码版本仍是 52.0。结论限于该探针；相同的 class 版本不证明文件逐字节不变，也不保证任意 Java 8 应用兼容 JDK 25。
 
 下一步：[在 IDEA 运行 modern21 和 idea-sdk-lab 各自的目标版本](experiments.md#app-native-21-25)。
+
+<a id="app-native-results"></a>
+## 2026-12-17 C2-2.3 两个原生目标的 IDEA Application 配置通过
+
+用户回传原生 IDEA 实验工程两个运行配置的探针输出。均为 Eclipse Adoptium、aarch64，继承的 `JAVA_HOME` 仍指向 Zulu 8；不归档本机绝对路径。
+
+| 模块 | 实际 java.version | java.class.version | class.file.version | probe |
+| --- | --- | --- | --- | --- |
+| modern21 | 21.0.13.1 | 65.0 | 65.0 | PASS |
+| idea-sdk-lab | 25.0.5.1 | 69.0 | 69.0 | PASS |
+
+连同 [Zulu 8 基线](#app-legacy8-zulu8) 与 [legacy8 在 Temurin 25 上的对照](#app-legacy8-temurin25-result)，C2-2 四组 IDEA Application 运行全部通过。结果验证运行 JVM 和实际加载的探针产物，不据此推断编译器版本、实际编译参数或 IDE Terminal 使用的 Java。未回传启动命令或退出码，不标记为已核验。
+
+C2 尚待[只读核对编译器选项](experiments.md#c2-compiler-checkpoint)，并完成 IDE Terminal 对照。D、E 及正式理论验收不变。
