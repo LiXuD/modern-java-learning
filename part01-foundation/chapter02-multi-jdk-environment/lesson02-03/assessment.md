@@ -254,3 +254,13 @@ Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Applicat
 ## 2026-12-17 正式思考题第 3 题：9/10
 
 正确区分 Runner 25（执行 Maven 目标的 JVM）、Importer（同步 Maven 项目模型，不决定目标执行 JVM 或字节码目标）和 POM release 8（编译目标；可用较新 javac 时还限制源级别和 Java 平台 API）。能以 Maven 工具窗口启动命令中的 Java 路径及 `javap` 检查 `target/classes` 取证。补充：Importer 的 Internal JRE 不等于已查明具体版本；IDEA Terminal 是 IDE 启动的 shell，可受终端设置影响，`mvn -version` 的 Zulu 8 只说明该 shell 中 CLI Maven 的 JVM。若启动命令未显示，可像实测一样从工具窗口查 `java.version` 和 `java.home`；产物需对应本轮构建。累计 25/30，第 4 题待答。
+
+
+<a id="theory-q4"></a>
+## 2026-12-17 正式思考题第 4 题：7/10
+
+正确提出两项目分别设置 Project SDK、语言级别与编译目标，让 Maven Runner 继承项目 SDK，并用目录级 jenv 隔离终端；识别 POM 应作为团队的一致构建约定。仍需显式核对 Application JRE，避免旧运行配置单独覆盖；确认 jenv 别名已注册及 `JAVA_HOME` 同步。
+
+CI 不能只靠 POM release：显式安装并选用预期 JDK，核对 `java -version` 和 Maven 报告的实际 JVM，执行构建/测试，抽查产物版本；若承诺支持 Java 8，应验证真实 Java 8 下运行。说明实际 JDK 8 的 javac 不直接支持 `--release`；需使用适配的插件版本或 source/target。团队可提交 POM、Wrapper、CI 定义，以及不含绝对路径或凭据的共享运行配置；`.java-version` 是否共享取决于团队是否采用相同约定，个人 JDK 路径及 workspace 不提交。恢复方案原答未覆盖：恢复 Runner/运行配置、撤销仅为实验增加的目录级或 shell 覆盖，并复核原项目与独立终端的环境，不改全局 JBR、Importer 或 jenv。
+
+首次合计 **32/40**（7、9、9、7），A–E 实操已通过。待补充验收：给 Java 8 项目列出 CI 的 JDK 选择、验证和构建/测试步骤；说明不用改全局设置如何撤销临时本地覆盖并验证恢复。首次分数保留，补充另记。
