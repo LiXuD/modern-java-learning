@@ -151,7 +151,12 @@ probe=PASS
 | modern21 - Temurin 21 | modern21 | Temurin 21 | 21.0.13.1 | 65.0 / 65.0 |
 | idea-sdk-lab - Temurin 25 | idea-sdk-lab | Temurin 25 | 25.0.5.1 | 69.0 / 69.0 |
 
-两组均应输出 `probe=PASS`。若版本或产物不符，先查配置名、模块类路径和 JRE，不改目标来迎合输出。提交各组 `java.version`、`java.class.version`、`class.file.version`、`probe`，或首条错误。两组 IDEA 实测待回传。
+两组均应输出 `probe=PASS`。若版本或产物不符，先查配置名、模块类路径和 JRE，不改目标来迎合输出。提交各组 `java.version`、`java.class.version`、`class.file.version`、`probe`，或首条错误。两组 IDEA [实测已通过](assessment.md#app-native-results)。
+
+<a id="c2-compiler-checkpoint"></a>
+##### C2 收尾：只读核对编译器选项
+
+在实验工程打开 **设置 → 构建、执行、部署 → 编译器 → Java 编译器**。核对「使用编译器」、交叉编译 `--release` 复选框、「尽可能使用模块目标 JDK 的编译器」复选框，以及项目和各模块目标字节码版本。只记录，不切换、不重编译。该页面说明配置意图，不单独证明前一次构建实际调用的 javac 版本或完整参数。参见 [JetBrains 中文 Java 编译器帮助](https://www.jetbrains.com/zh-cn/help/idea/java-compiler.html)。
 
 ##### 运行配置排错与终端对照
 
