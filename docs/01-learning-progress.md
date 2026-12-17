@@ -10,7 +10,7 @@
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
 - 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3 A、B、C1、C2 通过，D、E 及理论待验收；11/17/27按需延期）
 - 下一节：2.4 Maven Toolchains
-- 下一步：2.3 A–E 实操通过，继续 [正式思考题第 2–4 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/exercises.md)；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.3 A–E 实操通过，继续 [正式思考题第 3–4 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/exercises.md)；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -119,7 +119,7 @@
 | --- | --- | --- | --- |
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
 | 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，补充验收8/10；理论及完整验收通过（F选做、G实际项目配置未执行） |
-| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A–E 核心实操通过，正式理论进行中（第 1 题 7/10） |
+| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A–E 核心实操通过，正式理论进行中（前两题 16/20） |
 | 2.4 | Maven Toolchains | 未开始 | 待做 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
 | 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
@@ -170,7 +170,8 @@
 - [x] E [Runner 恢复原「使用项目 SDK」设置](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#e-restored)
 - [x] E [独立终端全局 Zulu 8 与 JAVA_HOME 复核](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#e-shell-result)
 - [x] [正式思考题第 1 题：7/10](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#theory-q1)
-- [ ] 第 2–4 题及理论验收
+- [x] [正式思考题第 2 题：9/10](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#theory-q2)
+- [ ] 第 3–4 题及理论验收
 - [ ] 完整验收
 
 ## 归档状态
