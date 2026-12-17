@@ -21,7 +21,7 @@
 | 10 | java.util.stream.Collectors | toUnmodifiableList/Set/Map | 新增 | 拒绝 null | 12 |
 | 10 | java.util.Optional | orElseThrow() | 新增 | 空时抛 NoSuchElementException | 13 |
 | 10 | java.io.Reader | transferTo | 新增 | 字符流复制 | 16 |
-| 11 | java.lang.String | isBlank、strip、stripLeading、stripTrailing、lines、repeat | 新增 | Unicode 空白与 trim 区别 | 15 |
+| 11 | java.lang.String | isBlank、strip、stripLeading、stripTrailing、lines、repeat | 新增 | Unicode 空白与 trim 区别，strip 在 8 上的方法解析对照 | 2.3、15 |
 | 11 | java.util.Optional / java.util.function.Predicate | isEmpty / not | 新增 | 空值与谓词组合 | 13 |
 | 11 | java.nio.file.Path / Files | of / readString、writeString | 新增 | readString 默认 UTF-8 | 16 |
 | 11 | java.io.InputStream | readNBytes(int)、nullInputStream | 新增 | 输入规模限制 | 16 |

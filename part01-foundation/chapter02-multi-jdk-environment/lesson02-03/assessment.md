@@ -98,4 +98,23 @@
 
 助手在 macOS ARM64 临时目录用 Temurin 25.0.5.1 与 Zulu 8u442 运行[对照实验](experiments.md#api-lab)。仅 source/target 8 时有四条选项警告，编译成功。javap 验证 52.0 与 invokestatic 指向 List.of。相同产物在 25 输出 [Java, JVM]，在 8 退出码 1，异常位置 ApiDemo.java 第 6 行。改用 --release 8 或直接用 8 的 javac 均在第 6 行编译失败。25 默认编译的 69.0 在 8 上另报 UnsupportedClassVersionError。此为命令行实测，不计入 IDE 实操或正式考核。
 
-**续学位置**　[C2 原生构建](experiments.md#compile-targets)。核对编译器选项，在三个模块使用 SdkProbe。D、E、正式理论与完整验收仍待完成。
+<a id="strip-check"></a>
+## 2026-12-17 C2 补充题与现有产物
+
+| 题 | 用户回答摘要 | 讲评 |
+| --- | --- | --- |
+| 1–3 | 编译通过，major 52，JDK 25 运行成功 | 均正确，输出 Java |
+| 4 | NoSuchMethodError，认为缺少类 | 异常名正确。JDK 8 有 java.lang.String，解析实例方法 strip() 时找不到匹配签名 |
+| 5 | 加入 -- release 8 限制 API | 方向正确。写作 --release 8，直接调用 javac 时须替换原有 -source 8 -target 8 |
+
+[本机命令行实验](experiments.md#strip-lab)确认 Temurin 25.0.5.1 产生 52.0，javap 显示 invokevirtual 引用 String.strip。相同产物在 Zulu 8u442 抛出 NoSuchMethodError（退出码 1）。单用 --release 8 时因找不到 strip() 编译失败（退出码 1），两组参数叠加时因选项互斥被拒绝（退出码 2）。保留首次回答，随堂反馈不计正式成绩。
+
+助手只读核对实验工程，三个模块均以各自 src 为源码根。下表为 out/production 现有文件的 javap 结果和命令行运行记录，不据此认定 IDEA Application 已验收。
+
+| 模块 | 实际类名 | Class 头 | 命令行执行 |
+| --- | --- | --- | --- |
+| legacy8 | main.java.lab.SdkProbe | 52.0 | Zulu 8 与 Temurin 25 均 PASS，运行时属性分别为 52.0、69.0 |
+| modern21 | lab.SdkProbe | 65.0 | Temurin 21 PASS，运行时属性 65.0 |
+| idea-sdk-lab | 未发现探针源码或产物 | 待测 | 未执行 |
+
+**续学位置**　[统一包名并补齐 25](experiments.md#probe-layout)。保留已完成的 21 模块，复核编译器选项，重建并核查三个 Class，随后验证 IDEA Application。D、E、正式理论与完整验收仍待完成。

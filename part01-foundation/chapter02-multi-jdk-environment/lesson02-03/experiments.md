@@ -68,6 +68,13 @@ B 的检查点：Project SDK 指向 Temurin 25，Language level 为 25 正式版
 <a id="compile-targets"></a>
 ### C2 · 编译目标与应用运行验证
 
+<a id="probe-layout"></a>
+#### 本机续做：统一包名，补齐 25
+
+三个模块均以 src 为源码根。legacy8 现有源码在 src/main/java/lab，包声明是 main.java.lab。该名称能编译运行，但后续用 lab.SdkProbe 启动会找不到这个类。选中 legacy8 中的 SdkProbe，使用重构 → 移动，目标包填 lab，明确选择 legacy8/src 作为目标源码根。预览确认只影响此模块，完成后核对文件在 legacy8/src/lab/SdkProbe.java 且首行为 package lab;。不要只改包声明或重标整个工程的源码根。
+
+保留 modern21/src/lab/SdkProbe.java，将它复制到原始模块的 src/lab/SdkProbe.java，保留包名。确认复制到独立模块，避免覆盖其他文件。只对实验工程重建，再按下方命令检查 52.0、65.0、69.0。编译器选项仍待界面确认。
+
 #### 第一步：只验证编译
 
 1. 在实验工程打开设置 → 构建、执行、部署 → 编译器 → Java 编译器。使用 Javac。记录跨版本编译的 --release 和尽可能使用模块目标 JDK 编译器两个选项的原值，保留默认启用的 --release。仅调整当前实验项目。
@@ -154,3 +161,24 @@ mkdir "$LAB/loose" "$LAB/strict" "$LAB/real8" "$LAB/current"
 ```
 
 对照[实测及讲评](assessment.md#api-check)。先看 class 版本，再查方法引用，最后核对运行时是否提供这一签名。--release 8 同时限制源码、目标和相应平台 API，不能据此保证第三方库的兼容性。
+
+<a id="strip-lab"></a>
+## C2 补充对照：String.strip()
+
+[StripDemo.java](examples/api-compatibility/StripDemo.java) 使用 Java 11 正式 API，正常运行需 Java 11 或更高版本。与 SdkProbe 隔离。从本节目录执行，以下最后三条命令分别预期出现运行错误、缺失方法编译错误和编译选项冲突，请逐条观察。
+
+```sh
+J25=$(jenv prefix temurin64-25.0.5.1)
+J8=$(jenv prefix zulu64-1.8.0.442)
+SRC=examples/api-compatibility/StripDemo.java
+LAB=$(mktemp -d)
+mkdir "$LAB/loose" "$LAB/strict" "$LAB/mixed"
+"$J25/bin/javac" -source 8 -target 8 -d "$LAB/loose" "$SRC"
+"$J25/bin/javap" -v -c -classpath "$LAB/loose" StripDemo | grep -E 'or version|String.strip'
+"$J25/bin/java" -cp "$LAB/loose" StripDemo
+"$J8/bin/java" -cp "$LAB/loose" StripDemo
+"$J25/bin/javac" --release 8 -d "$LAB/strict" "$SRC"
+"$J25/bin/javac" -source 8 -target 8 --release 8 -d "$LAB/mixed" "$SRC"
+```
+
+[本机结果](assessment.md#strip-check)。直接使用 javac 时 --release 与 -source、-target 互斥。Maven 插件的配置项如何转换成实际 javac 参数，取决于插件和运行环境。

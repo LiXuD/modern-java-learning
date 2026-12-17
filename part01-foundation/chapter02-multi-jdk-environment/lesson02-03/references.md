@@ -27,3 +27,6 @@
 - [JEP 269](https://openjdk.org/jeps/269) 与 [List.of(E, E)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html#of(E,E)) 核对集合工厂方法与 Since 9。
 - [JEP 247](https://openjdk.org/jeps/247) 和 [javac 25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) 说明面向旧平台的编译参数与 API 范围。
 - [JVMS 25 §5.4.3.4](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.3.4) 核对接口方法解析失败的 NoSuchMethodError。
+
+- [Java 11 String.strip()](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html#strip()) 核对 Since 11。[JVMS §5.4.3.3](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.3.3) 核对类方法解析失败。[javac 25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) 明确 --release 与 -source、-target 互斥。
+- [IDEA 2026.1 移动重构](https://www.jetbrains.com/help/idea/2026.1/move-refactorings.html) 用于在同一模块内调整包路径。
