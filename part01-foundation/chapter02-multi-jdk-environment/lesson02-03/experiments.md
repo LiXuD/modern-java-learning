@@ -65,10 +65,31 @@ B 的检查点：Project SDK 指向 Temurin 25，Language level 为 25 正式版
 | modern21 | Temurin21 | 21 | 21 | Temurin21 |
 | idea-sdk-lab | Project SDK (25) | Project default (25) | 25 | Temurin25 |
 
+<a id="compile-targets"></a>
 ### C2 · 编译目标与应用运行验证
 
-Settings > Build, Execution, Deployment > Compiler > Java Compiler：Use compiler Javac，记录Use --release option和Use compiler from module target JDK when possible（若本机有）；保持默认release启用，Project bytecode25，逐模块显式目标8/21/25。仅实验项目设置，不改变全局默认编译器。
-将examples/maven-runner/src/main/java/lab/SdkProbe.java原样复制到每个模块src/lab/SdkProbe.java（package lab，同名类在无依赖的不同模块内；若IDE提示歧义，手动创建Application配置并明确模块）。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch。Build > Rebuild Project（仅实验项目），分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
+#### 第一步：只验证编译
+
+1. 在实验工程打开设置 → 构建、执行、部署 → 编译器 → Java 编译器。使用 Javac。记录跨版本编译的 --release 和尽可能使用模块目标 JDK 编译器两个选项的原值，保留默认启用的 --release。仅调整当前实验项目。
+2. 项目字节码版本设为 25。逐模块设置 legacy8 为 8（部分界面显示 1.8）、modern21 为 21、idea-sdk-lab 为 25。若原模块继承项目目标且界面省略相同值，记录为继承 25。应用后复查。
+3. 将同一份 [SdkProbe.java](examples/maven-runner/src/main/java/lab/SdkProbe.java) 分别复制到三个源码根下的 lab/SdkProbe.java。保留 package lab，不引入 Maven POM。三份同名类必须位于各自独立的模块中。
+4. 仅对实验工程执行 Build → Rebuild Project。记录构建结果。如失败，保留首条错误和所属模块。成功后在工程根目录运行下列命令，比较各自 Class 头。默认位置没有产物时，先在模块 Paths 检查实际输出目录。
+
+```sh
+(
+  set -e
+  CHECK=$(jenv prefix temurin64-25.0.5.1)
+  for module in legacy8 modern21 idea-sdk-lab; do
+    echo "=== $module ==="
+    "$CHECK/bin/javap" -v -classpath "out/production/$module" lab.SdkProbe | grep -E 'minor version|major version'
+  done
+)
+```
+
+预期依次为 52.0、65.0、69.0。此处 javap 只读取 IDEA 生成的文件，不能据此判断实际 javac 版本。
+
+#### 第二步：验证运行 JRE
+若 IDE 提示同名类歧义，手动指定模块。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch，分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
 将legacy8的Run配置复制一份，仍使用legacy8模块classpath，仅将JRE改为Temurin25；不改目标8。运行预期class.file.version52.0、java.class.version69.0，证明运行JRE与SDK/产物不同。保留原配置。若想验证25产物运行8失败，F选做或2.6。
 在Project SDK25下打开新IDE Terminal，重复A终端命令，比较Application25与Terminal；记录Add project JDK to PATH状态、实际jenv版本，不要求两者必须不同，不切换应用级设置。若IDE Terminal启用Run Commands using IDE，优先检查实际输出所在窗口以免把Maven工具窗口当Shell。
 

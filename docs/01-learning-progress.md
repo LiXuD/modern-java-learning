@@ -8,9 +8,9 @@
 - 当前章：第 02 章 多版本开发环境
 - 当前节：2.3 IDEA 多 SDK 配置
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3 A、B 通过，C–E 及理论待验收；11/17/27按需延期）
+- 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3 A、B、C1 通过，C2、D、E 及理论待验收；11/17/27按需延期）
 - 下一节：2.4 Maven Toolchains
-- 下一步：2.3 [C1 配置模块 SDK 和语言级别](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#module-setup)，保留原模块继承项目 25，新增 legacy8 和 modern21；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.3 [C2 核对逐模块编译目标并验证产物](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#compile-targets)，再比较 Application JRE；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -119,7 +119,7 @@
 | --- | --- | --- | --- |
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
 | 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，补充验收8/10；理论及完整验收通过（F选做、G实际项目配置未执行） |
-| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A、B 通过，C–E 及理论待验收 |
+| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A、B、C1 通过，C2、D、E 及理论待验收 |
 | 2.4 | Maven Toolchains | 未开始 | 待做 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
 | 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
@@ -154,7 +154,8 @@
 - [x] A1 [本机安装、启动日志、已登记 SDK、外部 shell](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#mac-baseline)
 - [x] A2 [About、已登记与自动检测 SDK](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#idea-observed)，项目设置在 B–E 分项核验
 - [x] B [三套 SDK 与独立实验工程](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#project-verified)，两道随堂题已反馈，不计正式成绩
-- [ ] C 模块SDK、语言/目标、Run JRE与Class产物
+- [x] C1 [模块 SDK、语言级别与四问讲评](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#modules-verified)
+- [ ] C2 编译目标、Class 产物、Run JRE 和跨版本运行
 - [ ] D Maven Importer/Runner及产物验证
 - [ ] E 终端对照与恢复
 - [ ] 思考题与理论验收
@@ -281,3 +282,5 @@
 2026-12-16：2.3 A2 用户界面核对通过。已登记三项，检测列表含两套 Temurin。已核实 Homebrew 三个别名指向同一安装，jenv Zulu 可复用。下一步 B，尚未验收项目、模块、Maven 或 IDE Terminal。第二章理论与完整验收各 2/7。
 
 2026-12-17：2.3 B 通过。截图与工程配置确认项目默认 Temurin 25、正式语言级别 25，原模块继承项目 SDK。两道随堂题已讲评。下一步 C1，尚未执行 IDE 构建与运行。第二章理论及完整验收各 2/7。
+
+2026-12-17：2.3 C1 通过。用户报告与项目持久化配置一致，确认一个继承模块和两个显式配置模块。随堂四问判断正确，未实际切换项目 SDK，不计入正式考核。下一步 C2，第二章理论及完整验收各 2/7。

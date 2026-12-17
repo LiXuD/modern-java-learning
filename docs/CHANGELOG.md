@@ -1,5 +1,8 @@
 # 课程修订记录
 
+## 2026-12-17 — 2.3 实验 C1 通过
+- 核对三个模块的 SDK、语言级别继承和源码根。记录四道随堂题讲评。C2 先检查原生构建的 Class 头，再单独观察应用运行时。未更改实验工程，无新增 JEP/API。
+
 ## 2026-12-17 — 2.3 实验 B 与随堂题
 - 用户截图及项目配置确认 B 通过。原计划可将默认模块命名为 modern25，现沿用 idea-sdk-lab，避免重复建模块。C 分为模块配置与编译运行两步。
 - [本机核验](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#project-verified)补充捆绑 JBR 中 javac 的实际版本和外部 shell 临时覆盖实验。未复制截图、个人路径或 IDE 配置。无新增 JEP/API。

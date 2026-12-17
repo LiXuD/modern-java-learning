@@ -5,7 +5,8 @@
 - [x] A1 本机安装、最近启动日志、持久化 SDK 清单与外部交互 shell 盘点
 - [x] A2 About、已注册及检测到的 SDK 界面核对。项目及终端配置在隔离工程分项验证
 - [x] B 注册或复用三套真实JDK，独立IntelliJ构建项目
-- [ ] C 三模块SDK、语言/目标、Run JRE、Class头及8产物在25运行
+- [x] C1 三个模块的 SDK、语言级别和源码根
+- [ ] C2 编译目标、Run JRE、Class 头及 8 产物在 25 运行
 - [ ] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
 - [ ] E 恢复、IDE Terminal与独立Shell对照、边界总结
 - [ ] 四道思考题与理论验收
@@ -65,4 +66,21 @@
 1. 用户指出开发需要 JDK，能区分 IDE 与项目。结论应为“仅凭 About 无法确认”。本机捆绑 JBR 的 bin/javac -version 实际为 25.0.2，不能笼统断言只有运行能力。该命令也不能证明使用了 Temurin。需要查 SDK 发行商、Home 和项目或模块选择。实际编译器仍需独立验证。
 2. 用户判断外部终端输出 8，符合本机默认状态。前提是 java 走 jenv shim，且没有更高优先级的目录或会话选择。助手在工程目录实测默认 1.8.0_442，单次 JENV_VERSION=temurin64-25.0.5.1 时为 25.0.5.1，下一次恢复 1.8.0_442。全局仍为 Zulu 8。IDE 的 SDK 表可跨项目复用，项目选择不会自动改写外部 shell。
 
-**续学位置**　[C1 模块配置](experiments.md#module-setup)。尚未验证三个模块的实际编译和运行、IDE Terminal 或 Maven Importer/Runner。理论与完整验收保持待办。
+<a id="modules-verified"></a>
+## 2026-12-17 实验 C1 通过
+
+用户报告三个模块的 SDK 与语言级别为 25、8、21。助手只读核对工程与模块配置，三项均已保存，各自 src 已登记为源码根，未见模块间依赖。项目 SDK 为 temurin-25，语言级别为 JDK_25 且 default=true。
+
+| 模块 | SDK 来源 | 语言级别来源 | 假设仅将项目 SDK 改成 21，预期 SDK / 语言级别 |
+| --- | --- | --- | --- |
+| idea-sdk-lab | inheritedJdk，继承项目 | 未单独覆盖，继承项目语言级别 | 21 / 21 |
+| legacy8 | 显式 zulu-1.8 | 显式 JDK_1_8 | 8 / 8 |
+| modern21 | 显式 temurin-21 | 显式 JDK_21 | 21 / 21 |
+
+### 随堂四问反馈
+
+前三问判断均正确。原模块跟随项目，两项显式选择保持不变。modern21 即使与新项目 SDK 同为 21，也仍然独立指定。第四问正确区分了默认值和手动选择。进一步区分两层默认值：项目的 SDK default 跟随项目 SDK，模块的 Project default 继承项目语言级别。模块单独选择 JDK 不会把 Project default 改成该模块 JDK 的版本。
+
+本次是配置推演，未实际切换 SDK。四问不计入正式理论考核。三个 src 核对时均为空，IDE 编译与运行未验证。
+
+**续学位置**　[C2 编译与运行](experiments.md#compile-targets)。D、E、正式理论与完整验收仍待完成。
