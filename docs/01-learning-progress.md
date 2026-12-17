@@ -10,7 +10,7 @@
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
 - 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3 A、B、C1、C2 通过，D、E 及理论待验收；11/17/27按需延期）
 - 下一节：2.4 Maven Toolchains
-- 下一步：2.3 C2 已通过，下一步 D1 导入已确认，下一步 [从 Maven 工具窗口验证 Runner JVM](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#d-maven-runner)；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.3 D2 Runner 25 已实测，下一步 [用同一 Runner 构建并检查 Maven 产物](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#d-maven-runner)；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -164,7 +164,8 @@
 - [x] C2 [只读核对 IDEA Java 编译器选项](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#c2-compiler-result)
 - [x] C2 [IDE Terminal 与 Application 对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#c2-terminal-result)
 - [x] D1 [独立 Maven 项目导入与 JDK 设置只读记录](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#d1-import-result)
-- [ ] D Maven Runner JVM 及产物验证
+- [x] D2 [Maven Runner 的 Temurin 25 实测](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#d2-runner25-result)
+- [ ] D Maven 产物 52.0、Runner 8 对照及恢复
 - [ ] E 终端对照与恢复
 - [ ] 思考题与理论验收
 - [ ] 完整验收
