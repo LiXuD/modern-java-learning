@@ -131,3 +131,26 @@ Maven工具窗口Runner设置与IDEA Terminal中的mvn不同。若启用Delegate
 4. 2.2 EnvironmentProbe及第一章独立实验按原计划；不将本节Probe替代所有旧实验。
 
 助手源代码冒烟：Linux amd64 Debian OpenJDK21.0.12.1，javac --release 8（obsolete警告）及默认21分别成功，运行probe=PASS、class.file.version52.0/65.0，与javap一致；运行时65.0。Maven、IDEA、macOS及真实8/25未在助手环境执行。用户A–E待实测。
+
+<a id="api-lab"></a>
+## C2 随堂对照：Class 52.0 为什么仍会在 Java 8 上失败
+
+[ApiDemo.java](examples/api-compatibility/ApiDemo.java) 使用 Java 9 正式 API List.of，最低正常运行平台为 Java 9。仅用于独立命令行实验，避免放入三个 SdkProbe 模块。以下从本节目录执行，输出按编译方式隔离。后半段包含预期失败，建议逐条观察。
+
+```sh
+J25=$(jenv prefix temurin64-25.0.5.1)
+J8=$(jenv prefix zulu64-1.8.0.442)
+SRC=examples/api-compatibility/ApiDemo.java
+LAB=$(mktemp -d)
+mkdir "$LAB/loose" "$LAB/strict" "$LAB/real8" "$LAB/current"
+"$J25/bin/javac" -source 8 -target 8 -d "$LAB/loose" "$SRC"
+"$J25/bin/javap" -c -v -classpath "$LAB/loose" ApiDemo | grep -E 'or version|List.of'
+"$J25/bin/java" -cp "$LAB/loose" ApiDemo
+"$J8/bin/java" -cp "$LAB/loose" ApiDemo
+"$J25/bin/javac" --release 8 -d "$LAB/strict" "$SRC"
+"$J8/bin/javac" -d "$LAB/real8" "$SRC"
+"$J25/bin/javac" -d "$LAB/current" "$SRC"
+"$J8/bin/java" -cp "$LAB/current" ApiDemo
+```
+
+对照[实测及讲评](assessment.md#api-check)。先看 class 版本，再查方法引用，最后核对运行时是否提供这一签名。--release 8 同时限制源码、目标和相应平台 API，不能据此保证第三方库的兼容性。

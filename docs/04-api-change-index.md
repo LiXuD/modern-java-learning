@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 9 | java.lang.Runtime / Runtime.Version | version()、Version.parse、compareTo 等 | 新增 | 不支持旧 1.8.0_XXX 格式；结构化比较 | 1.3 |
 | 10 | java.lang.Runtime.Version | feature、interim、update、patch；major/minor/security 废弃 | 新增/废弃 | 10+ 访问器；版本比较不等同于安全基线判断 | 1.3 |
-| 9 | java.util.List/Set/Map | of、ofEntries（Map） | 新增 | 不可修改，拒绝 null；Set/Map 工厂拒绝重复元素/键 | 11 |
+| 9 | java.util.List/Set/Map | of、ofEntries（Map） | 新增 | 不可修改，拒绝 null；Set/Map 工厂拒绝重复元素/键 | 2.3、11 |
 | 9 | java.util.stream.Stream | takeWhile、dropWhile、ofNullable、iterate 三参 | 新增 | 短路、顺序和并行语义需分别确认 | 12 |
 | 9 | java.util.stream.Collectors | filtering、flatMapping | 新增 | 下游收集器 | 12 |
 | 9 | java.util.Optional | ifPresentOrElse、or、stream | 新增 | 不要滥用为字段或参数 | 13 |

@@ -6,7 +6,8 @@
 - [x] A2 About、已注册及检测到的 SDK 界面核对。项目及终端配置在隔离工程分项验证
 - [x] B 注册或复用三套真实JDK，独立IntelliJ构建项目
 - [x] C1 三个模块的 SDK、语言级别和源码根
-- [ ] C2 编译目标、Run JRE、Class 头及 8 产物在 25 运行
+- [x] C2 三个模块的编译目标已保存
+- [ ] C2 编译器选项、IDE 构建、Run JRE、Class 头及 8 产物在 25 运行
 - [ ] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
 - [ ] E 恢复、IDE Terminal与独立Shell对照、边界总结
 - [ ] 四道思考题与理论验收
@@ -83,4 +84,18 @@
 
 本次是配置推演，未实际切换 SDK。四问不计入正式理论考核。三个 src 核对时均为空，IDE 编译与运行未验证。
 
-**续学位置**　[C2 编译与运行](experiments.md#compile-targets)。D、E、正式理论与完整验收仍待完成。
+<a id="api-check"></a>
+## 2026-12-17 C2 编译目标及 API 兼容性随堂题
+
+只读核查 compiler.xml：项目目标 25，idea-sdk-lab 沿用项目目标，legacy8 和 modern21 分别覆盖为 8、21。未从该文件确认实际编译器、跨编译选项和运行时。三个 src 核对时为空。
+
+| 题 | 用户判断 | 讲评 |
+| --- | --- | --- |
+| 1 | Java API | 正确。List.of 自 Java 9 提供，静态方法调用的语法在本例中符合 Java 8。 |
+| 2 | 不能保证，认为编译时会提示错误 | 结论正确。IDE 检查可能提示，但编译器能看到较新平台 API 时也可能放行。 |
+| 3 | 编译不通过 | 需修正。题设的 javac 25 仅限制源码和目标版本，默认可解析到 List.of。 |
+| 4 | JVM 无法解析，会报错 | 方向正确。8 能读取 52.0，解析 List.of 这个接口方法引用时找不到匹配方法，抛出 NoSuchMethodError。 |
+
+助手在 macOS ARM64 临时目录用 Temurin 25.0.5.1 与 Zulu 8u442 运行[对照实验](experiments.md#api-lab)。仅 source/target 8 时有四条选项警告，编译成功。javap 验证 52.0 与 invokestatic 指向 List.of。相同产物在 25 输出 [Java, JVM]，在 8 退出码 1，异常位置 ApiDemo.java 第 6 行。改用 --release 8 或直接用 8 的 javac 均在第 6 行编译失败。25 默认编译的 69.0 在 8 上另报 UnsupportedClassVersionError。此为命令行实测，不计入 IDE 实操或正式考核。
+
+**续学位置**　[C2 原生构建](experiments.md#compile-targets)。核对编译器选项，在三个模块使用 SdkProbe。D、E、正式理论与完整验收仍待完成。

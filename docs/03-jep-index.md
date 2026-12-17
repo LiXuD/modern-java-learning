@@ -1,6 +1,6 @@
 # JEP 索引 V1.0
 
-课程重点 JEP 初始索引（99 条），不是 OpenJDK 完整 JEP 清单。每行版本表示该次交付版本；同一特性的多个预览/正式 JEP 分别列出。状态指该交付性质而非 JEP 网站的流程状态。26/27 编号待逐条核对后追加，先见版本索引和 Oracle 重大变化。每节开讲前核对原始 JEP、Release Notes 与规范。
+课程重点 JEP 索引（100 条），不是 OpenJDK 完整 JEP 清单。每行版本表示该次交付版本；同一特性的多个预览/正式 JEP 分别列出。状态指该交付性质而非 JEP 网站的流程状态。26/27 编号待逐条核对后追加，先见版本索引和 Oracle 重大变化。每节开讲前核对原始 JEP、Release Notes 与规范。
 
 | JEP | JDK | 特性 | 交付状态 | 课程章节 |
 | --- | --- | --- | --- | --- |
@@ -12,7 +12,8 @@
 | [282](https://openjdk.org/jeps/282) | 9 | jlink | 正式 | 1.1、22 |
 | [493](https://openjdk.org/jeps/493) | 24 | Linking Run-Time Images without JMODs | 正式（构建时可选） | 1.1、2.1、22 |
 | [222](https://openjdk.org/jeps/222) | 9 | JShell | 正式 | 22 |
-| [269](https://openjdk.org/jeps/269) | 9 | Convenience Factory Methods for Collections | 正式 | 11 |
+| [247](https://openjdk.org/jeps/247) | 9 | Compile for Older Platform Versions | 正式 | 2.3、2.5 |
+| [269](https://openjdk.org/jeps/269) | 9 | Convenience Factory Methods for Collections | 正式 | 2.3、11 |
 | [193](https://openjdk.org/jeps/193) | 9 | Variable Handles | 正式 | 25 |
 | [254](https://openjdk.org/jeps/254) | 9 | Compact Strings | 正式 | 15 |
 | [280](https://openjdk.org/jeps/280) | 9 | Indify String Concatenation | 正式 | 1.4、15 |

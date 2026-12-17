@@ -21,3 +21,9 @@
 - [新建模块](https://www.jetbrains.com/help/idea/2026.1/creating-and-managing-modules.html)与[项目](https://www.jetbrains.com/help/idea/2026.1/project-settings-and-structure.html)、[模块](https://www.jetbrains.com/help/idea/2026.1/configure-modules.html)、[Java Compiler](https://www.jetbrains.com/help/idea/2026.1/java-compiler.html) 和 [Application](https://www.jetbrains.com/help/idea/2026.1/run-debug-configuration-java-application.html) 分别核对继承、语言级别、编译器及运行 JRE。
 - [Maven](https://www.jetbrains.com/help/idea/2026.1/maven-support.html) 说明 Runner 的 JDK 设置影响当前项目，Importer 的 JDK 设置影响整个应用。[Terminal](https://www.jetbrains.com/help/idea/2026.1/terminal-emulator.html) 和[终端设置](https://www.jetbrains.com/help/idea/2026.1/settings-tools-terminal.html)未检索到上述项目 JDK 开关。以界面和实测为准，不由文档缺项推定功能不存在。
 - [Apache Maven 编译目标指南](https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html) 的 Building on JDK 8 段说明 Compiler Plugin 3.13.0 起默认 javac 在 JDK 8 使用 source/target。已在[本机示例](assessment.md#mac-baseline)复核，未验证 IDEA Runner。无新增 JEP 或 API。
+
+## 2026-12-17 API 兼容性对照
+
+- [JEP 269](https://openjdk.org/jeps/269) 与 [List.of(E, E)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html#of(E,E)) 核对集合工厂方法与 Since 9。
+- [JEP 247](https://openjdk.org/jeps/247) 和 [javac 25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) 说明面向旧平台的编译参数与 API 范围。
+- [JVMS 25 §5.4.3.4](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.3.4) 核对接口方法解析失败的 NoSuchMethodError。
