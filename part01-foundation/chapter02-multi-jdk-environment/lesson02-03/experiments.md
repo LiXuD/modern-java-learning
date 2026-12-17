@@ -103,6 +103,31 @@ Maven 与 Gradle Java 插件默认将生产 Java 源码放在 src/main/java，�
 
 <a id="app-jre"></a>
 #### 第二步：验证运行 JRE
+
+##### C2-2.1：先建立 legacy8 的 Application 基线
+
+范围：只在独立原生 IDEA 实验工程 `idea-sdk-lab` 操作。沿用 `legacy8` 的 SDK、语言级别和字节码目标 8；保留 Project SDK 25。无需改 jenv、JAVA_HOME、IDE 自身运行时或 Maven。
+
+1. 在 macOS 顶部菜单选择 **运行 → 编辑配置…**，在左侧点 **+ → 应用程序（Application）**。名称填 `legacy8 - Zulu 8`。先不要勾选「存储为项目文件」。
+2. 在 **构建和运行** 区域，将 **使用模块的类路径** 设为 `legacy8`。界面若写成 `-cp`，也是同一项。三个模块都有同名探针，先选模块，再选主类 `lab.SdkProbe`（源文件位于 `legacy8/src/lab/SdkProbe.java`）。
+3. 同一区域将 **JRE** 显式选为现有 **Zulu 8u442**（登记名通常为 `zulu-1.8`，核对版本 `1.8.0_442`），不依赖默认选项。保留默认启动前构建，不加 VM 选项、程序参数或环境变量；不要把 JRE 与下面的 Environment variables 混淆。
+4. **应用 → 确定**，在工具栏选择 `legacy8 - Zulu 8`，点运行（三角形），不要从另外一个同名类的编辑器 gutter 临时启动。JRE、主类或模块列的位置因 IDE 构建／语言包而异，按字段含义识别。
+
+预期控制台：
+
+```text
+java.version=1.8.0_442
+java.class.version=52.0
+class.file.version=52.0
+probe=PASS
+```
+
+`java.class.version` 是运行 JVM 的 class 版本，`class.file.version` 是这次实际加载的探针字节码头；`probe=PASS` 仅表示探针执行完毕，不校验是否选对版本。再核对启动命令使用 Zulu 的 `bin/java`；进程应以 0 退出。若实际不符，先保留结果，检查当前配置名、JRE 和模块类路径，不要为迁就输出而改项目 SDK。可回传四行输出或首条错误，私人本机路径可打码。
+
+状态：已有命令行对照，IDEA Application 实际输出待用户验证，不记为通过。[JetBrains 中文 Application 帮助](https://www.jetbrains.com/zh-cn/help/idea/run-debug-configuration-java-application.html)。
+
+##### 后续对照（完成首个配置后再做）
+
 若 IDE 提示同名类歧义，手动指定模块。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch，分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
 将legacy8的Run配置复制一份，仍使用legacy8模块classpath，仅将JRE改为Temurin25；不改目标8。运行预期class.file.version52.0、java.class.version69.0，证明运行JRE与SDK/产物不同。保留原配置。若想验证25产物运行8失败，F选做或2.6。
 在Project SDK25下打开新IDE Terminal，重复A终端命令，比较Application25与Terminal；记录Add project JDK to PATH状态、实际jenv版本，不要求两者必须不同，不切换应用级设置。若IDE Terminal启用Run Commands using IDE，优先检查实际输出所在窗口以免把Maven工具窗口当Shell。
