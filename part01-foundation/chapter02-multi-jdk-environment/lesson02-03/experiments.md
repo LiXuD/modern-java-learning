@@ -209,6 +209,7 @@ Maven工具窗口Runner设置与IDEA Terminal中的mvn不同。若启用Delegate
 
 对照[实际结果及旧版失败](assessment.md#mac-baseline)。即使日志打印 release 8，也要核对生效的 source/target 与产物。若使用旧副本出现目标 21 错误，换用本节修订后的示例，保留个人设置。命令行成功只能作为 D 的对照。
 
+<a id="e-final-check"></a>
 ## E. 验收及恢复
 对照Boot Runtime、Project SDK、Module SDK、Language Level、Target、Application JRE、Importer、Runner、Terminal。确认三个模块及8产物25运行的实测；Maven Runner两次实际JVM及固定8目标产物；外部终端jenv global仍8且export保留。关闭实验项目可保留已新增的可用SDK，不删除或改名既有条目；无真实项目更改。若某个配置与版本差异有关，记录实际错误和安全替代，不将未做项标为已完成。
 
