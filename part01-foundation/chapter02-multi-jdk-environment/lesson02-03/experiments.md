@@ -162,7 +162,23 @@ probe=PASS
 
 若 IDE 提示同名类歧义，手动指定模块。沿用上面的独立配置，核对主类、模块类路径和显式 JRE，不要为同名类反复建临时配置。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
 若想验证25产物运行8失败，F选做或2.6。
-在Project SDK25下打开新IDE Terminal，重复A终端命令，比较Application25与Terminal；记录Add project JDK to PATH状态、实际jenv版本，不要求两者必须不同，不切换应用级设置。若IDE Terminal启用Run Commands using IDE，优先检查实际输出所在窗口以免把Maven工具窗口当Shell。
+<a id="c2-idea-terminal"></a>
+##### C2 收尾：IDE Terminal 与 Application JVM 对照
+
+在 Project SDK 25 的原生实验工程中保留 `idea-sdk-lab - Temurin 25` 运行配置。新建一个 IDEA **终端**会话，确认位于实验工程，再执行：
+
+```sh
+jenv version
+printf 'JAVA_HOME=%s\n' "${JAVA_HOME:-未设置}"
+command -v java
+java -version
+command -v javac
+javac -version
+command -v mvn
+mvn -version
+```
+
+`mvn -version` 不需要项目 POM；只记录 Maven 版本和它报告的 Java 版本。找不到某命令时记录原提示，不安装或重设环境。在 **设置 → 工具 → 终端** 只读记录「将项目 JDK 添加到 PATH」是否勾选；找不到就记为未见。比较 Terminal 的实际 Java 与 Application 的 Temurin 25，不要求二者不同。Application 不靠 shell 的 `java` 命令选 JVM；终端要结合 PATH、jenv 及命令输出判断。不要修改终端设置、jenv 或 JAVA_HOME。实测待回传。
 
 ## D. Maven导入/Runner与项目目标对照
 使用仓库中examples/maven-runner独立POM和源码，复制整个目录到仓库外另一个实验目录（保留目录结构，不带.idea、target），File > Open选择pom.xml并Open as Project（新窗口）。首次下载可能需网络；不修改公司settings.xml、镜像、仓库认证或全局Importer。POM只有普通Java8兼容探针，固定maven-compiler-plugin3.13.0与release8，无java.version自定义属性、无业务依赖；不创建根POM。
