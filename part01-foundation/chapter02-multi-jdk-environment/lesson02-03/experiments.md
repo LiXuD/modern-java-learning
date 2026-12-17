@@ -102,7 +102,31 @@ Maven 与 Gradle Java 插件默认将生产 Java 源码放在 src/main/java，�
 预期依次为 52.0、65.0、69.0。此处 javap 只读取 IDEA 生成的文件，不能据此判断实际 javac 版本。
 
 <a id="app-jre"></a>
-#### 第二步：验证运行 JRE
+#### C2-2 · 验证运行 JRE
+
+<a id="legacy8-jdk8"></a>
+##### 第一个检查点 · legacy8-JDK8
+
+模块类路径决定从哪个模块加载同名的 lab.SdkProbe，JRE 决定由哪个 Java 进程执行它。可把本轮启动简化理解为在项目根目录执行 `<Zulu 8 Home>/bin/java -cp out/production/legacy8 lab.SdkProbe`。实际命令还可能含 IDEA 助手参数或缩短后的类路径。本轮在 IDEA 操作。
+
+1. 在 idea-sdk-lab 打开 **运行 → 编辑配置…**（Run → Edit Configurations）。点击 **＋ 添加新配置 → 应用程序**（Application），名称填 `legacy8-JDK8`。选择普通 Java 应用程序。保留现有临时项，无需勾选“存储为项目文件”。
+2. 在 **构建并运行** 区先选模块，再选 JRE、填写主类。若看不到模块选择器，打开 **修改选项**（Modify options），查找 **使用模块的类路径**。部分布局直接在主类附近显示模块下拉框。保存前再检查一次模块名。
+
+| 字段 | 本轮值 | 如何判断 |
+| --- | --- | --- |
+| 使用模块的类路径（Use classpath of module） | legacy8 | 选择编译目标为 8 的那份类及其依赖 |
+| JRE | 显式选择 zulu-1.8 | 运行进程使用 Zulu 8。模块 SDK 提供模块开发环境，运行配置可以单独选 JVM |
+| 主类（Main class） | lab.SdkProbe | 输入全限定类名。若弹出多个结果，选择 legacy8/src 下的类 |
+| 工作目录（Working directory） | 保留默认项目根目录 | 相对文件路径从这里解析，不用改成 src 或 out |
+| 启动前（Before launch） | 保留构建（Build） | 启动前先构建指定模块，不选“运行前不构建” |
+
+3. 应用并确定，从顶部运行配置下拉框选中 **legacy8-JDK8**，点击旁边的绿色运行按钮。先不用编辑器左侧的绿色三角，以免选到其他临时配置。暂不创建第二项。
+4. 核验时记录配置名、模块和 JRE。取运行控制台的 Java 路径末段、能看到的模块输出目录、探针输出和退出码。隐藏用户名和无关路径，类路径被缩短时可用配置页佐证。预期 java.version=1.8.0_442，java.vendor=Azul Systems, Inc.，java.class.version=52.0，class.file.version=52.0，probe=PASS，退出码 0。JAVA_HOME 是继承的环境变量，不作为实际 JVM 的判据。若失败，记录首条错误。
+
+排查提示：临时项的名字可能只差一个编号。旧主类 main.java.lab.SdkProbe 已不适用。若看到 65.0 或 69.0，先看是哪一个字段：class.file.version 对应实际类文件，java.class.version 对应运行 JVM。只看到 PASS 不能确认两个选择都正确。
+
+##### 后续检查点 · 首项验收后逐个进行
+
 若 IDE 提示同名类歧义，手动指定模块。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch，分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
 将legacy8的Run配置复制一份，仍使用legacy8模块classpath，仅将JRE改为Temurin25；不改目标8。运行预期class.file.version52.0、java.class.version69.0，证明运行JRE与SDK/产物不同。保留原配置。若想验证25产物运行8失败，F选做或2.6。
 在Project SDK25下打开新IDE Terminal，重复A终端命令，比较Application25与Terminal；记录Add project JDK to PATH状态、实际jenv版本，不要求两者必须不同，不切换应用级设置。若IDE Terminal启用Run Commands using IDE，优先检查实际输出所在窗口以免把Maven工具窗口当Shell。

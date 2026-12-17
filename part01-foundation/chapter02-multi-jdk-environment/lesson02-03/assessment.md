@@ -132,4 +132,12 @@
 
 modern21 的文件时间早于另外两个模块，能确认现有产物正确，无法仅凭时间认定三份均在同一次构建中重新生成。另在临时目录用同一 Temurin 25 javac 分别编译实验项目 src/lab 下的源码和课程 Maven 示例 src/main/java/lab 下的源码，cmp 确认本例两份 lab/SdkProbe.class 逐字节相同。未修改实验项目。
 
-**续学位置**　[核对 Application JRE](experiments.md#app-jre)，并补记编译器选项。命令行运行未覆盖 IDEA 运行配置。D、E、正式理论与完整验收仍待完成。
+## 2026-12-17 C2-2 · 首个固定 Application 配置
+
+只读复核确认 legacy8 的 SDK 为 zulu-1.8，源语言与编译目标均为 8。现有产物为 lab.SdkProbe，Class 52.0。IDEA 曾保存三个临时项，其中 SdkProbe 指向 legacy8，SdkProbe (1) 指向 modern21，另一个指向旧主类 main.java.lab.SdkProbe。临时项存在不能证明运行成功。未修改本机 IDEA 配置。
+
+- [x] 已讲授[新建 legacy8-JDK8](experiments.md#legacy8-jdk8)，核对字段与预期输出。
+- [ ] 用户在 IDEA 保存固定配置，核对 legacy8、lab.SdkProbe 与 zulu-1.8。
+- [ ] 用户通过该配置运行，核对实际 Java、模块类路径、两个版本字段、PASS 和退出码。
+
+**续学位置**　先验收本项。其余三组 Application、编译器选项、D、E、正式理论与完整验收仍待完成。

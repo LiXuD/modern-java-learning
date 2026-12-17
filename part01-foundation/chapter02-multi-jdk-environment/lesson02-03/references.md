@@ -34,3 +34,8 @@
 ## 源码根与包声明（2026-12-17）
 
 [Java 语言规范 §7.4.1](https://docs.oracle.com/javase/specs/jls/se25/html/jls-7.html#jls-7.4.1)说明包声明的作用。[Maven 标准布局](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html)和 [Gradle Java 插件](https://docs.gradle.org/current/userguide/java_plugin.html)核对默认源码目录。[IDEA 2026.1 目录标记](https://www.jetbrains.com/help/idea/2026.1/content-roots.html)说明源码根与包前缀设置。
+
+## C2-2 首个 Application（2026-12-17）
+
+- [IDEA 2026.1 运行与调试配置](https://www.jetbrains.com/help/idea/2026.1/run-debug-configuration.html)核对临时配置和固定配置的创建方式。
+- [Application 字段](https://www.jetbrains.com/help/idea/2026.1/run-debug-configuration-java-application.html)核对 JRE、主类、工作目录、修改选项、模块类路径与启动前构建。中文标签对照本机 2026.1 简体中文资源，未实操用户界面。
