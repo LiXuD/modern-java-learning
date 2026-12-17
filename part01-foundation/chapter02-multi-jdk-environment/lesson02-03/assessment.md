@@ -225,3 +225,9 @@ Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Applicat
 ## 2026-12-17 D4：IDEA Maven Runner 的 Zulu 8 实测通过
 
 用户在隔离 Maven 项目切换 Runner 后回传两条 evaluate 结果：`java.version=1.8.0_442`，`java.home` 指向 Azul Zulu 8 安装目录内的 `jre`。结合 D2，确认 IDEA Maven Runner 可分别运行在 Temurin 25 与 Zulu 8；固定 Java 8 目标的构建和产物证据来自 D3 的 Temurin 25 Runner，不声称已在 Zulu 8 Runner 重新构建。未回传 Runner 恢复状态；下步复核恢复为「使用项目 SDK（Temurin 25）」和独立终端全局 Zulu 8/export，正式理论仍待验收。
+
+
+<a id="e-shell-result"></a>
+## 2026-12-17 E：独立终端环境复核通过
+
+用户回传 macOS 独立终端输出：jenv 从全局版本文件选择 Zulu 8u442；`JAVA_HOME` 指向该 jenv JDK；`java -version` 确认 Azul Zulu 1.8.0_442、aarch64。结合 C2，两个终端观测均保留 Zulu 8，与 IDEA Application 和 Maven Runner 可以显式使用 Temurin 25 不冲突。不记录本机绝对路径。仅余 Maven Runner 是否复原至「使用项目 SDK（Temurin 25）」待用户确认，可并行进行四道正式思考题。
