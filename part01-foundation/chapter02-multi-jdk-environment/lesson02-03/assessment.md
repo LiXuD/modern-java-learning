@@ -10,8 +10,8 @@
 - [x] C2 编译后检查三个 Class 头，命令行验证同版本运行及 8 产物在 25 运行
 - [x] C2 编译器选项与 IDEA Application 四组运行
 - [x] C2 IDE Terminal 与 Application 对照
-- [ ] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
-- [ ] E 恢复、IDE Terminal与独立Shell对照、边界总结
+- [x] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
+- [x] E 恢复、IDE Terminal与独立Shell对照、边界总结
 - [ ] 四道思考题与理论验收
 - [ ] 完整验收
 - [ ] F选做（非阻塞）
@@ -231,3 +231,14 @@ Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Applicat
 ## 2026-12-17 E：独立终端环境复核通过
 
 用户回传 macOS 独立终端输出：jenv 从全局版本文件选择 Zulu 8u442；`JAVA_HOME` 指向该 jenv JDK；`java -version` 确认 Azul Zulu 1.8.0_442、aarch64。结合 C2，两个终端观测均保留 Zulu 8，与 IDEA Application 和 Maven Runner 可以显式使用 Temurin 25 不冲突。不记录本机绝对路径。仅余 Maven Runner 是否复原至「使用项目 SDK（Temurin 25）」待用户确认，可并行进行四道正式思考题。
+
+
+<a id="e-restored"></a>
+## 2026-12-17 E：Runner 恢复确认，A–E 实操通过
+
+用户确认已恢复独立实验项目 Maven Runner 的 JRE（原设置为「使用项目 SDK（Temurin 25）」）。这是用户确认的设置恢复，未要求重跑 Maven。E 的独立终端证据见上。核心实操通过，正式理论尚在进行，完整验收未勾选。
+
+<a id="theory-q1"></a>
+## 2026-12-17 正式思考题第 1 题：7/10
+
+正确区分了题设 JBR 21、终端 jenv Zulu 8，以及 Project SDK 默认和显式 Module SDK 覆盖。误将 legacy8 模块的 SDK 8 当作应用运行 JVM；题设显式指定 Application JRE 25，应使用 25。模块和运行时是不同设置，课程已有 legacy8 Class 52.0 在 Temurin 25 上运行的实测。IDE 设置不会自动更改 macOS 独立终端的 jenv 全局选择；IDE 内置终端则要结合自己的 PATH 和 shell 配置判断。第 2–4 题待答。
