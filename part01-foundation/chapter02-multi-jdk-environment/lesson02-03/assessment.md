@@ -151,3 +151,12 @@ modern21 的文件时间早于另外两个模块，能确认现有产物正确�
 `java.home` 尾部为 `Contents/Home/jre`，符合该 JDK 8 安装的运行时布局；`JAVA_HOME` 指向 jenv 的 Zulu 8 条目。二者来自不同渠道，不用 `JAVA_HOME` 判断实际启动 JVM。不记录个人绝对路径；未回传完整启动命令或退出码，不记录为已核验。
 
 下一步：[复制配置，只更换运行 JRE 为 Temurin 25](experiments.md#app-legacy8-temurin25)。其他两组 IDEA 运行、编译器选项、D、E 及理论仍待验收。
+
+<a id="app-legacy8-temurin25-result"></a>
+## 2026-12-17 C2-2.2 legacy8 在 Temurin 25 上运行通过
+
+用户回传 IDEA Application 控制台结果：`java.version=25.0.5.1`，供应商 Eclipse Adoptium，架构 aarch64，`java.class.version=69.0`，`class.file.version=52.0`，`probe=PASS`。`java.home` 指向 Temurin 25，继承的 `JAVA_HOME` 仍指向 jenv 的 Zulu 8 条目；不归档本机绝对路径。没有回传启动命令和退出码，未核验这两项。
+
+与 [Zulu 8 基线](#app-legacy8-zulu8) 比较，运行 JVM 从 8 变为 25，实际加载的探针字节码版本仍是 52.0。结论限于该探针；相同的 class 版本不证明文件逐字节不变，也不保证任意 Java 8 应用兼容 JDK 25。
+
+下一步：[在 IDEA 运行 modern21 和 idea-sdk-lab 各自的目标版本](experiments.md#app-native-21-25)。
