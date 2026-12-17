@@ -12,8 +12,8 @@
 - [x] C2 IDE Terminal 与 Application 对照
 - [x] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
 - [x] E 恢复、IDE Terminal与独立Shell对照、边界总结
-- [ ] 四道思考题与理论验收
-- [ ] 完整验收
+- [x] 四道思考题与理论验收
+- [x] 完整验收（F 选做不阻塞）
 - [ ] F选做（非阻塞）
 助手样例实测：Linux x86_64 Debian OpenJDK21.0.12.1，javac --release 8与默认21分别成功，运行probe=PASS、java.class.version65.0；class.file.version52.0与65.0，javap验证一致，--release8有obsolete警告；JAVA_HOME=null。未运行真实8/25、Maven、IDEA或macOS实验。无用户本机新配置，未记录个人路径；没有调整根POM、.java-version、真实项目或全局Importer。第一章完整0/6，第二章理论/完整2/7；原11/17/27及Docker延期不变。下一步A，收到版本和实际设置后再指导B。
 
@@ -278,3 +278,9 @@ CI 不能只靠 POM release：显式安装并选用预期 JDK，核对 `java -ve
 ### CI 复核首次回答：运行时边界待纠偏
 
 用户正确指出 Maven 报告的 25 是 Maven 自身 JVM，且 release 8 可限制源级别、字节码和 Java 平台 API；但据此判定已完成真实 JDK 8 构建和测试，这一结论不成立。POM 目标不更换 Maven 或测试 JVM。无独立配置或证据时不能声称测试使用 8；若测试 JVM 单独指定，也只能据该进程记录判定。要满足本题要求，先修正 CI 启动 Maven 的环境（将 `JAVA_HOME` 和 PATH 对齐到 JDK 8，检查同一入口的 Maven 版本输出），再构建和验证实际测试 JVM；保留原编译目标。本机实验 D3 已显示 Maven Runner 25 与 Class 52.0 能同时成立。补充尚未通过，A–E 实操通过和首次 32/40 不变。
+
+
+<a id="section-complete"></a>
+## 2026-12-17 最终补充通过，第 2.3 节完整验收
+
+用户正确说明：`javap` 读到 Class 52.0 表示被检查的文件是 Java 8 字节码格式，而 `mvn -version` 报告 Java 8 表示该 Maven 进程由 Java 8 启动。前者不能证明实际编译器、整套应用兼容性或测试 JVM；后者不证明产物目标或测试已运行。结合此前的恢复答案与 A–E 实测，补充验收通过；首次四题 **32/40** 保留，理论及完整验收均通过，第二章两项进度各 **3/7**。F 保留选做；下一节为 2.4 Maven Toolchains，未开始。未新增真实项目配置或运行 CI。
