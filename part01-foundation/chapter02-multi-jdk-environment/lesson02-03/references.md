@@ -30,3 +30,7 @@
 
 - [Java 11 String.strip()](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html#strip()) 核对 Since 11。[JVMS §5.4.3.3](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.3.3) 核对类方法解析失败。[javac 25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) 明确 --release 与 -source、-target 互斥。
 - [IDEA 2026.1 移动重构](https://www.jetbrains.com/help/idea/2026.1/move-refactorings.html) 用于在同一模块内调整包路径。
+
+## 源码根与包声明（2026-12-17）
+
+[Java 语言规范 §7.4.1](https://docs.oracle.com/javase/specs/jls/se25/html/jls-7.html#jls-7.4.1)说明包声明的作用。[Maven 标准布局](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html)和 [Gradle Java 插件](https://docs.gradle.org/current/userguide/java_plugin.html)核对默认源码目录。[IDEA 2026.1 目录标记](https://www.jetbrains.com/help/idea/2026.1/content-roots.html)说明源码根与包前缀设置。

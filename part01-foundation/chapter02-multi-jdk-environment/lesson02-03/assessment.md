@@ -7,7 +7,8 @@
 - [x] B 注册或复用三套真实JDK，独立IntelliJ构建项目
 - [x] C1 三个模块的 SDK、语言级别和源码根
 - [x] C2 三个模块的编译目标已保存
-- [ ] C2 编译器选项、IDE 构建、Run JRE、Class 头及 8 产物在 25 运行
+- [x] C2 编译后检查三个 Class 头，命令行验证同版本运行及 8 产物在 25 运行
+- [ ] C2 编译器选项与 IDEA Application 四组运行
 - [ ] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
 - [ ] E 恢复、IDE Terminal与独立Shell对照、边界总结
 - [ ] 四道思考题与理论验收
@@ -117,4 +118,18 @@
 | modern21 | lab.SdkProbe | 65.0 | Temurin 21 PASS，运行时属性 65.0 |
 | idea-sdk-lab | 未发现探针源码或产物 | 待测 | 未执行 |
 
-**续学位置**　[统一包名并补齐 25](experiments.md#probe-layout)。保留已完成的 21 模块，复核编译器选项，重建并核查三个 Class，随后验证 IDEA Application。D、E、正式理论与完整验收仍待完成。
+<a id="class-check"></a>
+## 2026-12-17 C2 重编译后核验
+
+用户反馈已重新编译。三个模块均以 src 为源码根，源码位于各自的 src/lab/SdkProbe.java。Temurin 25 的 javap 核实 out/production 各模块的类名均为 lab.SdkProbe，已无原先的 main.java.lab.SdkProbe。助手使用独立模块类路径从命令行运行现有产物。
+
+| 模块 | 实际 Class 头 | 运行 JDK | java.class.version | 结果 |
+| --- | --- | --- | --- | --- |
+| legacy8 | 52.0 | Zulu 8 | 52.0 | PASS |
+| modern21 | 65.0 | Temurin 21 | 65.0 | PASS |
+| idea-sdk-lab | 69.0 | Temurin 25 | 69.0 | PASS |
+| legacy8 | 52.0 | Temurin 25 | 69.0 | PASS |
+
+modern21 的文件时间早于另外两个模块，能确认现有产物正确，无法仅凭时间认定三份均在同一次构建中重新生成。另在临时目录用同一 Temurin 25 javac 分别编译实验项目 src/lab 下的源码和课程 Maven 示例 src/main/java/lab 下的源码，cmp 确认本例两份 lab/SdkProbe.class 逐字节相同。未修改实验项目。
+
+**续学位置**　[核对 Application JRE](experiments.md#app-jre)，并补记编译器选项。命令行运行未覆盖 IDEA 运行配置。D、E、正式理论与完整验收仍待完成。

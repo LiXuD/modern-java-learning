@@ -10,7 +10,7 @@
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
 - 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3 A、B、C1 通过，C2、D、E 及理论待验收；11/17/27按需延期）
 - 下一节：2.4 Maven Toolchains
-- 下一步：2.3 [C2 统一 legacy8 包名，补齐 25 后重建三模块](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#probe-layout)，再比较 Application JRE；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.3 [C2 验证 IDEA Application 的模块类路径和运行 JRE](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#app-jre)，补记编译器选项；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -157,7 +157,8 @@
 - [x] C1 [模块 SDK、语言级别与四问讲评](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#modules-verified)
 - [x] C2 三个模块的字节码目标已核对，[API 随堂题已讲评](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#api-check)
 - [x] C2 [String.strip 补充题讲评、8 与 21 现有 Class 检查](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#strip-check)
-- [ ] C2 编译器选项、统一包名后重建三模块、Run JRE 和跨版本运行
+- [x] C2 [三模块统一包名、产物及命令行运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#class-check)
+- [ ] C2 编译器选项、IDEA Application 三组运行及 8 产物在 25 上运行
 - [ ] D Maven Importer/Runner及产物验证
 - [ ] E 终端对照与恢复
 - [ ] 思考题与理论验收
@@ -290,3 +291,5 @@
 2026-12-17：C2 项目目标 25、legacy8 目标 8、modern21 目标 21 已保存。助手命令行复现 List.of 在 8 上的方法解析错误，随堂四问已讲评，不计正式分。编译器选项及 IDEA 产物待核，第二章理论和完整验收各 2/7。
 
 2026-12-17：补充题前三问正确，第 4 问异常名正确，缺失的是方法。第 5 问选项方向正确，直接调用 javac 应用 --release 8 替换 -source 8 -target 8。实验工程已见 52.0、65.0，8 模块包名待统一，25 模块待补。命令行运行通过不代替 IDEA Application 验收。第二章理论与完整验收仍各 2/7。
+
+2026-12-17：用户反馈已重编译，核对同名 lab.SdkProbe 三份 Class 为 52.0、65.0、69.0。命令行三组同版本及 8→25 运行均通过。补充 Maven、Gradle 与 IDEA 源码根对照。IDEA Application 尚待验收，第二章理论与完整验收各 2/7。

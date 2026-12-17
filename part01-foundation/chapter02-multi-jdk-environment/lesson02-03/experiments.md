@@ -69,11 +69,17 @@ B 的检查点：Project SDK 指向 Temurin 25，Language level 为 25 正式版
 ### C2 · 编译目标与应用运行验证
 
 <a id="probe-layout"></a>
-#### 本机续做：统一包名，补齐 25
+#### 为什么项目中常见 src/main/java？
 
-三个模块均以 src 为源码根。legacy8 现有源码在 src/main/java/lab，包声明是 main.java.lab。该名称能编译运行，但后续用 lab.SdkProbe 启动会找不到这个类。选中 legacy8 中的 SdkProbe，使用重构 → 移动，目标包填 lab，明确选择 legacy8/src 作为目标源码根。预览确认只影响此模块，完成后核对文件在 legacy8/src/lab/SdkProbe.java 且首行为 package lab;。不要只改包声明或重标整个工程的源码根。
+Maven 与 Gradle Java 插件默认将生产 Java 源码放在 src/main/java，测试源码放在 src/test/java。它们分别作为源码根。Java 文件里的 package 声明决定所属包。IDEA 在未设置包前缀时按相对源码根的目录推导期望包名。
 
-保留 modern21/src/lab/SdkProbe.java，将它复制到原始模块的 src/lab/SdkProbe.java，保留包名。确认复制到独立模块，避免覆盖其他文件。只对实验工程重建，再按下方命令检查 52.0、65.0、69.0。编译器选项仍待界面确认。
+| 源码根 | 文件相对模块的位置 | IDEA 期望的包名 |
+| --- | --- | --- |
+| src/main/java | src/main/java/lab/SdkProbe.java | lab |
+| src | src/lab/SdkProbe.java | lab |
+| src | src/main/java/lab/SdkProbe.java | main.java.lab |
+
+这次实验沿用三个模块现有的 src 根，因此将文件放到 src/lab。也可以保留熟悉的 src/main/java/lab，此时在独立 IDEA 工程中应取消父目录 src 的源码根标记，改标 src/main/java，保留 package lab;。Maven 或 Gradle 工程优先使用构建模型并重新导入。已通过本次产物核验，无需重新移动。
 
 #### 第一步：只验证编译
 
@@ -95,6 +101,7 @@ B 的检查点：Project SDK 指向 Temurin 25，Language level 为 25 正式版
 
 预期依次为 52.0、65.0、69.0。此处 javap 只读取 IDEA 生成的文件，不能据此判断实际 javac 版本。
 
+<a id="app-jre"></a>
 #### 第二步：验证运行 JRE
 若 IDE 提示同名类歧义，手动指定模块。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch，分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
 将legacy8的Run配置复制一份，仍使用legacy8模块classpath，仅将JRE改为Temurin25；不改目标8。运行预期class.file.version52.0、java.class.version69.0，证明运行JRE与SDK/产物不同。保留原配置。若想验证25产物运行8失败，F选做或2.6。
