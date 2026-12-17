@@ -133,3 +133,21 @@
 modern21 的文件时间早于另外两个模块，能确认现有产物正确，无法仅凭时间认定三份均在同一次构建中重新生成。另在临时目录用同一 Temurin 25 javac 分别编译实验项目 src/lab 下的源码和课程 Maven 示例 src/main/java/lab 下的源码，cmp 确认本例两份 lab/SdkProbe.class 逐字节相同。未修改实验项目。
 
 **续学位置**　[核对 Application JRE](experiments.md#app-jre)，并补记编译器选项。命令行运行未覆盖 IDEA 运行配置。D、E、正式理论与完整验收仍待完成。
+
+<a id="app-legacy8-zulu8"></a>
+## 2026-12-17 C2-2.1 首个 IDEA Application 配置通过
+
+用户回传 IDEA 运行控制台结果，非命令行对照。配置：`legacy8 - Zulu 8`，目标主类 `lab.SdkProbe`。
+
+| 证据 | 实测 |
+| --- | --- |
+| java.version | 1.8.0_442 |
+| java.vendor | Azul Systems, Inc. |
+| os.arch | aarch64 |
+| java.class.version | 52.0 |
+| class.file.version | 52.0 |
+| probe | PASS |
+
+`java.home` 尾部为 `Contents/Home/jre`，符合该 JDK 8 安装的运行时布局；`JAVA_HOME` 指向 jenv 的 Zulu 8 条目。二者来自不同渠道，不用 `JAVA_HOME` 判断实际启动 JVM。不记录个人绝对路径；未回传完整启动命令或退出码，不记录为已核验。
+
+下一步：[复制配置，只更换运行 JRE 为 Temurin 25](experiments.md#app-legacy8-temurin25)。其他两组 IDEA 运行、编译器选项、D、E 及理论仍待验收。
