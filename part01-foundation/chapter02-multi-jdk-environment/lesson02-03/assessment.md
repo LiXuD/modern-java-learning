@@ -272,3 +272,9 @@ CI 不能只靠 POM release：显式安装并选用预期 JDK，核对 `java -ve
 用户正确提出在实验副本用 `jenv local --unset` 移除本次新增的目录覆盖，并将 Maven Runner 恢复至原「使用项目 SDK」后验证输出。恢复的最后一步应在独立终端家目录确认 `jenv version`、`JAVA_HOME` 和 `java -version` 仍为 Zulu 8；若验证 IDEA Runner，则从 Maven 工具窗口读 JVM，不能用终端结果代替。实操恢复此前已确认，无需重新执行。
 
 用户列出发行版选型维度并说明未学习 CI 脚本。此处只核对运行时，不考 YAML：CI 在自己的 runner 安装已选定的 JDK 8 并选择它，检查 `java -version` 与 `mvn -version`（或使用项目 Wrapper 的 `./mvnw -version`），再用同一个 Maven 入口执行 `clean verify`（不跳过测试）。若测试插件另行指定 JVM，还需核对实际测试进程。参考 [GitHub Actions 的 Maven 构建指南](https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven)。复核题：如果 `java -version` 表明 8、`mvn -version` 表明 25，即使 `release=8` 且构建成功，是否达到了「在真实 JDK 8 上构建并测试」的要求？先改哪一层，再做什么？首次 32/40 保留，补充待完成。
+
+
+<a id="theory-ci-recheck"></a>
+### CI 复核首次回答：运行时边界待纠偏
+
+用户正确指出 Maven 报告的 25 是 Maven 自身 JVM，且 release 8 可限制源级别、字节码和 Java 平台 API；但据此判定已完成真实 JDK 8 构建和测试，这一结论不成立。POM 目标不更换 Maven 或测试 JVM。无独立配置或证据时不能声称测试使用 8；若测试 JVM 单独指定，也只能据该进程记录判定。要满足本题要求，先修正 CI 启动 Maven 的环境（将 `JAVA_HOME` 和 PATH 对齐到 JDK 8，检查同一入口的 Maven 版本输出），再构建和验证实际测试 JVM；保留原编译目标。本机实验 D3 已显示 Maven Runner 25 与 Class 52.0 能同时成立。补充尚未通过，A–E 实操通过和首次 32/40 不变。
