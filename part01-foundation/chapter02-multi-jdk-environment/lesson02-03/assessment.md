@@ -242,3 +242,9 @@ Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Applicat
 ## 2026-12-17 正式思考题第 1 题：7/10
 
 正确区分了题设 JBR 21、终端 jenv Zulu 8，以及 Project SDK 默认和显式 Module SDK 覆盖。误将 legacy8 模块的 SDK 8 当作应用运行 JVM；题设显式指定 Application JRE 25，应使用 25。模块和运行时是不同设置，课程已有 legacy8 Class 52.0 在 Temurin 25 上运行的实测。IDE 设置不会自动更改 macOS 独立终端的 jenv 全局选择；IDE 内置终端则要结合自己的 PATH 和 shell 配置判断。第 2–4 题待答。
+
+
+<a id="theory-q2"></a>
+## 2026-12-17 正式思考题第 2 题：9/10
+
+正确判断普通 Java 8 产物为 Class 52.0，并指出较新 javac 也能产出该版本，Class 头不证明具体编译器。正确区分 source/target 与 release 对平台 API 的约束。反馈：实际写法为 `-source 8 -target 8` 或 `--release 8`，两组不混用；后者在支持该目标的较新 javac 上限制语法、字节码和目标版本可用的 Java 平台 API，不约束第三方库。JDK 8 的 javac 没有 `--release`。IDEA 的「尽可能使用模块目标 JDK 中的编译器」可能影响实际选择，仍需看实际构建证据。累计 16/20，第 3–4 题待答。
