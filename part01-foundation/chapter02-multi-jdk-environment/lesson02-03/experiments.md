@@ -48,12 +48,24 @@ done
 B 的检查点：Project SDK 指向 Temurin 25，Language level 为 25 正式版，SDKs 中三套课程 JDK 均可选。此时尚未验证编译与运行。
 
 ## C. 原生IDE构建：三个模块、目标及运行时
-Project Structure > Modules，默认模块可命名modern25，File > New > Module或+创建legacy8和modern21（Java/IntelliJ），均独立无模块依赖，source root为各自src（若未标记，右击Mark Directory as > Sources Root）。配置：
+<a id="module-setup"></a>
+### C1 · 模块 SDK 与语言级别
+
+1. 保留现有 idea-sdk-lab 模块，用它承担 Java 25 实验。其 src 已是源码根，模块继承 Project SDK。无需改名或另建第四个模块。
+2. 通过 File > New > Module 或项目结构的模块页 + 新建两个 Java 模块 legacy8、modern21。选 IntelliJ 构建系统，分别放在工程下的同名目录，避免放入任何已有 src。三个模块之间不添加依赖。
+3. 打开项目结构 → 模块。逐个查看依赖项（Dependencies）里的模块 SDK，以及源（Sources）里的语言级别。按下表前 3 列设置，确认各自 src 为源码根。若没有 src，在该模块下创建并标记为 Sources Root。Apply 后重新打开核对。
+4. 记录模块名、SDK、语言级别。先预测项目 SDK 若改为 21，哪些模块会跟随，哪些会保留原设定。只做推演，不改项目配置。
+
+本轮只做前三列，后两列留到 C2。
+
+
 | 模块 | Dependencies Module SDK | Sources Language level | Java Compiler per-module bytecode | Run JRE |
 | --- | --- | --- | --- | --- |
 | legacy8 | Zulu8 | 8 | 8 | Zulu8 |
 | modern21 | Temurin21 | 21 | 21 | Temurin21 |
-| modern25 | Project SDK (25) | Project default (25) | 25 | Temurin25 |
+| idea-sdk-lab | Project SDK (25) | Project default (25) | 25 | Temurin25 |
+
+### C2 · 编译目标与应用运行验证
 
 Settings > Build, Execution, Deployment > Compiler > Java Compiler：Use compiler Javac，记录Use --release option和Use compiler from module target JDK when possible（若本机有）；保持默认release启用，Project bytecode25，逐模块显式目标8/21/25。仅实验项目设置，不改变全局默认编译器。
 将examples/maven-runner/src/main/java/lab/SdkProbe.java原样复制到每个模块src/lab/SdkProbe.java（package lab，同名类在无依赖的不同模块内；若IDE提示歧义，手动创建Application配置并明确模块）。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch。Build > Rebuild Project（仅实验项目），分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。

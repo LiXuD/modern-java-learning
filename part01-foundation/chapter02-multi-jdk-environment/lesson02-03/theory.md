@@ -32,7 +32,7 @@ Maven home可选择Bundled、Wrapper或明确安装目录。用户Homebrew3.9.15
 本次查阅的 IDEA 2026.1 Terminal 和 Terminal settings 帮助未列出 Add project JDK to PATH。若本机没有此项，记录未见即可。若存在，记录开关并检查新会话环境。zsh初始化（包括jenv init和export）又可能覆盖这些值，实际先后顺序必须测量。Terminal设置可能是IDE应用级；先只读检查，不改变真实项目或全局设置。Terminal中mvn与Maven工具窗口是不同执行入口，不以Terminal证明Runner。IDEA新版也可能依据外部版本管理器文件自动配置JDK（文档举SDKMAN!/asdf例），不假定自动识别jenv .java-version。
 
 ## 6. 场景与风险
-建议独立实验项目 Project SDK25；三个无依赖模块legacy8、modern21、modern25分别设SDK/语言/目标8、21、25；运行配置明确对应SDK。真实旧业务保持8，不批量升级；课程仓库正式根结构留2.7。历史预览可能不被新版IDE编辑器支持，隔离实验继续用真实对应JDK命令行，不能用25执行21预览产物。
+建议独立实验项目 Project SDK25；三个无依赖模块legacy8、modern21、idea-sdk-lab分别设SDK/语言/目标8、21、25；运行配置明确对应SDK。真实旧业务保持8，不批量升级；课程仓库正式根结构留2.7。历史预览可能不被新版IDE编辑器支持，隔离实验继续用真实对应JDK命令行，不能用25执行21预览产物。
 使用真实安装根目录（可由jenv prefix后cd -P解析），不要指向shim、bin/java或8内嵌jre；识别供应商/版本，既有SDK若被其他项目引用，不擅自改名/删除。项目级SDK配置和全局SDK注册区分；只新增缺少的条目。保留默认JBR，不执行Choose Boot Java Runtime。用普通Java8兼容SdkProbe读取运行属性和自身Class头，实际输出确认；资源class来自该模块运行类路径，避免同名类混淆，javap二次确认。异常先核对SDK路径、源/目标、Run JRE、是否Maven委托构建及输出目录，使用实验项目Rebuild，不强制清理仓库或删除IDE缓存。
 
 ## 7. 实测范围与验收

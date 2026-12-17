@@ -4,7 +4,7 @@
 2.1与2.2核心完整验收通过：2.1思考29/30；2.2首次32/40、补充8/10；已启用export并确认precmd边界。全局Zulu8、Temurin21/25及Homebrew Maven3.9.15已验证。当前IDEA具体版本、JBR、SDK列表、Importer/Runner配置未确认。课程讲授及归档完成；用户实际验收尚未开始。
 - [x] A1 本机安装、最近启动日志、持久化 SDK 清单与外部交互 shell 盘点
 - [x] A2 About、已注册及检测到的 SDK 界面核对。项目及终端配置在隔离工程分项验证
-- [ ] B 注册或复用三套真实JDK，独立IntelliJ构建项目
+- [x] B 注册或复用三套真实JDK，独立IntelliJ构建项目
 - [ ] C 三模块SDK、语言/目标、Run JRE、Class头及8产物在25运行
 - [ ] D Maven Importer只读辨识、Runner25/8实际对照、Maven产物52（若IDE版本限制则记录证据及合理替代）
 - [ ] E 恢复、IDE Terminal与独立Shell对照、边界总结
@@ -53,6 +53,16 @@
 | Homebrew OpenJDK 25.0.2 三项 | java、openjdk、openjdk@25 三条链接经 pwd -P 解析到同一套安装 | 不重复登记 |
 | jenv Zulu 8u442 | 真实 Home 与已登记 zulu-1.8 一致 | 复用已有 SDK |
 
-候选名称可省略部分版本号。按发行商、架构和实际 Home 辨认，无需重装。About 只能确认 IDE 自身运行时。未收到随堂题回答，不计分。
+候选名称可省略部分版本号。按发行商、架构和实际 Home 辨认，无需重装。About 只能确认 IDE 自身运行时。当日尚未收到随堂题回答，次日讲评见下文。
 
-**续学位置**　[实验 B](experiments.md#idea-lab)。登记 Temurin 并创建独立工程尚待用户操作。项目与模块配置、Application、IDE Terminal、Importer 和 Runner 分别在 B–E 核验，四道题及综合验收保持待办。
+<a id="project-verified"></a>
+## 2026-12-17 实验 B 通过
+
+用户两张截图显示 idea-sdk-lab 的 Project SDK 为 temurin-25，语言级别 25 正式版。五项已登记 SDK 包含 temurin-21、temurin-25、zulu-1.8。助手只读核对 SDK 表，三套 Home 均有 javac。工程持久化配置为 JDK_25、temurin-25 和项目下的 out。现有一个原生 Java 模块 idea-sdk-lab，src 为源码根，inheritedJdk 表示继承项目 SDK。根目录未见 Maven 或 Gradle 构建文件。
+
+### 随堂题反馈（不计入四道正式题）
+
+1. 用户指出开发需要 JDK，能区分 IDE 与项目。结论应为“仅凭 About 无法确认”。本机捆绑 JBR 的 bin/javac -version 实际为 25.0.2，不能笼统断言只有运行能力。该命令也不能证明使用了 Temurin。需要查 SDK 发行商、Home 和项目或模块选择。实际编译器仍需独立验证。
+2. 用户判断外部终端输出 8，符合本机默认状态。前提是 java 走 jenv shim，且没有更高优先级的目录或会话选择。助手在工程目录实测默认 1.8.0_442，单次 JENV_VERSION=temurin64-25.0.5.1 时为 25.0.5.1，下一次恢复 1.8.0_442。全局仍为 Zulu 8。IDE 的 SDK 表可跨项目复用，项目选择不会自动改写外部 shell。
+
+**续学位置**　[C1 模块配置](experiments.md#module-setup)。尚未验证三个模块的实际编译和运行、IDE Terminal 或 Maven Importer/Runner。理论与完整验收保持待办。

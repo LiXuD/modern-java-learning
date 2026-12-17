@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-17 — 2.3 实验 B 与随堂题
+- 用户截图及项目配置确认 B 通过。原计划可将默认模块命名为 modern25，现沿用 idea-sdk-lab，避免重复建模块。C 分为模块配置与编译运行两步。
+- [本机核验](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#project-verified)补充捆绑 JBR 中 javac 的实际版本和外部 shell 临时覆盖实验。未复制截图、个人路径或 IDE 配置。无新增 JEP/API。
+
 ## 2026-12-16 — 第 2.3 节 A1 本机盘点与 Maven 对照
 - 按 IDEA 2026.1 帮助核对 SDK、编译与运行设置。此前对 Terminal 项目 JDK 开关的描述不能直接套用到该版本，改为按界面记录，不要求开启。
 - 原独立 POM 只设 release=8，外部 source/target=21 导致 Zulu 8 编译失败。按 [Maven 指南](https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html)显式绑定两个插件参数，保留用户设置。修订后 8/21/25 三组离线构建均为 52.0，详见[对照记录](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#mac-baseline)。
