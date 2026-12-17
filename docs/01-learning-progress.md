@@ -10,7 +10,7 @@
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
 - 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3 A、B、C1 通过，C2、D、E 及理论待验收；11/17/27按需延期）
 - 下一节：2.4 Maven Toolchains
-- 下一步：2.3 [C2 在 IDEA 验证 modern21 和 idea-sdk-lab 各自的运行 JRE](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#app-native-21-25)，补记编译器选项；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 下一步：2.3 [C2 四组 IDEA Application 已验收，下一步只读核对编译器选项](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#c2-compiler-checkpoint)，再做 IDE Terminal 对照；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
 
 ## 第 01 章小节状态
 
@@ -160,7 +160,8 @@
 - [x] C2 [三模块统一包名、产物及命令行运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#class-check)
 - [x] C2-2.1 [IDEA Application：legacy8 在 Zulu 8 上运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#app-legacy8-zulu8)
 - [x] C2-2.2 [IDEA Application：legacy8 的 52.0 字节码在 Temurin 25 上运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#app-legacy8-temurin25-result)
-- [ ] C2 编译器选项、IDEA Application 的 Temurin 21/25 模块运行
+- [x] C2-2.3 [IDEA Application：Temurin 21/25 原生目标运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#app-native-results)
+- [ ] C2 只读核对编译器选项、IDE Terminal 对照
 - [ ] D Maven Importer/Runner及产物验证
 - [ ] E 终端对照与恢复
 - [ ] 思考题与理论验收
