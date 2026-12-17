@@ -197,3 +197,11 @@ C2 尚待[只读核对编译器选项](experiments.md#c2-compiler-checkpoint)，
 | 同工程 Application 对照 | 显式 Temurin 25 的配置实际使用 25.0.5.1；进程环境中的 `JAVA_HOME` 仍指向 Zulu 8 |
 
 Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Application 的 JVM 以探针实际输出为准，CLI Maven 的 JVM 以 `mvn -version` 为准；后者不代替 IDEA Maven Runner 或 Importer 验收。没有上传截图或本机绝对路径。C2 通过，D、E（最终环境复核）及正式理论待验收。
+
+
+<a id="d1-import-result"></a>
+## 2026-12-17 D1：独立 Maven 实验项目导入成功
+
+用户确认独立 Maven 实验项目导入成功，并回报 Maven 导入与运行相关 JDK 设置为「使用项目 SDK（Temurin 25）」。这是界面设置及导入结果，不是 Importer 或 Runner 进程 JVM 的实测。IDEA 选用的 Maven 分发（内置或外部）、模块有效语言级别及 Maven 产物尚待核对；内置终端的 Homebrew Maven 3.9.15 不能代替 IDEA Maven 分发证据。
+
+保持导入设置与当前 Runner 继承配置，先从 Maven 工具窗口执行两条 evaluate，核对该配置实际启动的 JVM。以后仅在此隔离项目切换 Runner 做对照并恢复原设置。
