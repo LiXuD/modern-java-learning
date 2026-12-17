@@ -219,3 +219,9 @@ Project SDK 为 25 并不保证 Terminal 或命令行 Maven 使用 25。Applicat
 ## 2026-12-17 D3：Maven 输出目录的 Class 文件检查
 
 用户在隔离 Maven 项目目录内，使用 Temurin 25 的 `javap -verbose` 读取 `target/classes/lab/SdkProbe.class`，回传 `minor version: 0`、`major version: 52`。Java 8 字节码产物已核对，未误用 IDEA 原生构建的 `out` 目录。D2 已独立核实当前 Runner JVM 为 Temurin 25。随后用户补交本轮 `clean compile` 日志：执行 clean，compiler:3.13.0 重新编译 1 个源文件（`javac [debug release 8]`）到 `target/classes`，最终 `BUILD SUCCESS`。源码/目标 8 过时为警告；示例没有资源目录，跳过资源处理属正常。结合 Runner 设置未切换、D2 进程实测及产物头，确认 Maven 在 Temurin 25 下生成 Java 8 字节码。未据此推断具体 javac 可执行文件路径或普遍的应用兼容性。下一步做 Zulu 8 Runner 对照，再恢复原「使用项目 SDK」。
+
+
+<a id="d4-runner8-result"></a>
+## 2026-12-17 D4：IDEA Maven Runner 的 Zulu 8 实测通过
+
+用户在隔离 Maven 项目切换 Runner 后回传两条 evaluate 结果：`java.version=1.8.0_442`，`java.home` 指向 Azul Zulu 8 安装目录内的 `jre`。结合 D2，确认 IDEA Maven Runner 可分别运行在 Temurin 25 与 Zulu 8；固定 Java 8 目标的构建和产物证据来自 D3 的 Temurin 25 Runner，不声称已在 Zulu 8 Runner 重新构建。未回传 Runner 恢复状态；下步复核恢复为「使用项目 SDK（Temurin 25）」和独立终端全局 Zulu 8/export，正式理论仍待验收。
