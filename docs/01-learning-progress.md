@@ -11,7 +11,7 @@
 - 第 02 章：已讲授/归档4/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
 - 当前节：[2.4 Maven Toolchains](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)
 - 下一节：2.5 --release 编译参数
-- 下一步：2.4 A 基线通过，下一步 [B：验证 Maven 25 调用 javac 21](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/experiments.md#b-toolchain-build)；保留全局 Zulu 8 与 export，不改真实项目；第一章实验和先前延期项保持原计划。
+- 下一步：2.4 A、B 已实测，下一步 [C：Java 8 运行与无工具链对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/experiments.md#c-runtime-check)；保留全局 Zulu 8 与 export，不改真实项目；第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
 
@@ -121,7 +121,7 @@
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
 | 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，补充验收8/10；理论及完整验收通过（F选做、G实际项目配置未执行） |
 | 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A–E 实操通过；首次 32/40，补充通过；理论与完整验收通过 |
-| 2.4 | Maven Toolchains | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)） | A 本机基线通过；B、C 与理论待验收 |
+| 2.4 | Maven Toolchains | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)） | A、B 实测通过（Maven 25 / javac 21 / Class 52.0）；C 与理论待验收 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
 | 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
 | 2.7 | 多模块学习仓库搭建 | 未开始 | 待做 |
