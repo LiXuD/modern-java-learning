@@ -1,6 +1,6 @@
 # 学习进度
 
-最后更新：2026-12-17
+最后更新：2026-12-18
 
 ## 当前状态
 - 课程：Java 8 到 Java 25：现代 Java 开发进阶（扩展关注 JDK 26、27）
@@ -8,9 +8,10 @@
 - 当前章：第 02 章 多版本开发环境
 - 最近完成：2.3 IDEA 多 SDK 配置
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档3/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
-- 下一节：2.4 Maven Toolchains
-- 下一步：[2.3 完整验收通过](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#section-complete)，下一节 2.4 Maven Toolchains；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 第 02 章：已讲授/归档4/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
+- 当前节：[2.4 Maven Toolchains](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)
+- 下一节：2.5 javac --release
+- 下一步：2.4 [A：只读核对 Maven JVM 25 与 javac 21](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/experiments.md#a-只读盘点)；保留全局 Zulu 8 与 export，不改真实项目；第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
 
@@ -120,7 +121,7 @@
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
 | 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，补充验收8/10；理论及完整验收通过（F选做、G实际项目配置未执行） |
 | 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A–E 实操通过；首次 32/40，补充通过；理论与完整验收通过 |
-| 2.4 | Maven Toolchains | 未开始 | 待做 |
+| 2.4 | Maven Toolchains | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)） | A–C 实测及正式理论待验收 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
 | 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
 | 2.7 | 多模块学习仓库搭建 | 未开始 | 待做 |
