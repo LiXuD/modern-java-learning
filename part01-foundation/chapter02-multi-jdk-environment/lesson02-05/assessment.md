@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 已开讲，讲义与实验已提供。下列结果来自助手在学习用 Mac 上的实测。学员尚未提交本节答案或个人实验记录。
+2026-12-18 · 已开讲，讲义与实验已提供。下列结果来自助手在学习用 Mac 上的实测。学员已回答开场随堂题，正式练习与个人实验记录待提交。
 
 ## 实验复核
 
@@ -13,6 +13,27 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 | 21 或 25，`--release 8` | 52.0 | `Ljava/nio/Buffer;` | `value=42` |
 
 两次仅指定 source/target 的产物在各自的现代 JVM 上均打印 42。编译器对旧目标发出警告，单独使用 source/target 时还警告引导类路径未配置。两套现代编译器对 StripProbe 在 release 8 下均报 `cant.resolve.location.args`，指向 strip。改用 release 11 后编译成功，在对应的 21/25 上均输出 `Java`。未在 JDK 11、CI 或业务应用上运行。
+
+<a id="flip-feedback"></a>
+## 2026-12-18 · 开场随堂题讲评
+
+学员识别出返回类型和参数可能影响方法解析，能列出引用的类、方法名、参数及返回类型。尚未确定本例实际变化，也未确定忽略返回值时编译器如何处理。此题不计正式分。
+
+本例的运行环境是 Java 8。JDK 25 仍有 flip，两边都无参数。Java 8 的 ByteBuffer 继承 Buffer.flip，返回 Buffer。Java 9 起 ByteBuffer 覆盖它，返回 ByteBuffer。解析时从符号引用指定的类开始按名称和描述符查找，允许匹配继承的方法。
+
+助手用 javac 25.0.5.1 重新编译 [FlipProbe](examples/src/main/java/lab/FlipProbe.java)，用 javap -v 比较调用点。以下省略常量池编号。
+
+```text
+-source 8 -target 8
+13: invokevirtual  java/nio/ByteBuffer.flip:()Ljava/nio/ByteBuffer;
+16: pop
+
+--release 8
+13: invokevirtual  java/nio/ByteBuffer.flip:()Ljava/nio/Buffer;
+16: pop
+```
+
+两份都记录返回类型。调用正常返回后，[pop](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html#jvms-6.5.pop) 才丢弃栈顶引用。第一份在 Zulu 8u442 上解析方法失败，执行不到 pop。第二份成功，输出 `value=42`。下一步由学员完成[实验 A](experiments.md#first)并解释这两条指令的先后关系。
 
 ## 学员验收
 

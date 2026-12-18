@@ -185,6 +185,7 @@
 - [ ] 完整验收
 
 ## 2.5 学习验收
+- [x] [开场随堂题已讲评](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#flip-feedback)，已识别返回类型可能影响解析，待结合 invokevirtual 与 pop 复述，不计正式分
 - [x] [助手复现](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md)，JDK 21、25 两组编译与真实 8 运行
 - [ ] 学员 A–C 对照实验与解释
 - [ ] [四道练习](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)与理论验收
