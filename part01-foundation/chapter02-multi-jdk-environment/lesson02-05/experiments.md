@@ -25,14 +25,24 @@ done
 
 **观察点**　保留两条签名加载日志，可同时补核 ct.sym 选做第三步。若筛选后没有输出，去掉管道后的 grep 查看完整诊断。两份均应为 52.0。仅 source/target 的调用返回 ByteBuffer，release 的返回 Buffer。保留关于旧目标、引导类路径的警告，确认确实生成了新文件。找不到目标版本时先核查编译器版本及 `--help`。
 
+<a id="runtime"></a>
 ## B · 同一运行时，两个结果
 
-沿用 A 的终端。分行运行，第一条故意触发失败，第二条使用完全相同的 Java 8。
+沿用 A 的终端和 work、J25。先在同一套 Java 8 下运行两份产物，再用 Java 25 运行原来的 target 产物。保留异常、输出和退出码，三次运行之间不重新编译。
 
 ```zsh
-"$J8/bin/java" -cp "$work/target" lab.FlipProbe
-"$J8/bin/java" -cp "$work/release" lab.FlipProbe
+J8=$(/usr/libexec/java_home -v 1.8)
+"$J8/bin/java" -version
+
+for mode in target release; do
+  echo "Java 8 / $mode"
+  "$J8/bin/java" -cp "$work/$mode" lab.FlipProbe
+  echo "exit=$?"
+done
+
+echo "Java 25 / target"
 "$J25/bin/java" -cp "$work/target" lab.FlipProbe
+echo "exit=$?"
 ```
 
 预期依次为 `NoSuchMethodError`（核对方法为 flip）、`value=42`、`value=42`。如果第一条也成功，先查运行时与 classpath，再查反汇编结果。若报找不到主类，检查 `-cp` 是否指向包目录 lab 的上一级。

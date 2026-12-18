@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 已开讲，讲义与实验已提供。学员已核对 ct.sym 签名分组、两份 Class 的调用点和 Java 8 的方法声明。Java 8 目标的加载日志可在实验 A 一并补核。正式练习与 A–C 实验记录待提交。
+2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A。实验 B、C 及正式练习待提交。
 
 ## 实验复核
 
@@ -98,7 +98,7 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 
 学员正确读出两组版本与返回类型，识别出未使用的返回值要丢弃，并正确预测 Java 8 无法加载 55.0。第 3 题补充区分生成与执行。javac 生成调用和 pop 指令，JVM 执行调用。方法正常返回后，pop 才丢弃栈顶引用。本例主类自身版本过高时，JVM 在进入 main 之前已拒绝加载。详见 [JVMS §5.3.5](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.3.5) 与 [pop 指令](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html#jvms-6.5.pop)。
 
-随堂观察不计正式分。学员本次未贴 Java 8 目标的签名加载日志，单独保留待核项。两种 release 的对照与实验 A 的两份 52.0 对照分别记录。
+随堂观察不计正式分。Java 8 目标的签名加载日志随后在[实验 A](#experiment-a-result)补齐。两种 release 的对照与实验 A 的两份 52.0 对照分别记录。
 
 <a id="ct-sym-declarations-result"></a>
 ## 2026-12-18 · 学员核对 Java 8 的 flip 声明
@@ -116,16 +116,34 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 
 助手另核对了 Temurin 25 中 `9ABC` 的 Buffer.sig，flip 已无 final。对照 [Java 9 Buffer](https://docs.oracle.com/javase/9/docs/api/java/nio/Buffer.html#flip--) 和 [Java 9 ByteBuffer](https://docs.oracle.com/javase/9/docs/api/java/nio/ByteBuffer.html#flip--)，子类覆盖时可将返回类型细化为 ByteBuffer。此项与学员直接读取的 Java 8 签名分开记录。
 
+<a id="experiment-a-result"></a>
+## 2026-12-18 · 学员实验 A 通过，ct.sym 证据补齐
+
+学员回传了引导类路径及旧目标警告、两条签名加载日志和两个调用点。Java 8 目标签名路径为 `8/java.base/java/nio/ByteBuffer.sig` 与 `8/java.base/java/nio/Buffer.sig`。
+
+| 编译参数 | 主版本.次版本 | 调用点 |
+| --- | --- | --- |
+| `-source 8 -target 8` | 52.0 | `ByteBuffer.flip:()Ljava/nio/ByteBuffer;` |
+| `--release 8` | 52.0 | `ByteBuffer.flip:()Ljava/nio/Buffer;` |
+
+四题判断方向正确，随堂讲评不计正式分。学员识别出相同版本和不同返回类型，指出未设置引导类路径的风险，并判断主版本不足以验收兼容性。补充两处表述。
+
+- `-source 8` 已约束源码语言规则。两组的 `buffer.flip()` 语法相同。仅指定 source/target 时，编译器仍可能依据较新平台的 API 声明生成调用。旧版本选项的过时警告与引导类路径警告含义不同。
+- 主版本 52 只符合 Java 8 支持的主版本范围。类文件格式、依赖及实际加载过程仍需验证。即使类成功加载，执行到具体调用时仍可能解析失败。
+
+助手在隔离目录复核了[实验 B](experiments.md#runtime)。Zulu 8u442 运行 target 时 flip 报 NoSuchMethodError，退出码 1。运行 release 时输出 42，退出码 0。同一份 target 在 Temurin 25 上输出 42，退出码 0。学员自己的运行结果待提交。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
 - [x] 选做 ct.sym 第二步，筛选签名并预测 Java 11 路径，已讲评 Java 8 路径前缀。
 - [x] 选做 ct.sym 第三步，学员核对 Java 11 目标的签名加载日志。
 - [x] 选做 ct.sym 第三步，两份 Class 的 flip 调用与四个观察题已核对。
-- [ ] 选做 ct.sym 第三步，补核学员 Java 8 目标的两条签名加载日志。
+- [x] 选做 ct.sym 第三步，已在实验 A 补核学员 Java 8 目标的两条签名加载日志。
 - [x] 选做 ct.sym 第四步，查看 Java 8 签名中的继承关系和 flip 声明，两题均正确。
-- [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。
-- [ ] 实验 B、C 分别解释运行失败、编译失败与有效对照。
+- [x] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，识别返回类型差异。
+- [ ] [实验 B](experiments.md#runtime) 对照两套运行时，解释方法解析失败。
+- [ ] 实验 C 解释编译失败与有效对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
 - [ ] 理论验收通过。
