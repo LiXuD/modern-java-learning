@@ -137,3 +137,7 @@ javap -verbose -classpath app.jar com.example.Main
 - [ ] 核查IDE版本与目标Java支持，保留默认IDE运行时；分别验证Project/Module SDK、Language level、Target、实际运行JRE、编译方式及产物，避免用IDE终端版本推断构建环境。
 - [ ] Maven项目以POM/有效模型为构建约定，在 JDK 8 上核对实际 source/target，排除外部设置覆盖；明确Maven home、Importer、Runner、委托构建与CI环境；Importer可能为IDE级设置，未经确认不全局改变。
 - [ ] 检查当前 IDE 版本是否提供 Terminal 项目 JDK 注入选项，观察 Shell 初始化后的环境；记录实际PATH/JAVA_HOME/版本。共享通用工程配置，不提交个人SDK路径、凭据、workspace或产物。见[2.3](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)。
+
+## Maven Toolchains 与目标平台（2.4–2.5）
+- [ ] 同次构建核对 Maven JVM、编译器工具链与实际版本、release。用[空映射对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/assessment.md#c-local-result)验证工具链缺失时能发现错误。
+- [ ] 用目标平台编译，检查产物与依赖。遇到缺失方法，核对[调用描述符](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#first)和运行时加载的类。保留最低支持 JVM 的测试进程及测试结果。

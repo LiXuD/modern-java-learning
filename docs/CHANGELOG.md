@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-18 — 2.4 实验 C 与 2.5 交叉编译
+- 补齐 2.4 的归档入口和 A–C 证据。助手用同内容 Class 在 Java 8 运行，通过空映射验证显式工具链要求。保留理论待答。
+- 归档 [2.5](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)，实测 21/25 两种编译器和 Zulu 8。JEP 247 已有条目，API 新增 ByteBuffer.flip 协变返回，修正 API 索引表头分隔列数。第二章讲授/归档 5/7，理论与完整验收各 3/7。
+
 ## 2026-12-18 — 2.4 Maven Toolchains 开课
 - 归档独立示例、理论、实验、练习和官方证据。计划把 Maven JVM 25、javac 21、release 8 和真实 Java 8 探针分别取证；本节实验和理论待验收，第二章理论及完整仍各 3/7，不新增 JEP/API。
 

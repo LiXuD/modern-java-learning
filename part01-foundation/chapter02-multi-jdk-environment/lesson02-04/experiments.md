@@ -28,4 +28,10 @@ JAVA_HOME="$J25" /opt/homebrew/bin/mvn -V -t toolchains.lab.xml -gt empty-toolch
 ```zsh
 JAVA_HOME="$J25" /opt/homebrew/bin/mvn -t empty-toolchains.xml -gt empty-toolchains.xml validate
 ```
-预期找不到 21 工具链而失败，不因 Maven 跑在 25 就自动降级为用 25 编译。区分插件解析失败、路径不存在与无匹配工具链。如果结果不符，先贴第一段错误。结束后可保留隔离副本，不必去全局目录清理。另开独立终端家目录核对 jenv 和 Java 仍为 Zulu 8。本步当前为预期；A 和 B 的本机实测见验收记录。
+预期找不到 21 工具链而失败，不因 Maven 跑在 25 就自动降级为用 25 编译。区分插件解析失败、路径不存在与无匹配工具链。如果结果不符，先贴第一段错误。结束后可保留隔离副本，不必去全局目录清理。另开独立终端家目录核对 jenv 和 Java 仍为 Zulu 8。本机复核见 [C 的实测结果](assessment.md#c-local-result)。已缓存插件时可使用离线模式。以下命令从 B 的副本 POM 同级执行。
+
+```zsh
+J8=$(/usr/libexec/java_home -v 1.8)
+"$J8/bin/java" -cp target/classes lab.ToolchainProbe
+JAVA_HOME="$J25" /opt/homebrew/bin/mvn -o -t empty-toolchains.xml -gt empty-toolchains.xml validate
+```

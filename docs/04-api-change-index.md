@@ -1,11 +1,12 @@
 # API 变更索引 V1.0
 
-54 条课程相关 API/行为变更条目（部分行聚合多个方法）。版本代表引入/正式或行为变化，不保证覆盖全部重载。逐节依据 Javadoc Since、异常与契约复核；JDK 专属 API 不等同于 Java SE 标准。未逐条打开所有 Javadoc。
+55 条课程相关 API/行为变更条目（部分行聚合多个方法）。版本代表引入/正式或行为变化，不保证覆盖全部重载。逐节依据 Javadoc Since、异常与契约复核；JDK 专属 API 不等同于 Java SE 标准。未逐条打开所有 Javadoc。
 
 | JDK | 类型或模块 | 方法/变化 | 状态 | 使用边界 | 章节 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | 9 | java.lang.Runtime / Runtime.Version | version()、Version.parse、compareTo 等 | 新增 | 不支持旧 1.8.0_XXX 格式；结构化比较 | 1.3 |
 | 10 | java.lang.Runtime.Version | feature、interim、update、patch；major/minor/security 废弃 | 新增/废弃 | 10+ 访问器；版本比较不等同于安全基线判断 | 1.3 |
+| 9 | java.nio.ByteBuffer | flip() 协变覆盖 | 正式 | Java 8 继承 Buffer.flip()，9 起返回 ByteBuffer，调用描述符包含返回类型 | [2.5](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/theory.md) |
 | 9 | java.util.List/Set/Map | of、ofEntries（Map） | 新增 | 不可修改，拒绝 null；Set/Map 工厂拒绝重复元素/键 | 2.3、11 |
 | 9 | java.util.stream.Stream | takeWhile、dropWhile、ofNullable、iterate 三参 | 新增 | 短路、顺序和并行语义需分别确认 | 12 |
 | 9 | java.util.stream.Collectors | filtering、flatMapping | 新增 | 下游收集器 | 12 |
@@ -21,7 +22,7 @@
 | 10 | java.util.stream.Collectors | toUnmodifiableList/Set/Map | 新增 | 拒绝 null | 12 |
 | 10 | java.util.Optional | orElseThrow() | 新增 | 空时抛 NoSuchElementException | 13 |
 | 10 | java.io.Reader | transferTo | 新增 | 字符流复制 | 16 |
-| 11 | java.lang.String | isBlank、strip、stripLeading、stripTrailing、lines、repeat | 新增 | Unicode 空白与 trim 区别，strip 在 8 上的方法解析对照 | 2.3、15 |
+| 11 | java.lang.String | isBlank、strip、stripLeading、stripTrailing、lines、repeat | 新增 | Unicode 空白与 trim 区别，strip 在 8 上的方法解析及编译对照 | 2.3、2.5、15 |
 | 11 | java.util.Optional / java.util.function.Predicate | isEmpty / not | 新增 | 空值与谓词组合 | 13 |
 | 11 | java.nio.file.Path / Files | of / readString、writeString | 新增 | readString 默认 UTF-8 | 16 |
 | 11 | java.io.InputStream | readNBytes(int)、nullInputStream | 新增 | 输入规模限制 | 16 |
@@ -71,3 +72,5 @@
 2026-12-09（1.4）：[Stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html) Since 16 与不可修改契约；[Collectors](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html) toList 无可修改性及具体类型保证；需要可修改列表显式 toCollection(ArrayList::new)。实验未实测。
 
 2026-12-10（1.5）：[25 Vector module](https://docs.oracle.com/en/java/javase/25/docs/api/jdk.incubator.vector/module-summary.html)、[25 Preview List](https://docs.oracle.com/en/java/javase/25/docs/api/preview-list.html)、[25 ScopedValue](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html)；Vector21示例已实测，25未运行。
+
+2026-12-18（2.5）：对照 Java 8 与 9 的 Buffer/ByteBuffer 方法声明、String.strip 的 Since 11 和 JVMS 方法解析。[官方依据](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/references.md)及[双编译器实测](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md)。

@@ -5,7 +5,7 @@
 | JDK | 代表性变化 | 课程章节 | 官方资料入口 |
 | --- | --- | --- | --- |
 | 8 | Lambda、Stream、Optional、CompletableFuture；传统 JRE 镜像 | 1–3、24 | [JDK 8](https://docs.oracle.com/javase/8/docs/) |
-| 9 | JEP 223 新版本字符串、Runtime.Version、JPMS、模块化运行时、jlink、集合工厂、Stream/Optional、Flow、VarHandle、JShell、Compact Strings、G1 默认（通常）、统一日志；移除 rt.jar/tools.jar 和扩展机制 | 1.1、1.3、4、11–13、15、19–22、25、31、34、42 | [JDK 9 项目](https://openjdk.org/projects/jdk/9/) |
+| 9 | JEP 247 `--release`、JEP 223 新版本字符串、Runtime.Version、JPMS、模块化运行时、jlink、集合工厂、Stream/Optional、Flow、VarHandle、JShell、Compact Strings、G1 默认（通常）、统一日志；移除 rt.jar/tools.jar 和扩展机制 | 1.1、1.3、2.5、4、11–13、15、19–22、25、31、34、42 | [JDK 9 项目](https://openjdk.org/projects/jdk/9/) |
 | 10 | JEP 322 时间驱动版本编号、Runtime.Version 新访问器、var、集合 copyOf、AppCDS、Reader.transferTo | 1.3、4、11、16、33 | [JDK 10 项目](https://openjdk.org/projects/jdk/10/) |
 | 11 | HTTP Client、String/Files API、JFR 开源、TLS 1.3、ZGC 实验、移除 Java EE/CORBA 模块；Oracle 不再单独分发该版本 JRE | 1.1、15–17、32、36、39–42 | [JDK 11 项目](https://openjdk.org/projects/jdk/11/) |
 | 12 | Collectors.teeing、String.indent/transform、Files.mismatch、InputStream.skipNBytes、CompletableFuture 异常处理、默认 CDS 归档；Switch 首次预览 | 5、12、15、16、25、33 | [JDK 12 项目](https://openjdk.org/projects/jdk/12/) |
@@ -61,3 +61,6 @@ JAVA_HOME/PATH/jenv属于Shell及工具配置，不是JDK版本特性；8内嵌J
 IDEA2025.2已提供Java25支持，具体build及历史preview支持需核验；Project/Module SDK、language、target、Run JRE、Importer/Runner与Terminal相互区分。普通8/21/25目标52/65/69，IDE构建JDK与实际javac可能不同；本机 IDEA 2026.1 与近期启动 JBR 25.0.2 已核对，IDE 实操待验证。Maven 3.9.15 在 8/21/25 下编译修订示例均得 52.0。见[2.3](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)。无新增JEP/API（99/54保持）。
 
 2026-12-17：2.3 补充 Java 9 的 JEP 247 与集合工厂 JEP 269。[本机对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#api-check)复现 Class 52.0 调用 Java 9 API 在 8 上失败。JEP 索引 100 条，API 索引仍为 54 条。
+
+## 工具链和交叉编译（2.4–2.5，2026-12-18）
+[2.4](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/assessment.md) 用 Maven JVM 25、编译器 21、目标 8 和真实 Java 8 分别取证。[2.5](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md) 验证 JDK 9 正式交付的 `--release`，用 21 和 25 编译，核对 Java 8 与 9 的 flip 返回类型差异。JEP 索引仍为 100 条，API 索引新增 1 条至 55 条。
