@@ -186,6 +186,7 @@
 
 ## 2.5 学习验收
 - [x] [开场随堂题已讲评](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#flip-feedback)，已识别返回类型可能影响解析，待结合 invokevirtual 与 pop 复述，不计正式分
+- [x] [父类引用随堂题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#parent-flip)三问判断正确，已补充引用拓宽和对象类型的区别，不计正式分
 - [x] [助手复现](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md)，JDK 21、25 两组编译与真实 8 运行
 - [ ] 学员 A–C 对照实验与解释
 - [ ] [四道练习](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)与理论验收
@@ -209,7 +210,7 @@
 - [x] 2.2 完整讲义、分步实验、EnvironmentProbe源码、练习、答案、官方资料及验收记录
 - [x] 2.3 完整讲义、IDE分步实验、SdkProbe源码、隔离Maven POM、练习、答案、官方资料及验收记录
 - [x] 2.4 讲义、隔离 Maven 项目、映射模板、练习、答案、官方资料及验收记录
-- [x] 2.5 讲义、两个 Java 探针、复核脚本、实验、练习、答案、官方资料及验收记录
+- [x] 2.5 讲义、三个 Java 探针、复核脚本、实验、练习、答案、官方资料及验收记录
 
 ## 状态定义
 未开始：尚未讲授；已讲授：课程内容已提供；实验完成：有实测或用户确认；理论验收通过：课后题与补充理论验收达到要求；完整验收通过：理论和规定实验均达到要求；已归档：完整文件实际写入并确认远端存在。各维度独立记录。

@@ -48,6 +48,29 @@ mkdir "$work/strip8" "$work/strip11"
 
 [StripProbe.java](examples/src/main/java/lab/StripProbe.java) 需要 Java 11 的 String.strip。第一条编译应因缺少 strip 失败，第二条编译成功，在 25 上输出 `Java`。该运行没有使用 JDK 11。
 
+<a id="reference-types"></a>
+## 选做 · 同一对象，两种声明类型
+
+从本节目录运行 [FlipReferenceProbe](examples/src/main/java/lab/FlipReferenceProbe.java)。先用父类引用调用，再用原引用调用。第一次读取后 position 回到 1，可以再次 flip。第一组的第二次调用会故意触发异常，继续观察第二组。
+
+```zsh
+J25=$(/usr/libexec/java_home -v 25)
+J8=$(/usr/libexec/java_home -v 1.8)
+out=$(mktemp -d)
+src=examples/src/main/java/lab/FlipReferenceProbe.java
+mkdir "$out/target" "$out/release"
+"$J25/bin/javac" -source 8 -target 8 -d "$out/target" "$src"
+"$J25/bin/javac" --release 8 -d "$out/release" "$src"
+for mode in target release; do
+  echo "$mode"
+  "$J25/bin/javap" -v "$out/$mode/lab/FlipReferenceProbe.class" | grep -E 'major version|invokevirtual.*flip'
+  "$J8/bin/java" -cp "$out/$mode" lab.FlipReferenceProbe
+  echo "exit=$?"
+done
+```
+
+观察 `sameObject=true` 和两条调用的描述符。两组的 `parent.flip()` 都引用 `Buffer.flip:()Ljava/nio/Buffer;`。改用 release 8 后，`buffer.flip()` 的引用类仍为 ByteBuffer，但返回描述符改为 Buffer，Java 8 能在父类找到该声明。见[实测与讲评](assessment.md#parent-flip)。下方脚本仅覆盖 A–C。
+
 ## 复核脚本
 
 ```zsh

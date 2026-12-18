@@ -2,6 +2,8 @@
 
 核验日期为 2026-12-18。以下只覆盖本节参数、调用解析和示例使用的 API。
 
+- JLS 25 [§5.1.5 引用拓宽转换](https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.5)、[§15.12.1 编译期查找类型](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.1)、[§15.12.4.4 运行时定位方法](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.4.4) · 父类引用随堂题。
+
 - [OpenJDK JEP 247](https://openjdk.org/jeps/247) · 已核对 Delivered、Release 9、旧平台签名及 `ct.sym`。另查 [JDK 9 Release Notes](https://www.oracle.com/java/technologies/javase/9-relnotes.html)，交付版本以 JEP 为据。
 - [javac 8](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html) 的 Cross-Compilation Options 与 [javac 21](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html)、[javac 25](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) 的 `--release` 条目 · 目标范围、平台 API 及选项互斥。
 - [Java 8 Buffer.flip](https://docs.oracle.com/javase/8/docs/api/java/nio/Buffer.html#flip--)、[Java 8 ByteBuffer](https://docs.oracle.com/javase/8/docs/api/java/nio/ByteBuffer.html)、[Java 9 ByteBuffer.flip](https://docs.oracle.com/javase/9/docs/api/java/nio/ByteBuffer.html#flip--)、[Java 25 ByteBuffer.flip](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html#flip()) · 对照继承关系和返回类型。类级 Since 不能用来判断某个覆盖方法何时出现。

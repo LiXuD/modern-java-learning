@@ -35,6 +35,13 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 
 两份都记录返回类型。调用正常返回后，[pop](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html#jvms-6.5.pop) 才丢弃栈顶引用。第一份在 Zulu 8u442 上解析方法失败，执行不到 pop。第二份成功，输出 `value=42`。下一步由学员完成[实验 A](experiments.md#first)并解释这两条指令的先后关系。
 
+<a id="parent-flip"></a>
+## 2026-12-18 · 父类引用随堂题
+
+三个判断都正确。学员预测 `parent.flip()` 返回描述符为 `Ljava/nio/Buffer;`，在 Java 8 可运行，编译时按变量的声明类型查找。补充精确表述：`Buffer parent = buffer;` 是引用的拓宽转换。两个变量指向同一对象，原变量的声明类型与对象的运行时类型都未改变。编译期确定调用声明，运行时在解析成功后按虚方法分派规则选择实现。此题不计正式分。
+
+助手用 Temurin 25.0.5.1 编译[同一对象的两次调用](experiments.md#reference-types)。仅用 source/target 8 时，Zulu 8u442 输出 `sameObject=true` 和 `parent=42`，到第二次调用 `buffer.flip()` 才报 NoSuchMethodError，退出码 1。另在临时副本只保留父类引用调用，Java 8 正常退出，退出码 0。改用 release 8 后两次读取均为 42，退出码 0。两种编译方式生成的主版本均为 52。
+
 ## 学员验收
 
 - [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。
