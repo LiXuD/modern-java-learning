@@ -119,7 +119,14 @@ for v in 11 8; do
 done
 ```
 
+<a id="ct-sym-declarations"></a>
 ### 第四步 · 查看 Java 8 的声明
+
+若上一步只保留了反汇编输出，可在同一终端将 Java 8 目标编到新的临时子目录，补看加载路径。原有两份 Class 保留。
+
+```zsh
+"$J25/bin/javac" --release 8 -verbose -d "$(mktemp -d)" "$src" 2>&1 | grep -E '/java/nio/(Buffer|ByteBuffer)\.sig'
+```
 
 把两份签名以 `.class` 后缀复制到临时目录，供 javap 直接读取。仅用于查看声明。
 

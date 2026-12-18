@@ -83,14 +83,31 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 [正在加载/9ABC/java.base/java/nio/Buffer.sig]
 ```
 
-两组均含代表 11 的 B。已确认编译器读取的签名，尚未核对学员产物中的调用描述符。下一步[比较两个目标的调用点](experiments.md#ct-sym-compare)。
+两组均含代表 11 的 B。已确认编译器读取的签名。调用描述符的核对结果见下。
+
+<a id="ct-sym-compare-result"></a>
+## 2026-12-18 · 学员比较两份 Class，四题判断正确
+
+学员回传两组 javap 输出，均在偏移 13 处调用 flip，随后在偏移 16 处执行 pop。下表前两行的主版本和返回类型来自学员输出，最后一列及第三行来自助手在临时目录中用 Temurin 25.0.5.1 重新编译同一份 FlipProbe、用 Zulu 8u442 运行的对照。
+
+| 编译方式 | 主版本 | flip 返回类型 | 助手在 Java 8 的实测 |
+| --- | --- | --- | --- |
+| `--release 11` | 55 | ByteBuffer | 主类加载时 UnsupportedClassVersionError，退出码 1 |
+| `--release 8` | 52 | Buffer | value=42，退出码 0 |
+| `-source 8 -target 8` | 52 | ByteBuffer | 在 flip 调用处 NoSuchMethodError，退出码 1 |
+
+学员正确读出两组版本与返回类型，识别出未使用的返回值要丢弃，并正确预测 Java 8 无法加载 55.0。第 3 题补充区分生成与执行。javac 生成调用和 pop 指令，JVM 执行调用。方法正常返回后，pop 才丢弃栈顶引用。本例主类自身版本过高时，JVM 在进入 main 之前已拒绝加载。详见 [JVMS §5.3.5](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.3.5) 与 [pop 指令](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html#jvms-6.5.pop)。
+
+随堂观察不计正式分。学员本次未贴 Java 8 目标的签名加载日志，单独保留待核项。两种 release 的对照与实验 A 的两份 52.0 对照分别记录。
 
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
 - [x] 选做 ct.sym 第二步，筛选签名并预测 Java 11 路径，已讲评 Java 8 路径前缀。
 - [x] 选做 ct.sym 第三步，学员核对 Java 11 目标的签名加载日志。
-- [ ] 选做 ct.sym 第三步，核对 Java 8 目标的签名加载日志及两份 Class 的 flip 调用。
+- [x] 选做 ct.sym 第三步，两份 Class 的 flip 调用与四个观察题已核对。
+- [ ] 选做 ct.sym 第三步，补核学员 Java 8 目标的两条签名加载日志。
+- [ ] 选做 ct.sym 第四步，查看 Java 8 签名中的继承关系和 flip 声明。
 - [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。
 - [ ] 实验 B、C 分别解释运行失败、编译失败与有效对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
