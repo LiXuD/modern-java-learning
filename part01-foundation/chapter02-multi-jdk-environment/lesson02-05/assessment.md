@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 已开讲，讲义与实验已提供。学员已回答随堂题并完成 ct.sym 选做实验第一步，正式练习与 A–C 实验记录待提交。
+2026-12-18 · 已开讲，讲义与实验已提供。学员已回答随堂题并完成 ct.sym 选做实验前两步，正式练习与 A–C 实验记录待提交。
 
 ## 实验复核
 
@@ -52,7 +52,7 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 <a id="ct-sym-list"></a>
 ## 2026-12-18 · 学员查看 ct.sym 通过
 
-学员回传 Temurin 25 下 `ls -lh` 显示约 10 MB，`jar tf` 前 30 项包含 `8/java.activation/javax/activation/CommandMap.sig` 等签名。已验证归档可读。下一步[筛选 Buffer 与 ByteBuffer 的签名](experiments.md#ct-sym-groups)。尚未收到学员的加载日志或反汇编结果。
+学员回传 Temurin 25 下 `ls -lh` 显示约 10 MB，`jar tf` 前 30 项包含 `8/java.activation/javax/activation/CommandMap.sig` 等签名。已验证归档可读。
 
 助手另用同一份 FlipProbe 和 Temurin 25.0.5.1 的 `javac -verbose` 核对了五个编译目标。表中为日志路径的首段，未运行五套 JVM。
 
@@ -62,9 +62,22 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 | 9、10 | 9ABC | 9A |
 | 11、12 | 9ABC | BC |
 
+<a id="ct-sym-groups-result"></a>
+## 2026-12-18 · 学员筛选签名与预测加载路径
+
+学员提交了两个类的 12 条归档路径，第二步操作通过。三道观察题不计正式成绩。
+
+1. 找对了公共路径 `java.base/java/nio/`，漏写版本前缀 `8/`。两个 Java 8 条目都在 `8/java.base/java/nio/`。
+2. 正确识别 Java 9 和 10 共享 `9A/java.base/java/nio/ByteBuffer.sig`。
+3. 正确预测 Java 11 的 Buffer 对应 `9ABC`，ByteBuffer 对应 `BC`。两组都包含代表 11 的 `B`。
+
+助手用 Temurin 25.0.5.1 对同一份 FlipProbe 复核。release 11 日志与两项预测一致，调用描述符返回 ByteBuffer。release 8 两项从 `8/` 加载，调用描述符返回 Buffer。仅编译和反汇编，未启动 Java 11。学员下一步[查看自己的加载日志](experiments.md#ct-sym-load)。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
+- [x] 选做 ct.sym 第二步，筛选签名并预测 Java 11 路径，已讲评 Java 8 路径前缀。
+- [ ] 选做 ct.sym 第三步，学员核对实际加载日志与调用描述符。
 - [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。
 - [ ] 实验 B、C 分别解释运行失败、编译失败与有效对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。

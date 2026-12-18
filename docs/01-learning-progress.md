@@ -11,7 +11,7 @@
 - 第 02 章：已讲授/归档5/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
 - 当前节：[2.5 `--release` 编译参数](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)
 - 下一节：2.6 字节码版本兼容性
-- 下一步：继续 [2.5 选做第二步](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#ct-sym-groups)，筛选两个类的签名并解读版本分组。随后回到[实验 A](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#first)。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
+- 下一步：继续 [2.5 选做第三步](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#ct-sym-load)，用 javac 的实际加载日志核对 Java 11 签名路径。随后回到[实验 A](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#first)。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
 
@@ -189,6 +189,7 @@
 - [x] [父类引用随堂题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#parent-flip)三问判断正确，已补充引用拓宽和对象类型的区别，不计正式分
 - [x] [历史 API 来源随堂题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-result)已讲评，识别出 JDK 内置历史信息，助手已验证签名加载，不计正式分
 - [x] [选做 ct.sym 第一步](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-list)学员回传文件大小与归档开头，已确认可读
+- [x] [选做 ct.sym 第二步](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-groups-result)学员筛选通过，Java 11 两条路径预测正确，Java 8 路径已补讲版本前缀
 - [x] [助手复现](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md)，JDK 21、25 两组编译与真实 8 运行
 - [ ] 学员 A–C 对照实验与解释
 - [ ] [四道练习](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)与理论验收

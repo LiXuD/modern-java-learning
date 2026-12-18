@@ -95,14 +95,27 @@ ls -lh "$J25/lib/ct.sym"
 
 [OpenJDK 25 的平台选择代码](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/jdk.compiler/share/classes/com/sun/tools/javac/platform/JDKPlatformProvider.java) 把目标版本转为大写的 36 进制表示。在这里，每个字符代表一个独立版本。目录 `9A` 表示 9 和 10，`9ABC` 表示 9、10、11、12 可共用其中的签名。不同类的分组可以不同。目录结构属于实现细节，不能据此直接断言某个方法在哪一版变化。
 
-用 `--release 11` 做预测，分别找出目录名含 `B` 的 Buffer.sig 和 ByteBuffer.sig。之后可在第三步中将 8 改为 11 验证。
+用 `--release 11` 做预测，分别找出目录名含 `B` 的 Buffer.sig 和 ByteBuffer.sig。之后在第三步中验证。
 
+<a id="ct-sym-load"></a>
 ### 第三步 · 从本节目录运行，观察编译器实际加载的签名和最终调用
+
+先沿用 J25，观察 Java 11 目标的两条加载日志。若没有输出，去掉管道后的筛选，查看编译器原始诊断。
 
 ```zsh
 tmp=$(mktemp -d)
-"$J25/bin/javac" --release 8 -verbose -d "$tmp" examples/src/main/java/lab/FlipProbe.java 2>&1 | grep -E '/java/nio/(ByteBuffer|Buffer)\.sig'
-"$J25/bin/javap" -c "$tmp/lab/FlipProbe.class" | grep -A1 'flip:'
+src=examples/src/main/java/lab/FlipProbe.java
+"$J25/bin/javac" --release 11 -verbose -d "$tmp/11" "$src" 2>&1 | grep -E '/java/nio/(Buffer|ByteBuffer)\.sig'
+```
+
+再把同一份源码编译到独立的 Java 8 目标目录，比较两份产物中 flip 的返回描述符。
+
+```zsh
+"$J25/bin/javac" --release 8 -verbose -d "$tmp/8" "$src" 2>&1 | grep -E '/java/nio/(Buffer|ByteBuffer)\.sig'
+for v in 11 8; do
+  echo "release $v"
+  "$J25/bin/javap" -c "$tmp/$v/lab/FlipProbe.class" | grep -A1 'flip:'
+done
 ```
 
 ### 第四步 · 查看 Java 8 的声明
