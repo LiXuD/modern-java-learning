@@ -74,16 +74,30 @@ done
 <a id="ct-sym"></a>
 ## 选做 · 查看 JDK 25 自带的 Java 8 平台签名
 
-第一步在 macOS 任意目录列出归档里的两个条目。命令只读，不改变全局 Java 版本。
+第一步在 macOS 任意目录查看文件大小和开头 30 个条目。命令只读，不改变全局 Java 版本。
 
 ```zsh
 J25=$(/usr/libexec/java_home -v 25)
-"$J25/bin/jar" tf "$J25/lib/ct.sym" | grep -E '^8/java.base/java/nio/(ByteBuffer|Buffer)\.sig$'
+ls -lh "$J25/lib/ct.sym"
+"$J25/bin/jar" tf "$J25/lib/ct.sym" | head -30
 ```
 
-本机可见 `Buffer.sig` 和 `ByteBuffer.sig`。这是 Temurin 25 的内部布局，其他构建可能合并多个版本的签名目录。若没有输出，先去掉行首的版本限制，查看实际路径。
+以 `8/java.activation/javax/activation/CommandMap.sig` 为例，首段表示适用版本，第二段是归档使用的模块分组，剩余部分对应 `javax.activation.CommandMap` 的签名。此处的分组不能说明 Java 8 已有模块系统。
 
-第二步从本节目录运行。观察编译器实际加载的签名，再核对最终调用。
+<a id="ct-sym-groups"></a>
+### 第二步 · 查找两个类的所有签名
+
+沿用上一终端的 J25，从整个归档筛选，去掉 head 的行数限制。
+
+```zsh
+"$J25/bin/jar" tf "$J25/lib/ct.sym" | grep -E '/java/nio/(Buffer|ByteBuffer)\.sig$'
+```
+
+[OpenJDK 25 的平台选择代码](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/jdk.compiler/share/classes/com/sun/tools/javac/platform/JDKPlatformProvider.java) 把目标版本转为大写的 36 进制表示。在这里，每个字符代表一个独立版本。目录 `9A` 表示 9 和 10，`9ABC` 表示 9、10、11、12 可共用其中的签名。不同类的分组可以不同。目录结构属于实现细节，不能据此直接断言某个方法在哪一版变化。
+
+用 `--release 11` 做预测，分别找出目录名含 `B` 的 Buffer.sig 和 ByteBuffer.sig。之后可在第三步中将 8 改为 11 验证。
+
+### 第三步 · 从本节目录运行，观察编译器实际加载的签名和最终调用
 
 ```zsh
 tmp=$(mktemp -d)
@@ -91,7 +105,9 @@ tmp=$(mktemp -d)
 "$J25/bin/javap" -c "$tmp/lab/FlipProbe.class" | grep -A1 'flip:'
 ```
 
-第三步把两份签名以 `.class` 后缀复制到临时目录，供 javap 直接读取。仅用于查看声明。
+### 第四步 · 查看 Java 8 的声明
+
+把两份签名以 `.class` 后缀复制到临时目录，供 javap 直接读取。仅用于查看声明。
 
 ```zsh
 for type in Buffer ByteBuffer; do
@@ -100,7 +116,7 @@ for type in Buffer ByteBuffer; do
 done
 ```
 
-找到 `ByteBuffer extends java.nio.Buffer` 后，再到父类的输出中找 `flip()`。将返回类型与第二步的调用描述符对照。见[实测记录](assessment.md#ct-sym-result)。
+找到 `ByteBuffer extends java.nio.Buffer` 后，再到父类的输出中找 `flip()`。将返回类型与第三步使用 release 8 时的调用描述符对照。见[实测记录](assessment.md#ct-sym-result)。
 
 ## 复核脚本
 

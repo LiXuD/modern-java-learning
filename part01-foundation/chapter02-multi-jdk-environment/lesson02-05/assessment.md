@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 已开讲，讲义与实验已提供。下列结果来自助手在学习用 Mac 上的实测。学员已回答开场随堂题，正式练习与个人实验记录待提交。
+2026-12-18 · 已开讲，讲义与实验已提供。学员已回答随堂题并完成 ct.sym 选做实验第一步，正式练习与 A–C 实验记录待提交。
 
 ## 实验复核
 
@@ -47,10 +47,24 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 
 学员推断 JDK 内置了历史版本信息，方向正确。讲评补充了存储形式和查找过程。OpenJDK 的 `lib/ct.sym` 保存受支持旧平台的 API 签名，编译器可直接查找目标版本的声明。此题不计正式分。
 
-助手在 Temurin 25.0.5.1 上[查看签名并编译](experiments.md#ct-sym)。`javac --release 8 -verbose` 实际加载了 `/8/java.base/java/nio/ByteBuffer.sig` 和 `/8/java.base/java/nio/Buffer.sig`。用 javap 查看签名副本，ByteBuffer 继承 Buffer，后者声明 `public final java.nio.Buffer flip();`。调用点为 `ByteBuffer.flip:()Ljava/nio/Buffer;`。本机已有 JDK 8，未另建仅含 JDK 25 的离线系统。学员个人操作待确认。
+助手在 Temurin 25.0.5.1 上[查看签名并编译](experiments.md#ct-sym)。`javac --release 8 -verbose` 实际加载了 `/8/java.base/java/nio/ByteBuffer.sig` 和 `/8/java.base/java/nio/Buffer.sig`。用 javap 查看签名副本，ByteBuffer 继承 Buffer，后者声明 `public final java.nio.Buffer flip();`。调用点为 `ByteBuffer.flip:()Ljava/nio/Buffer;`。本机已有 JDK 8，未另建仅含 JDK 25 的离线系统。学员操作见下方分步记录。
+
+<a id="ct-sym-list"></a>
+## 2026-12-18 · 学员查看 ct.sym 通过
+
+学员回传 Temurin 25 下 `ls -lh` 显示约 10 MB，`jar tf` 前 30 项包含 `8/java.activation/javax/activation/CommandMap.sig` 等签名。已验证归档可读。下一步[筛选 Buffer 与 ByteBuffer 的签名](experiments.md#ct-sym-groups)。尚未收到学员的加载日志或反汇编结果。
+
+助手另用同一份 FlipProbe 和 Temurin 25.0.5.1 的 `javac -verbose` 核对了五个编译目标。表中为日志路径的首段，未运行五套 JVM。
+
+| --release | Buffer.sig | ByteBuffer.sig |
+| --- | --- | --- |
+| 8 | 8 | 8 |
+| 9、10 | 9ABC | 9A |
+| 11、12 | 9ABC | BC |
 
 ## 学员验收
 
+- [x] 选做 ct.sym 第一步，查看文件和归档开头。
 - [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。
 - [ ] 实验 B、C 分别解释运行失败、编译失败与有效对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
