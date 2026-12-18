@@ -108,13 +108,14 @@ src=examples/src/main/java/lab/FlipProbe.java
 "$J25/bin/javac" --release 11 -verbose -d "$tmp/11" "$src" 2>&1 | grep -E '/java/nio/(Buffer|ByteBuffer)\.sig'
 ```
 
-再把同一份源码编译到独立的 Java 8 目标目录，比较两份产物中 flip 的返回描述符。
+<a id="ct-sym-compare"></a>
+沿用同一终端的 J25、src 和 tmp，保留刚才的 Java 11 目标产物。再把同一份源码编译到独立的 Java 8 目标目录。对照两组输出中的主版本、`flip:()` 后的返回类型和紧随调用的指令。
 
 ```zsh
 "$J25/bin/javac" --release 8 -verbose -d "$tmp/8" "$src" 2>&1 | grep -E '/java/nio/(Buffer|ByteBuffer)\.sig'
 for v in 11 8; do
   echo "release $v"
-  "$J25/bin/javap" -c "$tmp/$v/lab/FlipProbe.class" | grep -A1 'flip:'
+  "$J25/bin/javap" -v "$tmp/$v/lab/FlipProbe.class" | awk '/major version/ {print} /invokevirtual.*flip:/ {print; getline; print}'
 done
 ```
 

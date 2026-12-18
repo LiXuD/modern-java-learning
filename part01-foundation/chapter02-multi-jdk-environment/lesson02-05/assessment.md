@@ -71,13 +71,26 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 2. 正确识别 Java 9 和 10 共享 `9A/java.base/java/nio/ByteBuffer.sig`。
 3. 正确预测 Java 11 的 Buffer 对应 `9ABC`，ByteBuffer 对应 `BC`。两组都包含代表 11 的 `B`。
 
-助手用 Temurin 25.0.5.1 对同一份 FlipProbe 复核。release 11 日志与两项预测一致，调用描述符返回 ByteBuffer。release 8 两项从 `8/` 加载，调用描述符返回 Buffer。仅编译和反汇编，未启动 Java 11。学员下一步[查看自己的加载日志](experiments.md#ct-sym-load)。
+助手用 Temurin 25.0.5.1 对同一份 FlipProbe 复核。release 11 日志与两项预测一致，调用描述符返回 ByteBuffer。release 8 两项从 `8/` 加载，调用描述符返回 Buffer。仅编译和反汇编，未启动 Java 11。
+
+<a id="ct-sym-load11"></a>
+## 2026-12-18 · 学员核对 Java 11 目标的签名加载
+
+学员回传 `javac --release 11 -verbose` 的两条加载日志，路径均与预测一致。
+
+```text
+[正在加载/BC/java.base/java/nio/ByteBuffer.sig]
+[正在加载/9ABC/java.base/java/nio/Buffer.sig]
+```
+
+两组均含代表 11 的 B。已确认编译器读取的签名，尚未核对学员产物中的调用描述符。下一步[比较两个目标的调用点](experiments.md#ct-sym-compare)。
 
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
 - [x] 选做 ct.sym 第二步，筛选签名并预测 Java 11 路径，已讲评 Java 8 路径前缀。
-- [ ] 选做 ct.sym 第三步，学员核对实际加载日志与调用描述符。
+- [x] 选做 ct.sym 第三步，学员核对 Java 11 目标的签名加载日志。
+- [ ] 选做 ct.sym 第三步，核对 Java 8 目标的签名加载日志及两份 Class 的 flip 调用。
 - [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。
 - [ ] 实验 B、C 分别解释运行失败、编译失败与有效对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
