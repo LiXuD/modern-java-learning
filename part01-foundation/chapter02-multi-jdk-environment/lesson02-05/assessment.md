@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B 的实操。B 的运行时差异已讲评，实验 C 及正式练习待提交。
+2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 的运行时差异待复述，正式理论及完整验收待完成。
 
 ## 实验复核
 
@@ -151,6 +151,22 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 3. B1 与 B3 固定产物，改变运行时。学员沿用第 2 题的回答，尚未独立说明这个变量。两次调用都要求 `()Ljava/nio/ByteBuffer;`。Java 8 只有返回 Buffer 的版本，Java 25 能解析该调用。待学员用自己的话复述。
 4. 学员正确判断 CI 可能漏报，提出用 JDK 8 编译测试或使用现代编译器配 release 8。补充后一种方案仍需用真实 Java 8 运行候选产物并覆盖关键依赖。此处是方案讨论，未执行 CI。
 
+<a id="experiment-c-result"></a>
+## 2026-12-18 · 学员实验 C 通过
+
+学员回传 [StripProbe](examples/src/main/java/lab/StripProbe.java) 的两组结果。两次使用同一套现代编译器，改变目标平台。
+
+| 编译目标 | 编译结果 | 运行结果 |
+| --- | --- | --- |
+| `--release 8` | 第 5 行找不到 String.strip()，1 个错误、3 个警告，退出码 1 | 未运行 |
+| `--release 11` | 退出码 0 | 按实验命令用 Java 25 运行，打印 `Java`，退出码 0 |
+
+随堂讲评不计正式分。第 1、2 题正确，学员区分了编译失败与运行失败，指出 strip 从 Java 11 引入。第 3 题抓住了目标平台是否有可用声明。Java 8 可以解析继承的 Buffer.flip()，且示例丢弃返回值。ByteBuffer 返回自身类型的覆盖从 Java 9 开始，Java 25 延续这一声明。第 4 题结论正确，补充原因如下。
+
+实验中的 javac 25 能生成 Java 11 目标产物。生产 JVM 仍为 Java 8，只支持到 52.0，加载不了 55.0。部署需保留 release 8 并采用符合业务空白处理要求的兼容实现。另见[参考答案](solutions.md)。
+
+助手另用 Temurin 25.0.5.1 在新临时目录编译同一源码，javap 确认 release 11 产物为 55.0。该文件在 Java 25 运行成功，在 Zulu 8u442 报 UnsupportedClassVersionError，退出码 1，尚未执行 main。学员未回传这一额外运行，未执行生产部署。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
@@ -162,7 +178,7 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - [x] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，识别返回类型差异。
 - [x] [实验 B](experiments.md#runtime) 三组实操与退出码核对通过。
 - [ ] 复述 B1 与 B3 的运行时差异。
-- [ ] [实验 C](experiments.md#strip) 解释编译失败与有效对照。
+- [x] [实验 C](experiments.md#strip) 识别 Java 8 目标的编译错误，完成 Java 11 目标对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
 - [ ] 理论验收通过。
