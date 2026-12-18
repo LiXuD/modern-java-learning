@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 的运行时差异待复述，正式理论及完整验收待完成。
+2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，进入正式理论第 1 题。理论及完整验收待完成。
 
 ## 实验复核
 
@@ -148,7 +148,7 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 
 1. 退出码判断正确，日志同时给出了异常和正常输出。
 2. B1 与 B2 固定运行时，改变编译参数。学员识别出平台 API 范围的差异。B1 也设置了 target 8，两份 Class 均为 52.0，但要求的 flip 返回类型不同。
-3. B1 与 B3 固定产物，改变运行时。学员沿用第 2 题的回答，尚未独立说明这个变量。两次调用都要求 `()Ljava/nio/ByteBuffer;`。Java 8 只有返回 Buffer 的版本，Java 25 能解析该调用。待学员用自己的话复述。
+3. B1 与 B3 固定产物，改变运行时。学员沿用第 2 题的回答，尚未独立说明这个变量。两次调用都要求 `()Ljava/nio/ByteBuffer;`。Java 8 只有返回 Buffer 的版本，Java 25 能解析该调用。后续见[补充验收](#runtime-followup)。
 4. 学员正确判断 CI 可能漏报，提出用 JDK 8 编译测试或使用现代编译器配 release 8。补充后一种方案仍需用真实 Java 8 运行候选产物并覆盖关键依赖。此处是方案讨论，未执行 CI。
 
 <a id="experiment-c-result"></a>
@@ -167,6 +167,16 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 
 助手另用 Temurin 25.0.5.1 在新临时目录编译同一源码，javap 确认 release 11 产物为 55.0。该文件在 Java 25 运行成功，在 Zulu 8u442 报 UnsupportedClassVersionError，退出码 1，尚未执行 main。学员未回传这一额外运行，未执行生产部署。
 
+<a id="runtime-followup"></a>
+## 2026-12-18 · 实验 B 运行时差异补充验收通过
+
+学员指出 Java 8 与 Java 25 可用的 flip 返回类型不同，识别出目标方法描述符无法匹配是 B1 失败的原因。结合此前继承关系的作答和 B1、B3 日志，核心判断通过。以下两点已讲评，留待正式练习巩固。
+
+- Java 8 的 ByteBuffer 继承了 Buffer.flip()，能找到返回 Buffer 的版本。缺少的是调用点要求的 `flip:()Ljava/nio/ByteBuffer;`。
+- 本例 javac 25 编译时看到了 JDK 25 的平台声明。source 和 target 不指定运行时。B1、B3 用不同的 java 启动同一份 Class，各自的运行时类库决定能否解析该方法引用。
+
+助手另在临时目录只编译一次，核对主版本 52 和上述调用描述符。使用 Zulu 8u442 启动同一文件时得到 NoSuchMethodError，退出码 1。使用 Temurin 25.0.5.1 启动时输出 value=42，退出码 0。此次补充不计入[正式四题](exercises.md)成绩。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
@@ -177,7 +187,7 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - [x] 选做 ct.sym 第四步，查看 Java 8 签名中的继承关系和 flip 声明，两题均正确。
 - [x] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，识别返回类型差异。
 - [x] [实验 B](experiments.md#runtime) 三组实操与退出码核对通过。
-- [ ] 复述 B1 与 B3 的运行时差异。
+- [x] [B1 与 B3 补充验收](#runtime-followup) 通过，已讲评继承的方法与运行时选择。
 - [x] [实验 C](experiments.md#strip) 识别 Java 8 目标的编译错误，完成 Java 11 目标对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
