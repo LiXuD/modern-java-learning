@@ -10,6 +10,7 @@ JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home /opt/ho
 ```
 预期全局仍是 Zulu 8、Maven JVM 为 Temurin 25、独立 javac 为 Temurin 21。路径以实际安装为准。最后一行不是 Maven 对编译器选择的证明。
 
+<a id="b-toolchain-build"></a>
 ## B. 指定临时映射，观察同一次构建
 在副本 POM 同级：复制 toolchains.example.xml 为 toolchains.lab.xml，替换其 JDK21 路径为本机已验证的 JDK 根目录（macOS 到 Contents/Home，不包含 bin）。令 J25 和 J21 为本机两个已验证路径。empty-toolchains.xml 是独立的空映射，用于本次不读取默认的全局映射。
 ```zsh
