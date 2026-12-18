@@ -187,6 +187,7 @@
 ## 2.5 学习验收
 - [x] [开场随堂题已讲评](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#flip-feedback)，已识别返回类型可能影响解析，待结合 invokevirtual 与 pop 复述，不计正式分
 - [x] [父类引用随堂题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#parent-flip)三问判断正确，已补充引用拓宽和对象类型的区别，不计正式分
+- [x] [历史 API 来源随堂题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-result)已讲评，识别出 JDK 内置历史信息，助手已验证签名加载。学员可先[查看 ct.sym](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#ct-sym)，不计正式分
 - [x] [助手复现](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md)，JDK 21、25 两组编译与真实 8 运行
 - [ ] 学员 A–C 对照实验与解释
 - [ ] [四道练习](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)与理论验收

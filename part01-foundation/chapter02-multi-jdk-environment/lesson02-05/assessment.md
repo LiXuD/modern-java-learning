@@ -42,6 +42,13 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 
 助手用 Temurin 25.0.5.1 编译[同一对象的两次调用](experiments.md#reference-types)。仅用 source/target 8 时，Zulu 8u442 输出 `sameObject=true` 和 `parent=42`，到第二次调用 `buffer.flip()` 才报 NoSuchMethodError，退出码 1。另在临时副本只保留父类引用调用，Java 8 正常退出，退出码 0。改用 release 8 后两次读取均为 42，退出码 0。两种编译方式生成的主版本均为 52。
 
+<a id="ct-sym-result"></a>
+## 2026-12-18 · 历史 API 来源随堂题
+
+学员推断 JDK 内置了历史版本信息，方向正确。讲评补充了存储形式和查找过程。OpenJDK 的 `lib/ct.sym` 保存受支持旧平台的 API 签名，编译器可直接查找目标版本的声明。此题不计正式分。
+
+助手在 Temurin 25.0.5.1 上[查看签名并编译](experiments.md#ct-sym)。`javac --release 8 -verbose` 实际加载了 `/8/java.base/java/nio/ByteBuffer.sig` 和 `/8/java.base/java/nio/Buffer.sig`。用 javap 查看签名副本，ByteBuffer 继承 Buffer，后者声明 `public final java.nio.Buffer flip();`。调用点为 `ByteBuffer.flip:()Ljava/nio/Buffer;`。本机已有 JDK 8，未另建仅含 JDK 25 的离线系统。学员个人操作待确认。
+
 ## 学员验收
 
 - [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。

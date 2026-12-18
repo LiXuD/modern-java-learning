@@ -71,6 +71,37 @@ done
 
 观察 `sameObject=true` 和两条调用的描述符。两组的 `parent.flip()` 都引用 `Buffer.flip:()Ljava/nio/Buffer;`。改用 release 8 后，`buffer.flip()` 的引用类仍为 ByteBuffer，但返回描述符改为 Buffer，Java 8 能在父类找到该声明。见[实测与讲评](assessment.md#parent-flip)。下方脚本仅覆盖 A–C。
 
+<a id="ct-sym"></a>
+## 选做 · 查看 JDK 25 自带的 Java 8 平台签名
+
+第一步在 macOS 任意目录列出归档里的两个条目。命令只读，不改变全局 Java 版本。
+
+```zsh
+J25=$(/usr/libexec/java_home -v 25)
+"$J25/bin/jar" tf "$J25/lib/ct.sym" | grep -E '^8/java.base/java/nio/(ByteBuffer|Buffer)\.sig$'
+```
+
+本机可见 `Buffer.sig` 和 `ByteBuffer.sig`。这是 Temurin 25 的内部布局，其他构建可能合并多个版本的签名目录。若没有输出，先去掉行首的版本限制，查看实际路径。
+
+第二步从本节目录运行。观察编译器实际加载的签名，再核对最终调用。
+
+```zsh
+tmp=$(mktemp -d)
+"$J25/bin/javac" --release 8 -verbose -d "$tmp" examples/src/main/java/lab/FlipProbe.java 2>&1 | grep -E '/java/nio/(ByteBuffer|Buffer)\.sig'
+"$J25/bin/javap" -c "$tmp/lab/FlipProbe.class" | grep -A1 'flip:'
+```
+
+第三步把两份签名以 `.class` 后缀复制到临时目录，供 javap 直接读取。仅用于查看声明。
+
+```zsh
+for type in Buffer ByteBuffer; do
+  unzip -p "$J25/lib/ct.sym" "8/java.base/java/nio/$type.sig" > "$tmp/$type.class"
+  "$J25/bin/javap" -s "$tmp/$type.class" | grep -E -A1 'class java.nio| flip\('
+done
+```
+
+找到 `ByteBuffer extends java.nio.Buffer` 后，再到父类的输出中找 `flip()`。将返回类型与第二步的调用描述符对照。见[实测记录](assessment.md#ct-sym-result)。
+
 ## 复核脚本
 
 ```zsh

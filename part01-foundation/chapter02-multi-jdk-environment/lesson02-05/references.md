@@ -2,6 +2,8 @@
 
 核验日期为 2026-12-18。以下只覆盖本节参数、调用解析和示例使用的 API。
 
+- [OpenJDK 25 的 JDKPlatformProvider](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/jdk.compiler/share/classes/com/sun/tools/javac/platform/JDKPlatformProvider.java) · 对照 JEP 247 与本机日志，核对编译器如何定位 `lib/ct.sym` 和选择旧平台签名。
+
 - JLS 25 [§5.1.5 引用拓宽转换](https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.5)、[§15.12.1 编译期查找类型](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.1)、[§15.12.4.4 运行时定位方法](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.4.4) · 父类引用随堂题。
 
 - [OpenJDK JEP 247](https://openjdk.org/jeps/247) · 已核对 Delivered、Release 9、旧平台签名及 `ct.sym`。另查 [JDK 9 Release Notes](https://www.oracle.com/java/technologies/javase/9-relnotes.html)，交付版本以 JEP 为据。

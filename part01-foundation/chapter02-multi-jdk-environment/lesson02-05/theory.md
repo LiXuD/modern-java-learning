@@ -30,6 +30,8 @@ javac --release 8 -d release8 examples/src/main/java/lab/FlipProbe.java
 
 OpenJDK 在为旧版本编译时会从 `lib/ct.sym` 读取历史平台的签名信息。它让编译器知道当时可用的类型和方法，无需启动旧 JVM。文件布局属于 JDK 实现细节。Class 格式、方法描述符和解析规则则由 JVMS 规定。
 
+以本课的 Temurin 25 为例，`ct.sym` 是 ZIP 格式的归档，其中的 `.sig` 是精简的类文件。用 `--release 8` 时，编译器可以直接查到 Java 8 的类继承关系、方法参数与返回类型，无需逐版回放变更。归档中的 `java.base` 是现代 JDK 组织签名的路径，Java 8 本身尚未引入模块系统。签名能帮助编译器检查调用，运行程序仍需实际的 JVM 和类库实现。参见[查看历史签名](experiments.md#ct-sym)。
+
 ## 二、为什么两份 Class 都叫 52.0？
 
 Java 8 的 `ByteBuffer` 从 `Buffer` 继承 `public final Buffer flip()`。Java 9 起，`ByteBuffer` 覆盖这个方法，返回更具体的 `ByteBuffer`，称为**协变返回类型**。源代码仍可写成同一句。用 `javap -c` 看实际调用，省略常量池编号后得到两种形式。
