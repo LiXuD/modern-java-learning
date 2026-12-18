@@ -10,7 +10,7 @@
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
 - 第 02 章：已讲授/归档4/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
 - 当前节：[2.4 Maven Toolchains](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)
-- 下一节：2.5 javac --release
+- 下一节：2.5 --release 编译参数
 - 下一步：2.4 [A：只读核对 Maven JVM 25 与 javac 21](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/experiments.md#a-只读盘点)；保留全局 Zulu 8 与 export，不改真实项目；第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
