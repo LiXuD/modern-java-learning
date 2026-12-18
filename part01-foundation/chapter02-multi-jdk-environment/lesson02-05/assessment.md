@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，进入正式理论第 1 题。理论及完整验收待完成。
+2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，正式理论第 1 题首次 7/10，下一题为第 2 题。理论及完整验收待完成。
 
 ## 实验复核
 
@@ -177,6 +177,20 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 
 助手另在临时目录只编译一次，核对主版本 52 和上述调用描述符。使用 Zulu 8u442 启动同一文件时得到 NoSuchMethodError，退出码 1。使用 Temurin 25.0.5.1 启动时输出 value=42，退出码 0。此次补充不计入[正式四题](exercises.md)成绩。
 
+<a id="theory-q1"></a>
+## 2026-12-18 · 正式理论第 1 题，首次 7/10
+
+本题按两项判断各 2 分、两项工程验证各 3 分评阅。其余三题尚未作答。
+
+| 小问 | 得分 | 作答与讲评 |
+| --- | --- | --- |
+| 能否推断编译器版本 | 2/2 | 正确否定。现代 javac 也能生成 52.0。具体由 target 控制目标格式，source 控制语法，release 同时约束目标平台 API。 |
+| 能否推断 Java 8 一定能运行 | 2/2 | 正确举出高版本编译器仅设置 source/target 时可能引用不兼容 API。 |
+| 如何确认当次编译器 | 1/3 | 提出查看 javac、java 和 Class 版本。当前终端的命令只能说明当前选中的工具。需用产物关联的构建日志，核对实际编译工具链、编译器路径与当次版本。参见 [2.4 的构建证据](../lesson02-04/assessment.md#b-local-result)。 |
+| 如何验证交付兼容性 | 2/3 | 提出用 JDK 8 重新编译、运行并做功能和兼容性测试。需保留原始候选制品，带上实际运行依赖，在真实 Java 8 测试关键路径。重新编译可作对照，但会改变验证对象。 |
+
+助手在临时目录对同一份 FlipProbe.java 分别编译，用 Zulu 8u442 运行两份 52.0。Temurin javac 25.0.5.1 仅指定 source/target 8 时，调用要求返回 ByteBuffer，运行报 NoSuchMethodError，退出码 1。Zulu javac 8u442 原生重编后，调用要求返回 Buffer，打印 value=42，退出码 0。此对照仅验证本例，不涉及实际业务交付。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
@@ -189,7 +203,8 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - [x] [实验 B](experiments.md#runtime) 三组实操与退出码核对通过。
 - [x] [B1 与 B3 补充验收](#runtime-followup) 通过，已讲评继承的方法与运行时选择。
 - [x] [实验 C](experiments.md#strip) 识别 Java 8 目标的编译错误，完成 Java 11 目标对照。
-- [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
+- [x] 正式理论第 1 题已评阅，首次 7/10。
+- [ ] [正式理论第 2–4 题](exercises.md)待作答。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
 - [ ] 理论验收通过。
 - [ ] 完整验收通过。
