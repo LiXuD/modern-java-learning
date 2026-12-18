@@ -1,16 +1,17 @@
 # 学习进度
 
-最后更新：2026-12-17
+最后更新：2026-12-18
 
 ## 当前状态
 - 课程：Java 8 到 Java 25：现代 Java 开发进阶（扩展关注 JDK 26、27）
 - 当前篇：第一篇 学习准备与 Java 8 基线
 - 当前章：第 02 章 多版本开发环境
-- 当前节：2.3 IDEA 多 SDK 配置
+- 最近完成：2.3 IDEA 多 SDK 配置
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档3/7，理论验收2/7，完整验收2/7（2.1、2.2核心范围通过；2.3 A、B、C1 通过，C2、D、E 及理论待验收；11/17/27按需延期）
-- 下一节：2.4 Maven Toolchains
-- 下一步：2.3 [C2-2 创建并验证 legacy8-JDK8](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/experiments.md#legacy8-jdk8)，先核对 legacy8 类路径、Zulu 8 和 Run 输出；全局Zulu8与export保留，真实项目配置须用户决定；第一章实验按[补做计划](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/chapter01-backlog.md)逐项进行，Docker专项仍延期至23.5节。
+- 第 02 章：已讲授/归档4/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
+- 当前节：[2.4 Maven Toolchains](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)
+- 下一节：2.5 --release 编译参数
+- 下一步：2.4 A、B 已实测，下一步 [C：Java 8 运行与无工具链对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/experiments.md#c-runtime-check)；保留全局 Zulu 8 与 export，不改真实项目；第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
 
@@ -119,8 +120,8 @@
 | --- | --- | --- | --- |
 | 2.1 | JDK 8、11、17、21、25、27 环境管理 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-01/README.md)） | 本机盘点通过，原生Zulu8已选定；jenv健康检查通过，全局Zulu8、export同步待配置；Temurin21/25工具链与JEP493实验通过，jenv注册成功，实验思考题29/30及JdkProbe实测通过，jenv临时选择通过；理论及实践综合验收通过（核心8/21/25范围，11/17/27按需延期） |
 | 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，补充验收8/10；理论及完整验收通过（F选做、G实际项目配置未执行） |
-| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A、B、C1 通过，C2、D、E 及理论待验收 |
-| 2.4 | Maven Toolchains | 未开始 | 待做 |
+| 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A–E 实操通过；首次 32/40，补充通过；理论与完整验收通过 |
+| 2.4 | Maven Toolchains | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)） | A、B 实测通过（Maven 25 / javac 21 / Class 52.0）；C 与理论待验收 |
 | 2.5 | --release 编译参数 | 未开始 | 待做 |
 | 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
 | 2.7 | 多模块学习仓库搭建 | 未开始 | 待做 |
@@ -158,12 +159,24 @@
 - [x] C2 三个模块的字节码目标已核对，[API 随堂题已讲评](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#api-check)
 - [x] C2 [String.strip 补充题讲评、8 与 21 现有 Class 检查](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#strip-check)
 - [x] C2 [三模块统一包名、产物及命令行运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#class-check)
-- [ ] C2-2 首个固定 Application：legacy8-JDK8，待保存与 Run 控制台证据
-- [ ] C2-2 后续 modern21、idea-sdk-lab、legacy8 在 25 运行及编译器选项
-- [ ] D Maven Importer/Runner及产物验证
-- [ ] E 终端对照与恢复
-- [ ] 思考题与理论验收
-- [ ] 完整验收
+- [x] C2-2.1 [IDEA Application：legacy8 在 Zulu 8 上运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#app-legacy8-zulu8)
+- [x] C2-2.2 [IDEA Application：legacy8 的 52.0 字节码在 Temurin 25 上运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#app-legacy8-temurin25-result)
+- [x] C2-2.3 [IDEA Application：Temurin 21/25 原生目标运行](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#app-native-results)
+- [x] C2 [只读核对 IDEA Java 编译器选项](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#c2-compiler-result)
+- [x] C2 [IDE Terminal 与 Application 对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#c2-terminal-result)
+- [x] D1 [独立 Maven 项目导入与 JDK 设置只读记录](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#d1-import-result)
+- [x] D2 [Maven Runner 的 Temurin 25 实测](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#d2-runner25-result)
+- [x] D3 [Temurin 25 Runner 构建成功，产物 Class 52.0](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#d3-class52-result)
+- [x] D4 [Zulu 8 Runner JVM 实测](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#d4-runner8-result)
+- [x] E [Runner 恢复原「使用项目 SDK」设置](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#e-restored)
+- [x] E [独立终端全局 Zulu 8 与 JAVA_HOME 复核](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#e-shell-result)
+- [x] [正式思考题第 1 题：7/10](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#theory-q1)
+- [x] [正式思考题第 2 题：9/10](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#theory-q2)
+- [x] [正式思考题第 3 题：9/10](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#theory-q3)
+- [x] [正式思考题第 4 题：7/10；首次合计 32/40](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#theory-q4)
+- [x] 补充验收：本机配置恢复思路正确
+- [x] [补充验收：CI 实际 JVM 与字节码目标，理论通过](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/assessment.md#section-complete)
+- [x] 完整验收（A–E、理论均通过；F 选做未执行）
 
 ## 归档状态
 - [x] README 初始化
@@ -294,5 +307,3 @@
 2026-12-17：补充题前三问正确，第 4 问异常名正确，缺失的是方法。第 5 问选项方向正确，直接调用 javac 应用 --release 8 替换 -source 8 -target 8。实验工程已见 52.0、65.0，8 模块包名待统一，25 模块待补。命令行运行通过不代替 IDEA Application 验收。第二章理论与完整验收仍各 2/7。
 
 2026-12-17：用户反馈已重编译，核对同名 lab.SdkProbe 三份 Class 为 52.0、65.0、69.0。命令行三组同版本及 8→25 运行均通过。补充 Maven、Gradle 与 IDEA 源码根对照。IDEA Application 尚待验收，第二章理论与完整验收各 2/7。
-
-2026-12-17：2.3 C2-2 开始。核对中文界面名称、临时配置及 legacy8 的 lab.SdkProbe（52.0）。首个固定配置操作已讲授，尚无本次 IDEA 运行证据。第二章理论及完整验收各 2/7。

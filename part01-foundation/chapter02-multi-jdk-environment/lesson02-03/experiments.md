@@ -101,36 +101,89 @@ Maven 与 Gradle Java 插件默认将生产 Java 源码放在 src/main/java，�
 
 预期依次为 52.0、65.0、69.0。此处 javap 只读取 IDEA 生成的文件，不能据此判断实际 javac 版本。
 
-<a id="app-jre"></a>
-#### C2-2 · 验证运行 JRE
-
 <a id="legacy8-jdk8"></a>
-##### 第一个检查点 · legacy8-JDK8
+<a id="app-jre"></a>
+#### 第二步：验证运行 JRE
 
-模块类路径决定从哪个模块加载同名的 lab.SdkProbe，JRE 决定由哪个 Java 进程执行它。可把本轮启动简化理解为在项目根目录执行 `<Zulu 8 Home>/bin/java -cp out/production/legacy8 lab.SdkProbe`。实际命令还可能含 IDEA 助手参数或缩短后的类路径。本轮在 IDEA 操作。
+##### C2-2.1：先建立 legacy8 的 Application 基线
 
-1. 在 idea-sdk-lab 打开 **运行 → 编辑配置…**（Run → Edit Configurations）。点击 **＋ 添加新配置 → 应用程序**（Application），名称填 `legacy8-JDK8`。选择普通 Java 应用程序。保留现有临时项，无需勾选“存储为项目文件”。
-2. 在 **构建并运行** 区先选模块，再选 JRE、填写主类。若看不到模块选择器，打开 **修改选项**（Modify options），查找 **使用模块的类路径**。部分布局直接在主类附近显示模块下拉框。保存前再检查一次模块名。
+范围：只在独立原生 IDEA 实验工程 `idea-sdk-lab` 操作。沿用 `legacy8` 的 SDK、语言级别和字节码目标 8；保留 Project SDK 25。无需改 jenv、JAVA_HOME、IDE 自身运行时或 Maven。
 
-| 字段 | 本轮值 | 如何判断 |
-| --- | --- | --- |
-| 使用模块的类路径（Use classpath of module） | legacy8 | 选择编译目标为 8 的那份类及其依赖 |
-| JRE | 显式选择 zulu-1.8 | 运行进程使用 Zulu 8。模块 SDK 提供模块开发环境，运行配置可以单独选 JVM |
-| 主类（Main class） | lab.SdkProbe | 输入全限定类名。若弹出多个结果，选择 legacy8/src 下的类 |
-| 工作目录（Working directory） | 保留默认项目根目录 | 相对文件路径从这里解析，不用改成 src 或 out |
-| 启动前（Before launch） | 保留构建（Build） | 启动前先构建指定模块，不选“运行前不构建” |
+1. 在 macOS 顶部菜单选择 **运行 → 编辑配置…**，在左侧点 **+ → 应用程序（Application）**。名称填 `legacy8 - Zulu 8`。先不要勾选「存储为项目文件」。
+2. 在 **构建和运行** 区域，将 **使用模块的类路径** 设为 `legacy8`。界面若写成 `-cp`，也是同一项。三个模块都有同名探针，先选模块，再选主类 `lab.SdkProbe`（源文件位于 `legacy8/src/lab/SdkProbe.java`）。
+3. 同一区域将 **JRE** 显式选为现有 **Zulu 8u442**（登记名通常为 `zulu-1.8`，核对版本 `1.8.0_442`），不依赖默认选项。保留默认启动前构建，不加 VM 选项、程序参数或环境变量；不要把 JRE 与下面的 Environment variables 混淆。
+4. **应用 → 确定**，在工具栏选择 `legacy8 - Zulu 8`，点运行（三角形），不要从另外一个同名类的编辑器 gutter 临时启动。JRE、主类或模块列的位置因 IDE 构建／语言包而异，按字段含义识别。
 
-3. 应用并确定，从顶部运行配置下拉框选中 **legacy8-JDK8**，点击旁边的绿色运行按钮。先不用编辑器左侧的绿色三角，以免选到其他临时配置。暂不创建第二项。
-4. 核验时记录配置名、模块和 JRE。取运行控制台的 Java 路径末段、能看到的模块输出目录、探针输出和退出码。隐藏用户名和无关路径，类路径被缩短时可用配置页佐证。预期 java.version=1.8.0_442，java.vendor=Azul Systems, Inc.，java.class.version=52.0，class.file.version=52.0，probe=PASS，退出码 0。JAVA_HOME 是继承的环境变量，不作为实际 JVM 的判据。若失败，记录首条错误。
+早期指南把首项称为 `legacy8-JDK8`，实际验收沿用 `legacy8 - Zulu 8`。保留默认工作目录，它决定相对路径的解析位置。旧的 `main.java.lab.SdkProbe` 临时项不适用于当前源码根。
 
-排查提示：临时项的名字可能只差一个编号。旧主类 main.java.lab.SdkProbe 已不适用。若看到 65.0 或 69.0，先看是哪一个字段：class.file.version 对应实际类文件，java.class.version 对应运行 JVM。只看到 PASS 不能确认两个选择都正确。
+预期控制台：
 
-##### 后续检查点 · 首项验收后逐个进行
+```text
+java.version=1.8.0_442
+java.class.version=52.0
+class.file.version=52.0
+probe=PASS
+```
 
-若 IDE 提示同名类歧义，手动指定模块。Run > Edit Configurations，创建3个Application配置，Main class=lab.SdkProbe，Use classpath of module选相应模块，JRE显式选对应SDK，保留Build before launch，分别运行。预期运行版本8/21/25、java.class.version52/65/69、class.file.version52.0/65.0/69.0、probe=PASS。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
-将legacy8的Run配置复制一份，仍使用legacy8模块classpath，仅将JRE改为Temurin25；不改目标8。运行预期class.file.version52.0、java.class.version69.0，证明运行JRE与SDK/产物不同。保留原配置。若想验证25产物运行8失败，F选做或2.6。
-在Project SDK25下打开新IDE Terminal，重复A终端命令，比较Application25与Terminal；记录Add project JDK to PATH状态、实际jenv版本，不要求两者必须不同，不切换应用级设置。若IDE Terminal启用Run Commands using IDE，优先检查实际输出所在窗口以免把Maven工具窗口当Shell。
+`java.class.version` 是运行 JVM 的 class 版本，`class.file.version` 是这次实际加载的探针字节码头；`probe=PASS` 仅表示探针执行完毕，不校验是否选对版本。再核对启动命令使用 Zulu 的 `bin/java`；进程应以 0 退出。若实际不符，先保留结果，检查当前配置名、JRE 和模块类路径，不要为迁就输出而改项目 SDK。可回传四行输出或首条错误，私人本机路径可打码。
 
+状态：用户的 IDEA Application [基线输出已验收](assessment.md#app-legacy8-zulu8)。[JetBrains 中文 Application 帮助](https://www.jetbrains.com/zh-cn/help/idea/run-debug-configuration-java-application.html)。
+
+<a id="app-legacy8-temurin25"></a>
+##### C2-2.2：复制 legacy8 配置，只改运行 JRE
+
+在 **运行 → 编辑配置…** 中选中 `legacy8 - Zulu 8`，点 **复制配置**（双页图标）。将副本命名为 `legacy8 - Temurin 25`，显式选择 **Temurin 25.0.5.1**。保留模块类路径 `legacy8`、主类 `lab.SdkProbe`、默认启动前构建和模块目标 8；不要改原配置、模块 SDK、项目 SDK 或 jenv。保存后从工具栏选择副本运行。
+
+| 输出 | 预期值 |
+| --- | --- |
+| java.version | 25.0.5.1 |
+| java.class.version | 69.0 |
+| class.file.version | 52.0 |
+| probe | PASS |
+
+这组对照验证同一个类的目标字节码版本不随运行 JRE 改变。不凭相同的 class 版本声称文件逐字节相同；启动前构建可能重新编译。此组 IDEA [实测已通过](assessment.md#app-legacy8-temurin25-result)。
+
+
+<a id="app-native-21-25"></a>
+##### C2-2.3：验证 modern21 和 idea-sdk-lab 的原生目标
+
+在 **运行 → 编辑配置… → ＋ → 应用程序** 新建两份配置，先选模块类路径，再填同名主类 `lab.SdkProbe`。显式选对应 JRE，保留默认启动前构建，不改项目或模块设置。从顶部下拉框分别运行，不使用源码旁的临时配置。
+
+| 配置名 | 模块类路径 | 运行 JRE | java.version 预期 | java.class.version / class.file.version 预期 |
+| --- | --- | --- | --- | --- |
+| modern21 - Temurin 21 | modern21 | Temurin 21 | 21.0.13.1 | 65.0 / 65.0 |
+| idea-sdk-lab - Temurin 25 | idea-sdk-lab | Temurin 25 | 25.0.5.1 | 69.0 / 69.0 |
+
+两组均应输出 `probe=PASS`。若版本或产物不符，先查配置名、模块类路径和 JRE，不改目标来迎合输出。提交各组 `java.version`、`java.class.version`、`class.file.version`、`probe`，或首条错误。两组 IDEA [实测已通过](assessment.md#app-native-results)。
+
+<a id="c2-compiler-checkpoint"></a>
+##### C2 收尾：只读核对编译器选项
+
+在实验工程打开 **设置 → 构建、执行、部署 → 编译器 → Java 编译器**。核对「使用编译器」、交叉编译 `--release` 复选框、「尽可能使用模块目标 JDK 的编译器」复选框，以及项目和各模块目标字节码版本。只记录，不切换、不重编译。该页面说明配置意图，不单独证明前一次构建实际调用的 javac 版本或完整参数。参见 [JetBrains 中文 Java 编译器帮助](https://www.jetbrains.com/zh-cn/help/idea/java-compiler.html)。
+
+##### 运行配置排错与终端对照
+
+若 IDE 提示同名类歧义，手动指定模块。沿用上面的独立配置，核对主类、模块类路径和显式 JRE，不要为同名类反复建临时配置。JAVA_HOME是继承环境，不是运行时证据。记录实际Run控制台首行启动命令和探针输出。若输出目录不同，在Modules > Paths核对实际路径；可以用Temurin25的javap -v检查三个实际Class文件（-classpath指向模块生产输出根目录，类名lab.SdkProbe），不猜路径。IDEA内部构建可能用较新构建JDK交叉编译，不能从major推断javac。
+若想验证25产物运行8失败，F选做或2.6。
+<a id="c2-idea-terminal"></a>
+##### C2 收尾：IDE Terminal 与 Application JVM 对照
+
+在 Project SDK 25 的原生实验工程中保留 `idea-sdk-lab - Temurin 25` 运行配置。新建一个 IDEA **终端**会话，确认位于实验工程，再执行：
+
+```sh
+jenv version
+printf 'JAVA_HOME=%s\n' "${JAVA_HOME:-未设置}"
+command -v java
+java -version
+command -v javac
+javac -version
+command -v mvn
+mvn -version
+```
+
+`mvn -version` 不需要项目 POM；只记录 Maven 版本和它报告的 Java 版本。找不到某命令时记录原提示，不安装或重设环境。在 **设置 → 工具 → 终端** 只读记录「将项目 JDK 添加到 PATH」是否勾选；找不到就记为未见。比较 Terminal 的实际 Java 与 Application 的 Temurin 25，不要求二者不同。Application 不靠 shell 的 `java` 命令选 JVM；终端要结合 PATH、jenv 及命令输出判断。不要修改终端设置、jenv 或 JAVA_HOME。见[本机终端对照结果](assessment.md#c2-terminal-result)。
+
+<a id="d-maven-runner"></a>
 ## D. Maven导入/Runner与项目目标对照
 使用仓库中examples/maven-runner独立POM和源码，复制整个目录到仓库外另一个实验目录（保留目录结构，不带.idea、target），File > Open选择pom.xml并Open as Project（新窗口）。首次下载可能需网络；不修改公司settings.xml、镜像、仓库认证或全局Importer。POM只有普通Java8兼容探针，固定maven-compiler-plugin3.13.0与release8，无java.version自定义属性、无业务依赖；不创建根POM。
 先检查实际Project/Module SDK和Language Level/Target；POM导入后可能重新配置语言/目标。为实验项目Project SDK选25，若导入重置则记录有效模型，不强行让所有模块等于25。Settings > Build Tools > Maven主页，Maven home path选择现有Homebrew Maven3.9.15真实安装目录（A/B记录 /opt/homebrew/Cellar/maven/3.9.15/libexec，稳定opt链接若存在可用；不是bin/mvn）。或保留Bundled并记录版本差异，不强制更换。Importer JDK只读记录（常见Internal JRE），保留；官方说明该设置可能影响全IDE。Maven Runner JRE明确选择Temurin25。Maven工具窗口执行以下目标（例如Execute Maven Goal，输入目标而非前缀mvn；或建立Maven运行配置，JRE使用Runner默认，确认没有单独覆盖）：
@@ -159,6 +212,7 @@ Maven工具窗口Runner设置与IDEA Terminal中的mvn不同。若启用Delegate
 
 对照[实际结果及旧版失败](assessment.md#mac-baseline)。即使日志打印 release 8，也要核对生效的 source/target 与产物。若使用旧副本出现目标 21 错误，换用本节修订后的示例，保留个人设置。命令行成功只能作为 D 的对照。
 
+<a id="e-final-check"></a>
 ## E. 验收及恢复
 对照Boot Runtime、Project SDK、Module SDK、Language Level、Target、Application JRE、Importer、Runner、Terminal。确认三个模块及8产物25运行的实测；Maven Runner两次实际JVM及固定8目标产物；外部终端jenv global仍8且export保留。关闭实验项目可保留已新增的可用SDK，不删除或改名既有条目；无真实项目更改。若某个配置与版本差异有关，记录实际错误和安全替代，不将未做项标为已完成。
 
