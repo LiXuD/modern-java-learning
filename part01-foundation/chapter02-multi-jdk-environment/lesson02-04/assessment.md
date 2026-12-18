@@ -1,7 +1,7 @@
 # 2.4 验收
-2026-12-18 已讲授。2.3 实操与理论已通过，沿用全局 Zulu 8。示例及预期已归档，尚未执行本节示例，不记为用户实测。
+2026-12-18 已讲授。2.3 实操与理论已通过，沿用全局 Zulu 8。示例及预期已归档，本机实测按下文分步记录。
 - [x] A 独立核对 Maven 25 与本机 javac 21
-- [ ] B 同次 Maven 25 构建确用 21 Toolchain，产物为 Class 52.0
+- [x] B 同次 Maven 25 构建确用 21 Toolchain，产物为 Class 52.0
 - [ ] C 实际 Java 8 启动探针、空映射失败、原环境未变
 - [ ] 思考题与完整验收
 
@@ -15,4 +15,10 @@
 <a id="b-partial"></a>
 ## 2026-12-18 B：已收到 Maven JVM 与 Class 版本
 
-用户回传 Maven 3.9.15 报告 Java 25.0.5.1（Temurin、aarch64），以及 javap 的 minor 0 / major 52。已核对 Maven 运行时和被检查的 Class 格式；暂未收到本轮 clean compile 的 Compiler Plugin Toolchain 路径与 BUILD SUCCESS，不能仅凭 Class 52.0 推定哪个 javac 生成，也不把 B 判为通过。
+用户回传 Maven 3.9.15 报告 Java 25.0.5.1（Temurin、aarch64），以及 javap 的 minor 0 / major 52。已核对 Maven 运行时和被检查的 Class 格式；此时仅凭 Class 52.0 不能推定 javac。随后收到完整编译日志，见下。
+
+
+<a id="b-local-result"></a>
+## 2026-12-18 B：Maven 25 / javac 21 / Class 52.0 实测通过
+
+同一次构建的 `-V` 报告 Maven 3.9.15 和 Temurin 25.0.5.1；Toolchains Plugin 3.2.0 匹配 `[21,22)`，Compiler Plugin 3.13.0 的 Toolchain 行确认采用相同的 Temurin 21 路径（独立 javac 版本 21.0.13.1）。日志明确出现 `javac [forked debug release 8]`，重编 1 个源文件并 BUILD SUCCESS。随后检查 `target/classes` 产物为 minor 0、major 52。本轮只运行 clean compile，不声称测试已经在 Java 8 执行。下一步实际 Java 8 运行探针与无匹配工具链对照。
