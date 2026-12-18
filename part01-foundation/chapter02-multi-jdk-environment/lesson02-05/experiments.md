@@ -47,13 +47,24 @@ echo "exit=$?"
 
 预期依次为 `NoSuchMethodError`（核对方法为 flip）、`value=42`、`value=42`。如果第一条也成功，先查运行时与 classpath，再查反汇编结果。若报找不到主类，检查 `-cp` 是否指向包目录 lab 的上一级。
 
+<a id="strip"></a>
 ## C · 换成 Java 8 完全没有的方法
 
+沿用 J25 和 src。下方写法兼容 src 指向源码目录或 FlipProbe.java 文件。每次使用新目录，只运行本次编译成功的产物，分别记录编译与运行的退出码。
+
 ```zsh
-mkdir "$work/strip8" "$work/strip11"
-"$J25/bin/javac" --release 8 -d "$work/strip8" "$src/StripProbe.java"
-"$J25/bin/javac" --release 11 -d "$work/strip11" "$src/StripProbe.java"
-"$J25/bin/java" -cp "$work/strip11" lab.StripProbe
+stripSrc="${src%/FlipProbe.java}/StripProbe.java"
+outC=$(mktemp -d)
+for v in 8 11; do
+  echo "release $v"
+  if "$J25/bin/javac" --release "$v" -d "$outC/$v" "$stripSrc"; then
+    echo "compile=0"
+    "$J25/bin/java" -cp "$outC/$v" lab.StripProbe
+    echo "run=$?"
+  else
+    echo "compile=$?"
+  fi
+done
 ```
 
 [StripProbe.java](examples/src/main/java/lab/StripProbe.java) 需要 Java 11 的 String.strip。第一条编译应因缺少 strip 失败，第二条编译成功，在 25 上输出 `Java`。该运行没有使用 JDK 11。

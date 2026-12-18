@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A。实验 B、C 及正式练习待提交。
+2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B 的实操。B 的运行时差异已讲评，实验 C 及正式练习待提交。
 
 ## 实验复核
 
@@ -131,7 +131,25 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - `-source 8` 已约束源码语言规则。两组的 `buffer.flip()` 语法相同。仅指定 source/target 时，编译器仍可能依据较新平台的 API 声明生成调用。旧版本选项的过时警告与引导类路径警告含义不同。
 - 主版本 52 只符合 Java 8 支持的主版本范围。类文件格式、依赖及实际加载过程仍需验证。即使类成功加载，执行到具体调用时仍可能解析失败。
 
-助手在隔离目录复核了[实验 B](experiments.md#runtime)。Zulu 8u442 运行 target 时 flip 报 NoSuchMethodError，退出码 1。运行 release 时输出 42，退出码 0。同一份 target 在 Temurin 25 上输出 42，退出码 0。学员自己的运行结果待提交。
+助手在隔离目录复核了[实验 B](experiments.md#runtime)。Zulu 8u442 运行 target 时 flip 报 NoSuchMethodError，退出码 1。运行 release 时输出 42，退出码 0。同一份 target 在 Temurin 25 上输出 42，退出码 0。
+
+<a id="experiment-b-result"></a>
+## 2026-12-18 · 学员实验 B 三组实操通过
+
+学员回传 Zulu 8u442 版本和三组运行结果。B3 按实验命令使用 J25，未单独回传该进程的版本输出。
+
+| 组别 | 产物 | 运行环境 | 结果 | 退出码 |
+| --- | --- | --- | --- | --- |
+| B1 | target | Java 8 | `NoSuchMethodError: java.nio.ByteBuffer.flip()Ljava/nio/ByteBuffer;`，FlipProbe.java 第 9 行 | 1 |
+| B2 | release | Java 8 | `value=42` | 0 |
+| B3 | target | Java 25 | `value=42` | 0 |
+
+随堂讲评不计正式分。
+
+1. 退出码判断正确，日志同时给出了异常和正常输出。
+2. B1 与 B2 固定运行时，改变编译参数。学员识别出平台 API 范围的差异。B1 也设置了 target 8，两份 Class 均为 52.0，但要求的 flip 返回类型不同。
+3. B1 与 B3 固定产物，改变运行时。学员沿用第 2 题的回答，尚未独立说明这个变量。两次调用都要求 `()Ljava/nio/ByteBuffer;`。Java 8 只有返回 Buffer 的版本，Java 25 能解析该调用。待学员用自己的话复述。
+4. 学员正确判断 CI 可能漏报，提出用 JDK 8 编译测试或使用现代编译器配 release 8。补充后一种方案仍需用真实 Java 8 运行候选产物并覆盖关键依赖。此处是方案讨论，未执行 CI。
 
 ## 学员验收
 
@@ -142,8 +160,9 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - [x] 选做 ct.sym 第三步，已在实验 A 补核学员 Java 8 目标的两条签名加载日志。
 - [x] 选做 ct.sym 第四步，查看 Java 8 签名中的继承关系和 flip 声明，两题均正确。
 - [x] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，识别返回类型差异。
-- [ ] [实验 B](experiments.md#runtime) 对照两套运行时，解释方法解析失败。
-- [ ] 实验 C 解释编译失败与有效对照。
+- [x] [实验 B](experiments.md#runtime) 三组实操与退出码核对通过。
+- [ ] 复述 B1 与 B3 的运行时差异。
+- [ ] [实验 C](experiments.md#strip) 解释编译失败与有效对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
 - [ ] 理论验收通过。
