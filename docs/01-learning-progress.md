@@ -11,7 +11,7 @@
 - 第 02 章：已讲授/归档5/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
 - 当前节：[2.5 `--release` 编译参数](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)
 - 下一节：2.6 字节码版本兼容性
-- 下一步：在 [2.5 选做第四步](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#ct-sym-declarations)补核 Java 8 目标的签名加载路径，查看父类的 flip 声明。随后回到[实验 A](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#first)。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
+- 下一步：[2.5 实验 A](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#first) 比较两份 52.0 的 flip 描述符，同时补核 Java 8 目标的两条签名加载日志。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
 
@@ -192,6 +192,7 @@
 - [x] [选做 ct.sym 第二步](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-groups-result)学员筛选通过，Java 11 两条路径预测正确，Java 8 路径已补讲版本前缀
 - [x] [选做 ct.sym 第三步前半](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-load11)学员回传 Java 11 目标的两条实际加载路径，均与预测一致
 - [x] [选做 ct.sym 两份 Class 对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-compare-result)学员四题判断正确，已讲评指令生成与执行的区别。Java 8 目标加载日志待补核
+- [x] [选做 ct.sym 第四步](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#ct-sym-declarations-result)学员读出 Java 8 的 Buffer.flip 声明及 ByteBuffer 继承关系，观察题 2/2
 - [x] [助手复现](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md)，JDK 21、25 两组编译与真实 8 运行
 - [ ] 学员 A–C 对照实验与解释
 - [ ] [四道练习](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)与理论验收

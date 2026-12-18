@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 已开讲，讲义与实验已提供。学员已回答随堂题并完成 ct.sym 选做实验前两步，正式练习与 A–C 实验记录待提交。
+2026-12-18 · 已开讲，讲义与实验已提供。学员已核对 ct.sym 签名分组、两份 Class 的调用点和 Java 8 的方法声明。Java 8 目标的加载日志可在实验 A 一并补核。正式练习与 A–C 实验记录待提交。
 
 ## 实验复核
 
@@ -100,6 +100,22 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 
 随堂观察不计正式分。学员本次未贴 Java 8 目标的签名加载日志，单独保留待核项。两种 release 的对照与实验 A 的两份 52.0 对照分别记录。
 
+<a id="ct-sym-declarations-result"></a>
+## 2026-12-18 · 学员核对 Java 8 的 flip 声明
+
+学员从 Java 8 的两份签名中读出下列声明和描述符，第四步通过，观察题 2/2，不计正式分。
+
+```text
+public abstract class java.nio.Buffer {
+  public final java.nio.Buffer flip();
+    descriptor: ()Ljava/nio/Buffer;
+public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements java.lang.Comparable<java.nio.ByteBuffer> {
+```
+
+两题均正确。Buffer 声明 flip，ByteBuffer 继承了这个公开方法。final 禁止子类重写，仍允许继承和调用。此前在调用点看到的 `ByteBuffer.flip:()Ljava/nio/Buffer;` 中，ByteBuffer 是方法引用指定的查找起点，声明可以在父类中找到。
+
+助手另核对了 Temurin 25 中 `9ABC` 的 Buffer.sig，flip 已无 final。对照 [Java 9 Buffer](https://docs.oracle.com/javase/9/docs/api/java/nio/Buffer.html#flip--) 和 [Java 9 ByteBuffer](https://docs.oracle.com/javase/9/docs/api/java/nio/ByteBuffer.html#flip--)，子类覆盖时可将返回类型细化为 ByteBuffer。此项与学员直接读取的 Java 8 签名分开记录。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
@@ -107,7 +123,7 @@ macOS arm64，Zulu 8u442，Temurin 21.0.13.1、25.0.5.1。分别以 25 和 21 �
 - [x] 选做 ct.sym 第三步，学员核对 Java 11 目标的签名加载日志。
 - [x] 选做 ct.sym 第三步，两份 Class 的 flip 调用与四个观察题已核对。
 - [ ] 选做 ct.sym 第三步，补核学员 Java 8 目标的两条签名加载日志。
-- [ ] 选做 ct.sym 第四步，查看 Java 8 签名中的继承关系和 flip 声明。
+- [x] 选做 ct.sym 第四步，查看 Java 8 签名中的继承关系和 flip 声明，两题均正确。
 - [ ] [实验 A](experiments.md#first) 提交两组版本与 flip 调用行，读出返回类型。
 - [ ] 实验 B、C 分别解释运行失败、编译失败与有效对照。
 - [ ] [独立作答](exercises.md)，能区分编译器、语法、Class 格式和平台 API。

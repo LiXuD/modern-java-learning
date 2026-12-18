@@ -16,14 +16,14 @@ work=$(mktemp -d)
 src=examples/src/main/java/lab
 mkdir "$work/target" "$work/release"
 "$J25/bin/javac" -source 8 -target 8 -d "$work/target" "$src/FlipProbe.java"
-"$J25/bin/javac" --release 8 -d "$work/release" "$src/FlipProbe.java"
+"$J25/bin/javac" --release 8 -verbose -d "$work/release" "$src/FlipProbe.java" 2>&1 | grep -E '/java/nio/(Buffer|ByteBuffer)\.sig'
 for mode in target release; do
   echo "$mode"
   "$J25/bin/javap" -v "$work/$mode/lab/FlipProbe.class" | grep -E 'major version|minor version|invokevirtual.*flip'
 done
 ```
 
-**观察点**　两份均应为 52.0。仅 source/target 的调用返回 ByteBuffer，release 的返回 Buffer。保留关于旧目标、引导类路径的警告，确认确实生成了新文件。找不到目标版本时先核查编译器版本及 `--help`。
+**观察点**　保留两条签名加载日志，可同时补核 ct.sym 选做第三步。若筛选后没有输出，去掉管道后的 grep 查看完整诊断。两份均应为 52.0。仅 source/target 的调用返回 ByteBuffer，release 的返回 Buffer。保留关于旧目标、引导类路径的警告，确认确实生成了新文件。找不到目标版本时先核查编译器版本及 `--help`。
 
 ## B · 同一运行时，两个结果
 
