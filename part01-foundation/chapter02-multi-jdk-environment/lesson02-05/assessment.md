@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-21 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，正式理论前两题首次合计 13.5/20，下一题为第 3 题。理论及完整验收待完成。
+2026-12-21 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，正式理论前三题首次合计 21.5/30，下一题为第 4 题。理论及完整验收待完成。
 
 ## 实验复核
 
@@ -206,6 +206,23 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 
 助手在临时目录用 javac 25.0.5.1 验证：仅返回类型不同的两个 read() 声明报重复定义。javap 显示 ByteBuffer 中返回 Buffer 的桥接方法转调返回 ByteBuffer 的实现。对题中容量 10 的 Demo，`javac -- release 8 Demo.java` 报无效标记，退出码 2。改为 `javac --release 8 Demo.java` 后用 Zulu 8u442 运行同一产物输出 42。未运行 CI。这些结果不计为学员补答。
 
+<a id="theory-q3"></a>
+## 2026-12-21 · 正式理论第 3 题，首次 8/10
+
+本题用同一个 CompatibilityDemo 先执行 `"  Java  ".strip()`，再对容量为 10 的 ByteBuffer 写入 42、调用 flip 并读取。编译器为 javac 25，部署目标为 Java 8。五个小问各 2 分。
+
+| 小问 | 得分 | 作答与讲评 |
+| --- | --- | --- |
+| release 8 编译 | 2/2 | 正确定位到 strip，Java 8 无该方法，编译失败。 |
+| 两个调用的差异 | 1/2 | 已识别 Java 8 有 flip。原程序没有成功编译，无法进入运行阶段。单独消除 strip 问题后，release 8 会为此处的 flip 选择返回 Buffer 的描述符，Java 8 能正常执行。 |
+| release 11 部署 | 1/2 | 编译成功的判断正确。主类版本 55.0 超过 Java 8 支持的 52.0，加载失败，尚未进入 main。 |
+| source/target 8 | 2/2 | 正确预测编译成功、运行时先在 strip 处找不到方法。异常未捕获，后面的 flip 未执行。 |
+| 保持 Java 8 | 2/2 | 按题中普通空格输入，trim、release 8 和在真实 Java 8 上验证可行。把向上转型理解为用父类引用调用 flip，保留原引用调用 put 和 get。无需这一步也能通过。 |
+
+助手在独立临时目录使用 Temurin 25.0.5.1 和 Zulu 8u442 复核。原程序按 release 8 编译退出 1。release 11 产物在 8 上报 UnsupportedClassVersionError。仅 source/target 8 的产物报 NoSuchMethodError，指向 String.strip。两次启动均退出 1。将 strip 换成 trim 后，保留 `buffer.flip()` 和改用父类引用调用两种方案均在 release 8 下生成 52.0，运行依次打印 Java 和 42，退出 0。未运行 CI。
+
+在 Java 25 上另做空白字符对照。字符串 `"\u3000Java\u3000"` 调用 [trim](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#trim()) 后长度为 6，调用 [strip](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#strip()) 后为 4。业务需要处理全角空格时须保留对应语义。本题实测和讲评不替代学员独立复述。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
@@ -220,7 +237,8 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - [x] [实验 C](experiments.md#strip) 识别 Java 8 目标的编译错误，完成 Java 11 目标对照。
 - [x] 正式理论第 1 题已评阅，首次 7/10。
 - [x] 正式理论第 2 题已评阅，首次 6.5/10。
-- [ ] [正式理论第 3、4 题](exercises.md)待作答。
+- [x] 正式理论第 3 题已评阅，首次 8/10。
+- [ ] [正式理论第 4 题](exercises.md)待作答。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
 - [ ] 理论验收通过。
 - [ ] 完整验收通过。

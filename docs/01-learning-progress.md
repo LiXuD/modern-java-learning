@@ -11,7 +11,7 @@
 - 第 02 章：已讲授/归档5/7，理论验收3/7，完整验收3/7（2.1–2.3 核心范围通过；11/17/27按需延期）
 - 当前节：[2.5 `--release` 编译参数](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)
 - 下一节：2.6 字节码版本兼容性
-- 下一步：[2.5 正式练习第 3 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)，比较 strip 与 flip 在 release 8 下的编译结果，判断 Java 8 部署方案。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
+- 下一步：[2.5 正式练习第 4 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)，设计 Java 8 服务的依赖兼容性检查与修复方案。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
 
@@ -122,7 +122,7 @@
 | 2.2 | JAVA_HOME 与版本切换 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-02/README.md)） | A/B/C/D及E实测通过；思考题32/40，补充验收8/10；理论及完整验收通过（F选做、G实际项目配置未执行） |
 | 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A–E 实操通过；首次 32/40，补充通过；理论与完整验收通过 |
 | 2.4 | Maven Toolchains | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)） | A、B 实测通过（Maven 25 / javac 21 / Class 52.0）；C 助手本机复核通过，理论与完整验收待完成 |
-| 2.5 | `--release` 编译参数 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)） | 学员 ct.sym 选做及 A–C 实操通过，B1 与 B3 补充验收通过，正式前两题首次合计 13.5/20，第 3、4 题及完整验收待完成 |
+| 2.5 | `--release` 编译参数 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)） | 学员 ct.sym 选做及 A–C 实操通过，B1 与 B3 补充验收通过，正式前三题首次合计 21.5/30，第 4 题及完整验收待完成 |
 | 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
 | 2.7 | 多模块学习仓库搭建 | 未开始 | 待做 |
 
@@ -200,7 +200,8 @@
 - [x] [B1 与 B3 补充验收](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#runtime-followup) 通过，已识别返回类型差异并讲评编译期与运行期类库的区别
 - [x] [正式理论第 1 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#theory-q1)首次 7/10，需巩固原构建的编译器证据与原制品的运行验证
 - [x] [正式理论第 2 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#theory-q2)首次 6.5/10，需巩固源码签名、方法解析与 pop 的先后关系
-- [ ] [第 3、4 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)与理论验收
+- [x] [正式理论第 3 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#theory-q3)首次 8/10，需巩固 release 8 下的 flip 绑定及主类加载失败的时机
+- [ ] [第 4 题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md)与理论验收
 - [ ] 完整验收
 
 ## 归档状态
