@@ -12,3 +12,9 @@
 - [Java 11 String.strip](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html#strip()) · Since 11。
 - JVMS 25 [§4.1 ClassFile](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1)、[§4.3.3 方法描述符](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.3.3)、[§5.4.3.3 方法解析](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.4.3.3) · 版本、返回描述符、查找失败。
 - [Maven Compiler Plugin 3.13.0](https://maven.apache.org/plugins-archives/maven-compiler-plugin-3.13.0/examples/set-compiler-release.html) · release 参数与 JDK 8 兼容处理，结合 [2.4 实测](../lesson02-04/assessment.md)。
+
+<a id="method-signatures"></a>
+## 2026-12-21 · 方法签名与桥接方法
+
+- [JLS §8.4.2](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.2) · 方法签名及同一类内覆盖等价签名的限制。
+- [JVMS §4.3.3](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.3.3) 和 [§4.6](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.6) · 描述符的返回类型、方法名和描述符的唯一性、桥接方法标志。转发行为见[本机反汇编](theory.md#source-signature)。

@@ -41,9 +41,32 @@ Java 8 的 `ByteBuffer` 从 `Buffer` 继承 `public final Buffer flip()`。Java 
 release 8           invokevirtual java/nio/ByteBuffer.flip:()Ljava/nio/Buffer;
 ```
 
-读法很简单。`()` 表示无参数，后面的 `L…;` 表示返回的引用类型。Java 源码不能只靠返回类型重载方法，JVM 的方法描述符却包含返回类型。即使调用者忽略结果，编译器也要先生成一次指向具体描述符的调用，再丢弃结果。
+`()` 表示无参数，后面的 `L…;` 表示返回的引用类型。即使源码忽略结果，本例的 javac 仍生成 `invokevirtual` 和随后的 `pop`。JVM 必须先成功解析方法引用并完成调用，才会执行这条 `pop`，丢弃返回的引用。解析失败时，这条 `pop` 没有执行机会。
 
 Java 8 能读懂两份 Class 的文件格式。但在解析第一份调用时，它找不到返回 `ByteBuffer` 的那个版本，抛出 `NoSuchMethodError`。第二份引用的描述符能在父类中匹配，运行输出 `value=42`。这解释了为什么只看 `major version`，或者只在 JDK 25 上做一次冒烟测试，都容易漏掉故障。
+
+<a id="source-signature"></a>
+### 为什么源码不能只改返回类型，Class 却能出现两个 flip？
+
+Java 语言规定，返回类型不参与方法签名。以下同一个类中的两次声明签名都是 `read()`。即使没有任何调用者，javac 也会拒绝这个类。考虑单独一行 `read();`，调用者甚至没有给出期望的返回类型。
+
+```java
+// 刻意构造的编译失败案例
+class Duplicate {
+    int read() { return 1; }
+    String read() { return "1"; }
+}
+```
+
+在 Class 文件中，方法名和描述符一起区分方法。描述符记录参数类型和返回类型，供方法解析和类型检查使用。用 JDK 25 在 macOS 上查看真实声明和方法体。
+
+```zsh
+J25=$(/usr/libexec/java_home -v 25)
+"$J25/bin/javap" -v java.nio.ByteBuffer | grep -A3 'public java.nio.* flip();'
+"$J25/bin/javap" -c java.nio.ByteBuffer | grep -A6 'public java.nio.Buffer flip();'
+```
+
+本机看到返回 ByteBuffer 的实现，以及返回 Buffer、带有 `ACC_BRIDGE` 和 `ACC_SYNTHETIC` 的桥接方法。后者调用前者，使按原有 Buffer 返回类型编译的调用仍可分派到覆盖实现。Java 8 的类库没有返回 ByteBuffer 的版本，因而无法反向满足新描述符。见[规范依据](references.md#method-signatures)。
 
 ## 三、和 2.3 的 `String.strip()` 对照
 

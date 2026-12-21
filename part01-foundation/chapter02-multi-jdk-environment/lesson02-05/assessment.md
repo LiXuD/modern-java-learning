@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-18 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，正式理论第 1 题首次 7/10，下一题为第 2 题。理论及完整验收待完成。
+2026-12-21 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，正式理论前两题首次合计 13.5/20，下一题为第 3 题。理论及完整验收待完成。
 
 ## 实验复核
 
@@ -180,7 +180,7 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 <a id="theory-q1"></a>
 ## 2026-12-18 · 正式理论第 1 题，首次 7/10
 
-本题按两项判断各 2 分、两项工程验证各 3 分评阅。其余三题尚未作答。
+本题按两项判断各 2 分、两项工程验证各 3 分评阅。
 
 | 小问 | 得分 | 作答与讲评 |
 | --- | --- | --- |
@@ -190,6 +190,21 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 | 如何验证交付兼容性 | 2/3 | 提出用 JDK 8 重新编译、运行并做功能和兼容性测试。需保留原始候选制品，带上实际运行依赖，在真实 Java 8 测试关键路径。重新编译可作对照，但会改变验证对象。 |
 
 助手在临时目录对同一份 FlipProbe.java 分别编译，用 Zulu 8u442 运行两份 52.0。Temurin javac 25.0.5.1 仅指定 source/target 8 时，调用要求返回 ByteBuffer，运行报 NoSuchMethodError，退出码 1。Zulu javac 8u442 原生重编后，调用要求返回 Buffer，打印 value=42，退出码 0。此对照仅验证本例，不涉及实际业务交付。
+
+<a id="theory-q2"></a>
+## 2026-12-21 · 正式理论第 2 题，首次 6.5/10
+
+本次按课堂展开的五个小问各 2 分评阅。
+
+| 小问 | 得分 | 作答与讲评 |
+| --- | --- | --- |
+| 方法声明 | 2/2 | 正确区分 Java 8 的 Buffer 和 Java 25 的 ByteBuffer 返回类型。前者来自父类继承，后者是协变覆盖。 |
+| 方法描述符 | 2/2 | 写出了两条完整调用引用。冒号后的 `()Ljava/nio/Buffer;` 和 `()Ljava/nio/ByteBuffer;` 均正确。 |
+| 忽略返回值 | 1/2 | 知道结果会被丢弃。还需说明返回类型参与方法解析，解析失败时无法执行 pop。编译器生成指令，JVM 执行指令。 |
+| 重载与描述符 | 0/2 | 本次未答。已补充[源码重名冲突与 Class 桥接方法](theory.md#source-signature)，未据讲评认定已掌握。 |
+| 修复与验证 | 1.5/2 | 目标平台和实机测试方向正确。选项需连写为 `--release`。保留 JDK 25 生成的同一制品，交给 Java 8 测试。 |
+
+助手在临时目录用 javac 25.0.5.1 验证：仅返回类型不同的两个 read() 声明报重复定义。javap 显示 ByteBuffer 中返回 Buffer 的桥接方法转调返回 ByteBuffer 的实现。对题中容量 10 的 Demo，`javac -- release 8 Demo.java` 报无效标记，退出码 2。改为 `javac --release 8 Demo.java` 后用 Zulu 8u442 运行同一产物输出 42。未运行 CI。这些结果不计为学员补答。
 
 ## 学员验收
 
@@ -204,7 +219,8 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - [x] [B1 与 B3 补充验收](#runtime-followup) 通过，已讲评继承的方法与运行时选择。
 - [x] [实验 C](experiments.md#strip) 识别 Java 8 目标的编译错误，完成 Java 11 目标对照。
 - [x] 正式理论第 1 题已评阅，首次 7/10。
-- [ ] [正式理论第 2–4 题](exercises.md)待作答。
+- [x] 正式理论第 2 题已评阅，首次 6.5/10。
+- [ ] [正式理论第 3、4 题](exercises.md)待作答。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
 - [ ] 理论验收通过。
 - [ ] 完整验收通过。

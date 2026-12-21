@@ -1,5 +1,8 @@
 # 课程修订记录
 
+## 2026-12-21 — 2.5 方法签名与桥接方法
+- 原讲义中“编译器也要先生成一次指向具体描述符的调用，再丢弃结果”易混淆编译和执行。现明确 javac 生成调用和 pop，JVM 正常返回后才执行 pop。补充[源码与 Class 对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/theory.md#source-signature)及[规范依据](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/references.md#method-signatures)。
+
 ## 2026-12-18 — 2.4 实验 C 与 2.5 交叉编译
 - 补齐 2.4 的归档入口和 A–C 证据。助手用同内容 Class 在 Java 8 运行，通过空映射验证显式工具链要求。保留理论待答。
 - 归档 [2.5](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)，实测 21/25 两种编译器和 Zulu 8。JEP 247 已有条目，API 新增 ByteBuffer.flip 协变返回，修正 API 索引表头分隔列数。第二章讲授/归档 5/7，理论与完整验收各 3/7。
