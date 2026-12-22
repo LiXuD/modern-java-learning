@@ -8,9 +8,9 @@
 - 当前章：第 02 章 多版本开发环境
 - 最近完成：[2.5 `--release` 编译参数](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#final-review)
 - 第 01 章：已讲授/归档6/6，理论验收通过：6/6 节；完整验收：0/6 节（用户实验待确认；1.6 Docker专项延期至23.5）
-- 第 02 章：已讲授/归档5/7，理论验收4/7，完整验收4/7（2.1–2.3、2.5 通过，2.4 理论待答，11/17/27 按需延期）
-- 下一节：[2.6 字节码版本兼容性](00-course-outline.md)，尚未开讲
-- 下一步：从 Class 文件头的 minor、major 字段进入 2.6，解释 52.0、55.0 和 61.0 的含义。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
+- 第 02 章：已讲授/归档6/7，理论验收4/7，完整验收4/7（2.1–2.3、2.5 通过，2.4 理论待答，11/17/27 按需延期）
+- 当前学习：[2.6 字节码版本兼容性](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/README.md)，讲义已归档，学员实操与理论待验收。下一节为 2.7 多模块学习仓库搭建。
+- 下一步：完成 [2.6 实验 A](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/experiments.md#first)，对照三组文件头与 javap，解释 55.0 主类在 Java 8 上的失败时机。另保留 [2.4 三道思考题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/exercises.md)。全局 Zulu 8 与 export 保留，真实项目不改。第一章实验和先前延期项保持原计划。
 
 ## 第 01 章小节状态
 
@@ -122,7 +122,7 @@
 | 2.3 | IDEA 多 SDK 配置 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-03/README.md)） | A–E 实操通过；首次 32/40，补充通过；理论与完整验收通过 |
 | 2.4 | Maven Toolchains | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/README.md)） | A、B 实测通过（Maven 25 / javac 21 / Class 52.0）；C 助手本机复核通过，理论与完整验收待完成 |
 | 2.5 | `--release` 编译参数 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/README.md)） | 学员 ct.sym 选做及 A–C 实操通过，B1 与 B3 补充验收通过，首次 29/40（72.5%），综合补充 8.5/10，理论及完整验收通过 |
-| 2.6 | 字节码版本兼容性 | 未开始 | 待做 |
+| 2.6 | 字节码版本兼容性 | 已讲授并归档（[讲义](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/README.md)） | 助手已复现，学员从 A 开始，理论与完整验收待完成 |
 | 2.7 | 多模块学习仓库搭建 | 未开始 | 待做 |
 
 ## 2.1 学习验收
@@ -204,6 +204,12 @@
 - [x] [综合补充验收](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#final-review) 8.5/10，首次 29/40 保留，理论验收通过
 - [x] 本节完整验收通过
 
+## 2.6 学习验收
+- [x] [助手本机复现](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/assessment.md)，文件头、跨版本启动、多版本 JAR 和历史预览对照，未计入学员验收
+- [ ] 学员 A–C 实操，预览实操选做
+- [ ] 四道理论题与理论验收
+- [ ] 完整验收
+
 ## 归档状态
 - [x] README 初始化
 - [x] 仓库组织、目录约定、长期维护机制
@@ -223,6 +229,7 @@
 - [x] 2.3 完整讲义、IDE分步实验、SdkProbe源码、隔离Maven POM、练习、答案、官方资料及验收记录
 - [x] 2.4 讲义、隔离 Maven 项目、映射模板、练习、答案、官方资料及验收记录
 - [x] 2.5 讲义、三个 Java 探针、复核脚本、实验、练习、答案、官方资料及验收记录
+- [x] 2.6 讲义、VersionProbe、分步脚本、实验、练习、答案、官方资料与验收记录
 
 ## 状态定义
 未开始：尚未讲授；已讲授：课程内容已提供；实验完成：有实测或用户确认；理论验收通过：课后题与补充理论验收达到要求；完整验收通过：理论和规定实验均达到要求；已归档：完整文件实际写入并确认远端存在。各维度独立记录。
@@ -339,3 +346,5 @@
 2026-12-18：承接 2.3 完整验收和 2.4 A、B 实测，补验 2.4 C。按大纲开讲 2.5，保留 2.4 理论待答。两套现代编译器均复现同为 52.0 但调用描述符不同的结果。第二章讲授/归档 5/7，理论及完整验收各 3/7。
 
 2026-12-22：2.5 首次四题 7、6.5、8、7.5 分，合计 29/40。综合补充题 3、1.5、4 分，合计 8.5/10。结合已完成实操，理论与完整验收通过。第二章讲授/归档 5/7，理论与完整各 4/7。2.4 理论待答，下一节 2.6。
+
+2026-12-22：开讲并归档 2.6。助手在真实 Java 8 和 25 对照主类加载与多版本 JAR，另用 21 和 25 对照历史预览。学员从实验 A 开始。第二章讲授/归档 6/7，理论与完整各 4/7。2.4 理论仍待答。

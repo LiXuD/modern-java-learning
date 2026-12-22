@@ -10,4 +10,4 @@ P0 · 约 40 分钟 · JDK 8 基线，JDK 25 主实验，21 对照。`javac --re
 
 **2026-12-22 完整验收通过。** 正式四题首次 29/40，[综合补充验收](assessment.md#final-review) 8.5/10。
 
-[官方依据](references.md) · [下一节 2.6 的位置](../../../docs/00-course-outline.md) · [学习进度](../../../docs/01-learning-progress.md)
+[官方依据](references.md) · [下一节 2.6 字节码版本兼容性](../lesson02-06/README.md) · [学习进度](../../../docs/01-learning-progress.md)

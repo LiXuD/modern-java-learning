@@ -64,3 +64,6 @@ IDEA2025.2已提供Java25支持，具体build及历史preview支持需核验；P
 
 ## 工具链和交叉编译（2.4–2.5，2026-12-18）
 [2.4](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/assessment.md) 用 Maven JVM 25、编译器 21、目标 8 和真实 Java 8 分别取证。[2.5](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md) 验证 JDK 9 正式交付的 `--release`，用 21 和 25 编译，核对 Java 8 与 9 的 flip 返回类型差异。JEP 索引仍为 100 条，API 索引新增 1 条至 55 条。
+
+## Class 文件版本（2.6，2026-12-22）
+[2.6 文件头与运行对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/theory.md#header)覆盖 8、11、17、21、25 普通目标的 52.0、55.0、61.0、65.0、69.0。JDK 9 正式支持多版本 JAR。Java 12 起 major ≥ 56 的 minor 65535 标记对应版本的预览依赖。实测范围见[记录](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/assessment.md)。

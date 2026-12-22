@@ -12,7 +12,7 @@
 | [282](https://openjdk.org/jeps/282) | 9 | jlink | 正式 | 1.1、22 |
 | [493](https://openjdk.org/jeps/493) | 24 | Linking Run-Time Images without JMODs | 正式（构建时可选） | 1.1、2.1、22 |
 | [222](https://openjdk.org/jeps/222) | 9 | JShell | 正式 | 22 |
-| [247](https://openjdk.org/jeps/247) | 9 | Compile for Older Platform Versions | 正式 | 2.3、[2.5](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/theory.md) |
+| [247](https://openjdk.org/jeps/247) | 9 | Compile for Older Platform Versions | 正式 | 2.3、[2.5](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/theory.md)、2.6 |
 | [269](https://openjdk.org/jeps/269) | 9 | Convenience Factory Methods for Collections | 正式 | 2.3、11 |
 | [193](https://openjdk.org/jeps/193) | 9 | Variable Handles | 正式 | 25 |
 | [254](https://openjdk.org/jeps/254) | 9 | Compact Strings | 正式 | 15 |
@@ -23,7 +23,7 @@
 | [266](https://openjdk.org/jeps/266) | 9 | More Concurrency Updates | 正式 | 25 |
 | [259](https://openjdk.org/jeps/259) | 9 | Stack-Walking API | 正式 | 19 |
 | [102](https://openjdk.org/jeps/102) | 9 | Process API Updates | 正式 | 19 |
-| [238](https://openjdk.org/jeps/238) | 9 | Multi-Release JAR Files | 正式 | 22 |
+| [238](https://openjdk.org/jeps/238) | 9 | Multi-Release JAR Files | 正式 | 2.6、22 |
 | [322](https://openjdk.org/jeps/322) | 10 | Time-Based Release Versioning | 正式 | 1.3、42 |
 | [286](https://openjdk.org/jeps/286) | 10 | Local-Variable Type Inference | 正式 | 4 |
 | [310](https://openjdk.org/jeps/310) | 10 | Application Class-Data Sharing | 正式 | 33 |
@@ -76,7 +76,7 @@
 | [439](https://openjdk.org/jeps/439) | 21 | Generational ZGC | 正式 | 32 |
 | [446](https://openjdk.org/jeps/446) | 21 | Scoped Values | 预览 | 1.5、27 |
 | [453](https://openjdk.org/jeps/453) | 21 | Structured Concurrency | 预览 | 1.5、28 |
-| [430](https://openjdk.org/jeps/430) | 21 | String Templates | 预览（后撤回） | 1.5、6 |
+| [430](https://openjdk.org/jeps/430) | 21 | String Templates | 预览（后撤回） | 1.5、2.6、6 |
 | [454](https://openjdk.org/jeps/454) | 22 | Foreign Function & Memory API | 正式 | 1.5、38 |
 | [456](https://openjdk.org/jeps/456) | 22 | Unnamed Variables & Patterns | 正式 | 9 |
 | [458](https://openjdk.org/jeps/458) | 22 | Launch Multi-File Source-Code Programs | 正式 | 22 |
@@ -119,3 +119,5 @@
 2026-12-14（2.1）：JEP493新增索引，原页访问失败；依据 [Adoptium24公告](https://adoptium.net/en-GB/news/2025/08/eclipse-temurin-jdk24-JEP493-enabled) 与 [Temurin25公告](https://adoptium.net/news/2025/09/eclipse-temurin-25-available/) 及Oracle GraalVM24发布说明确认。Temurin默认省略jmods，不是所有发行版必然省略；用户本机实验待执行。
 
 2026-12-18（2.5）：核对 [JEP 247](https://openjdk.org/jeps/247) 在 JDK 9 交付，参见 [javac、JVMS 与 API 对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/references.md)。沿用已有编号。
+
+2026-12-22（2.6）：复核 JEP 238、247、430 和流程 JEP 12 的预览标记。[核验范围](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/references.md)。沿用已有功能条目。

@@ -142,3 +142,7 @@ javap -verbose -classpath app.jar com.example.Main
 - [ ] 同次构建核对 Maven JVM、编译器工具链与实际版本、release。用[空映射对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-04/assessment.md#c-local-result)验证工具链缺失时能发现错误。
 - [ ] 用目标平台编译，检查产物与依赖。遇到缺失方法，核对[调用描述符](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#first)和运行时加载的类。保留最低支持 JVM 的测试进程及测试结果。
 - [ ] 检查候选包及其实际运行类路径上的直接和传递依赖。普通 JAR 可使用 [Enforce Bytecode Version](https://www.mojohaus.org/extra-enforcer-rules/enforceBytecodeVersion.html) 检查字节码上限，Java 8 目标可设置 `maxJdkVersion=8`。另核对最终打包内容和运行时实际选用的类。对部署制品执行会加载依赖的关键路径，检查失败则阻断发布。见[可复现实验](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#dependency-check)。
+
+## Class 文件与实际加载路径（2.6）
+- [ ] 按出错类名核对实际 JVM、类来源、major 和 minor。Java 8 的文件版本上限为 52.0。对预览依赖另查对应版本和显式开关。
+- [ ] 对[多版本 JAR](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/experiments.md#jar)核对清单及每个目标环境选中的条目。修复后重新打包、重查最终制品，再用同一候选包在真实目标 JVM 运行关键路径。

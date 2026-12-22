@@ -74,3 +74,5 @@
 2026-12-10（1.5）：[25 Vector module](https://docs.oracle.com/en/java/javase/25/docs/api/jdk.incubator.vector/module-summary.html)、[25 Preview List](https://docs.oracle.com/en/java/javase/25/docs/api/preview-list.html)、[25 ScopedValue](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html)；Vector21示例已实测，25未运行。
 
 2026-12-18（2.5）：对照 Java 8 与 9 的 Buffer/ByteBuffer 方法声明、String.strip 的 Since 11 和 JVMS 方法解析。[官方依据](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/references.md)及[双编译器实测](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md)。
+
+2026-12-22（2.6）：[版本错误与方法解析](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/references.md)对照 UnsupportedClassVersionError（自 1.2）和 NoSuchMethodError（自 1.0）。java.class.version 描述运行时识别的最新格式。均为 Java 8 基线已有能力，无新增 API 变更行。

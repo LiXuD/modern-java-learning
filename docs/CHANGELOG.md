@@ -1,5 +1,9 @@
 # 课程修订记录
 
+## 2026-12-22 — 2.6 字节码版本兼容性
+- 归档[讲义与实验](../part01-foundation/chapter02-multi-jdk-environment/lesson02-06/README.md)，从文件头、主类加载到多版本 JAR，选做复用 1.5 的预览源码。同步版本、JEP、API 索引及迁移清单。
+- 助手本机复核通过。学员从 A 开始，2.4 理论和 2.6 验收待完成。第二章讲授/归档 6/7，理论与完整各 4/7。
+
 ## 2026-12-22 — 2.5 依赖兼容性与补充验收
 - 新增[普通依赖版本对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#dependency-check)，用离线 Maven 构建和独立 Java 进程验证启动与实际调用的差别。补充迁移清单与[综合补充题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md#followup)，首次成绩保留。
 - 补录[发布前检查参考流程](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/solutions.md#release-checks)与[补充验收](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#final-review)。2.5 完整验收通过，2.4 理论待答。
