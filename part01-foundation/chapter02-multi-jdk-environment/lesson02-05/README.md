@@ -8,4 +8,6 @@ P0 · 约 40 分钟 · JDK 8 基线，JDK 25 主实验，21 对照。`javac --re
 2. 打开 [实验 A](experiments.md#first)，先预测，再观察两份 Class 的方法描述符。随后做 B、C。
 3. 独立回答 [练习](exercises.md)，再对照 [答案](solutions.md)。[验收记录](assessment.md)区分本机复现与个人作答。
 
+**2026-12-22 完整验收通过。** 正式四题首次 29/40，[综合补充验收](assessment.md#final-review) 8.5/10。
+
 [官方依据](references.md) · [下一节 2.6 的位置](../../../docs/00-course-outline.md) · [学习进度](../../../docs/01-learning-progress.md)

@@ -2,6 +2,7 @@
 
 ## 2026-12-22 — 2.5 依赖兼容性与补充验收
 - 新增[普通依赖版本对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/experiments.md#dependency-check)，用离线 Maven 构建和独立 Java 进程验证启动与实际调用的差别。补充迁移清单与[综合补充题](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/exercises.md#followup)，首次成绩保留。
+- 补录[发布前检查参考流程](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/solutions.md#release-checks)与[补充验收](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/assessment.md#final-review)。2.5 完整验收通过，2.4 理论待答。
 
 ## 2026-12-21 — 2.5 方法签名与桥接方法
 - 原讲义中“编译器也要先生成一次指向具体描述符的调用，再丢弃结果”易混淆编译和执行。现明确 javac 生成调用和 pop，JVM 正常返回后才执行 pop。补充[源码与 Class 对照](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/theory.md#source-signature)及[规范依据](../part01-foundation/chapter02-multi-jdk-environment/lesson02-05/references.md#method-signatures)。
