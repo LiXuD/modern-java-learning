@@ -69,6 +69,17 @@ done
 
 [StripProbe.java](examples/src/main/java/lab/StripProbe.java) 需要 Java 11 的 String.strip。第一条编译应因缺少 strip 失败，第二条编译成功，在 25 上输出 `Java`。该运行没有使用 JDK 11。
 
+<a id="dependency-check"></a>
+## 选做 · 应用为 52，依赖为 61
+
+在本节目录运行 [dependency-check.zsh](examples/dependency-check.zsh)。需要 macOS、zsh、完整的 JDK 8、21、25、Maven 3.9.x 及本地已缓存的 Toolchains 3.2.0、Compiler 3.13.0 和打包所需插件。脚本沿用 2.4 的映射模板，在新临时目录创建本地 Maven 双模块示例。只执行离线 package，无需安装或发布实验制品。
+
+```zsh
+zsh examples/dependency-check.zsh
+```
+
+查看脚本打印的临时目录中的 build.log 和 run.log。两次 Java 8 运行先仅启动，再调用依赖。看到预期的版本异常后，脚本保留应用 JAR，仅替换自有示例库并重跑。最终的 checks=PASS 表示成功复现和修复故障。此脚本只验证示例中的两个类。实际构建还应检查最终运行类路径上的直接与传递依赖，详见[迁移清单](../../../docs/05-migration-checklist.md)。
+
 <a id="reference-types"></a>
 ## 选做 · 同一对象，两种声明类型
 

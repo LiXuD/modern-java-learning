@@ -1,6 +1,6 @@
 # 2.5 验收记录
 
-2026-12-21 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，正式理论前三题首次合计 21.5/30，下一题为第 4 题。理论及完整验收待完成。
+2026-12-22 · 学员已完成 ct.sym 选做与核心实验 A、B、C 的实操。B1 与 B3 补充验收通过，正式理论首次四题合计 29/40（72.5%）。[综合补充题](exercises.md#followup)待答，理论及完整验收待完成。
 
 ## 实验复核
 
@@ -223,6 +223,32 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 
 在 Java 25 上另做空白字符对照。字符串 `"\u3000Java\u3000"` 调用 [trim](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#trim()) 后长度为 6，调用 [strip](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#strip()) 后为 4。业务需要处理全角空格时须保留对应语义。本题实测和讲评不替代学员独立复述。
 
+<a id="theory-q4"></a>
+## 2026-12-22 · 正式理论第 4 题，首次 7.5/10
+
+沿用五个小问各 2 分的评阅方式。首次成绩依次为 7、6.5、8、7.5，合计 29/40。补充验收单独记录。
+
+| 小问 | 得分 | 作答与讲评 |
+| --- | --- | --- |
+| 版本和异常 | 1.5/2 | 正确识别 Java 17 和版本冲突，补充准确异常名 UnsupportedClassVersionError。 |
+| 编译为何通过 | 1.5/2 | 识别出 JDK 21 能处理 61.0，release 8 管不到已有依赖。进一步区分编译器读类文件与运行时加载。release 不重编依赖，也不检查整个依赖树的字节码上限。 |
+| CI 为何漏报 | 1.5/2 | 正确区分测试 JVM 25 与生产 JVM 8。题设中具体执行编译的是 Toolchain 的 javac 21，Maven 自身及测试进程才分别用 25。 |
+| 检查与顺序 | 1/2 | 选对了目标测试 JVM 并提出核实版本。还需检查直接及传递运行时依赖，在原制品上执行触发依赖的业务路径，失败时停止发布。 |
+| 修复路径 | 2/2 | 换用兼容依赖或请维护者提供支持 Java 8 的构建均可行。若需自研，应先确认许可和授权范围，优先依据公开契约实现，验证行为和传递依赖。 |
+
+### 助手本机复核
+
+[隔离脚本](experiments.md#dependency-check)在 macOS arm64 上用 Maven 3.9.15、Temurin 25.0.5.1 启动构建，编译插件选中 Temurin 21.0.13.1。自行编写的普通依赖按 release 17 构建，应用按 release 8 构建。包构建成功，javap 检查应用为 52、依赖为 61。未使用实际公司代码或第三方制品。
+
+| 运行环境与路径 | 结果 |
+| --- | --- |
+| Java 25，调用依赖 | asset=42 |
+| Zulu 8u442，仅启动 | 正常退出 |
+| Zulu 8u442，调用原依赖 | 加载 lab.AssetUtils 时抛出 UnsupportedClassVersionError |
+| Zulu 8u442，保留原应用 JAR，只替换为自有依赖的 Java 8 构建 | asset=42 |
+
+本地 Maven 打包跳过测试，随后直接启动 JVM 做路径对照。没有执行真实 CI、生产部署或实际第三方依赖扫描。该复核不计为学员作答。
+
 ## 学员验收
 
 - [x] 选做 ct.sym 第一步，查看文件和归档开头。
@@ -238,7 +264,8 @@ public abstract class java.nio.ByteBuffer extends java.nio.Buffer implements jav
 - [x] 正式理论第 1 题已评阅，首次 7/10。
 - [x] 正式理论第 2 题已评阅，首次 6.5/10。
 - [x] 正式理论第 3 题已评阅，首次 8/10。
-- [ ] [正式理论第 4 题](exercises.md)待作答。
+- [x] 正式理论第 4 题已评阅，首次 7.5/10。
+- [ ] [综合补充题](exercises.md#followup)待作答，重点核对错误阶段与发布前验证。
 - [ ] 能为最低运行环境是 Java 8 的应用设计依赖检查和运行测试。
 - [ ] 理论验收通过。
 - [ ] 完整验收通过。
