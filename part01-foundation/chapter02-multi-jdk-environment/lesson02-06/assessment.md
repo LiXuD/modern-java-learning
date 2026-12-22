@@ -36,13 +36,30 @@ macOS 15.8.1 arm64，Zulu 8u442、Temurin 21.0.13.1 和 25.0.5.1。使用[隔离
 2. 正确列出 3 × 16 + 13。补全对应关系为 61 − 44 = 17。文件中 minor 在前、major 在后，版本写作 61.0。
 3. 正确预测 Java 8 无法加载 55.0 的主类，进不了 main。实验 B 再核对实际异常名、版本上限和退出码。
 
+<a id="experiment-b-result"></a>
+## 2026-12-22 · 学员实验 B 通过
+
+学员回传 `B checks=PASS`。Zulu 8u442 自带的 javac 生成 52.0，使用同一套 Java 8 启动并进入 main。下表为 javac 25.0.5.1 编译的三份产物，每行在两个 JVM 上运行同一份文件。成功项依次列出 `java.class.version` 和 `resource.version`。
+
+| 编译目标 | Zulu 8u442 | Temurin 25.0.5.1 |
+| --- | --- | --- |
+| 8 | 52.0 / 52.0 | 69.0 / 52.0 |
+| 11 | 加载 55.0 失败，退出码 1 | 69.0 / 55.0 |
+| 17 | 加载 61.0 失败，退出码 1 | 69.0 / 61.0 |
+
+三道随堂观察题均答对，不计入正式理论成绩。
+
+1. 两次失败均为 `lab/VersionProbe` 的 `UnsupportedClassVersionError`，超出 Java 8 的 52.0 上限，未打印 `entered main`。错误中的 `"main"` 是线程名，栈中的 `checkAndLoadMain` 表明启动器正在检查并加载主类。
+2. 正确区分运行时与文件。补充精确定义，`java.class.version` 表示该运行时识别的最新 Class 格式，`resource.version` 由[探针](examples/src/main/java/lab/VersionProbe.java)读取自身资源的文件头得到。
+3. 正确判断 Java 25 运行旧格式时不会自动把原文件改成 69.0。固定 Java 25，三次读取的资源版本仍分别为 52.0、55.0、61.0。
+
 ## 学员验收清单
 
 - [x] [A 实测与讲评](#experiment-a-result) 三组文件头与 javap 一致，已补充版本换算。
-- [ ] [B](experiments.md#runtime) 核对运行矩阵，说明失败时机、运行时版本和资源版本。
+- [x] [B 实测与讲评](#experiment-b-result) 已核对运行矩阵，正确区分主类加载失败、运行时版本与资源版本。
 - [ ] [C](experiments.md#jar) 核对两份同名类，解释选择规则。
 - [ ] [四道理论题](exercises.md)独立作答并评阅，覆盖预览、异常与依赖修复。
 - [ ] 理论验收通过。
 - [ ] 完整验收通过。
 
-下一步为[实验 B](experiments.md#runtime)。预览实操选做，正式理论题待答。
+下一步为[实验 C](experiments.md#jar)。预览实操选做，正式理论题待答。
